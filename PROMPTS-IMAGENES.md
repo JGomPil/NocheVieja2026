@@ -1,0 +1,62 @@
+# Prompts para las 6 fotos que faltan (platos 09–14)
+
+Las fotos 01–08 comparten un estilo muy concreto: plato de cerámica oscura,
+madera rústica o lino, luz lateral cálida y de ambiente, brotes verdes de
+remate, encuadre a 3/4 y fondo desenfocado. Estos prompts mantienen ese estilo
+para que la carta no quede descompensada.
+
+**Cómo usarlos:** genera cada imagen (Gemini, el mismo sitio que las otras ocho),
+guárdala como `img/09.jpg`, `img/10.jpg`… y listo: la web la coge sola, sin
+tocar una línea de código. Si falta alguna, la tarjeta muestra la portada
+tipográfica en vez de una imagen rota.
+
+Formato recomendado: **4:3 horizontal** (las otras son 1152×864).
+
+---
+
+## 09 · Cangrejo a la ensalada mediterránea
+
+Professional food photography, close-up 3/4 angle: a Mediterranean crab salad
+served in a dark stoneware bowl — white crab meat with diced cucumber, cherry
+tomatoes, red onion, black olives and fresh dill, dressed with extra virgin
+olive oil and lemon. Rustic dark wooden table, warm moody side lighting, soft
+shadows, shallow depth of field, microgreens garnish. 4:3, photorealistic.
+
+## 10 · Milhojas de patata con mayonesa de aguacate y salmón ahumado
+
+Professional food photography, close-up 3/4 angle: a crisp golden potato rösti
+cake topped with pale green avocado mayonnaise and a rolled slice of smoked
+salmon, finished with fresh dill and cracked black pepper. Dark ceramic plate,
+rustic dark wooden table, warm moody side lighting, shallow depth of field.
+4:3, photorealistic.
+
+## 11 · Vasito de pulpo con puré de patata
+
+Professional food photography, close-up 3/4 angle: a small glass verrine layered
+with silky potato purée and tender slices of cooked octopus on top, dusted with
+sweet and hot smoked paprika, a drizzle of extra virgin olive oil and flaky sea
+salt. Dark stoneware plate underneath, rustic dark wooden table, warm moody side
+lighting, shallow depth of field. 4:3, photorealistic.
+
+## 12 · Almejas en salsa verde
+
+Professional food photography, close-up 3/4 angle: open clams in a vivid green
+parsley, garlic and white wine sauce, served in a dark earthenware cazuela,
+glossy sauce, a small dried chilli and plenty of chopped fresh parsley. Rustic
+dark wooden table, warm moody side lighting, steam, shallow depth of field.
+4:3, photorealistic.
+
+## 13 · Brandada de bacalao
+
+Professional food photography, close-up 3/4 angle: creamy whipped salt cod
+brandade, pale ivory and silky, served in a dark ceramic dish with a lightly
+gratinated golden top, a drizzle of extra virgin olive oil and a few toasted
+bread soldiers on the side. Rustic dark wooden table, warm moody side lighting,
+shallow depth of field. 4:3, photorealistic.
+
+## 14 · Gambas al horno
+
+Professional food photography, close-up 3/4 angle: whole baked prawns on a dark
+stoneware dish over coarse salt, glistening with garlic, lemon, chilli and olive
+oil, scattered fresh parsley and lemon wedges. Rustic dark wooden table, warm
+moody side lighting, shallow depth of field. 4:3, photorealistic.
