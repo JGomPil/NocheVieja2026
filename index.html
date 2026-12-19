@@ -302,7 +302,7 @@
       position: absolute; left: 0; right: 0; bottom: 0;
       line-height: 0; pointer-events: none;
     }
-    .deco-trees { z-index: 6; }
+    .deco-trees { z-index: 5; }
     .deco-drift { z-index: 7; }
     .deco-drift.is-top, .deco-trees.is-top {
       bottom: auto; top: 0; transform: scaleY(-1);
@@ -330,6 +330,97 @@
       box-shadow: 0 2px 7px rgba(0,0,0,.22);
     }
 
+    /* ---------- Muñeco de nieve ---------- */
+    #snowman-wrap {
+      position: absolute;
+      right: clamp(0.25rem, 3.5vw, 5rem);
+      bottom: 16px;
+      z-index: 6;
+      height: clamp(188px, 32vw, 430px);
+      aspect-ratio: 300 / 440;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #snowman {
+      width: 100%; height: 100%; overflow: visible;
+      animation: smBob 6.5s ease-in-out infinite;
+      transition: filter .3s ease;
+    }
+    @keyframes smBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    #snowman-wrap:hover #snowman,
+    #snowman-wrap:focus-visible #snowman {
+      filter: drop-shadow(0 0 24px rgba(227, 200, 157, .38));
+    }
+    #snowman-wrap:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 8px;
+      border-radius: 1rem;
+    }
+
+    .sm-scarf-tail {
+      transform-box: view-box;
+      transform-origin: 182px 212px;
+      animation: smScarf 3.8s ease-in-out infinite;
+    }
+    @keyframes smScarf {
+      0%, 100% { transform: rotate(-3deg); }
+      50%      { transform: rotate(8deg); }
+    }
+
+    #sm-arm-right {
+      transform-box: view-box;
+      transform-origin: 204px 252px;
+    }
+    #snowman-wrap.is-greeting #sm-arm-right { animation: smWave .5s ease-in-out 4; }
+    @keyframes smWave {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-28deg); }
+    }
+
+    #sm-hat {
+      transform-box: view-box;
+      transform-origin: 150px 122px;
+      transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+    }
+    #snowman-wrap.is-greeting #sm-hat { transform: translateY(-18px) rotate(-12deg); }
+
+    #sm-bubble {
+      position: absolute; left: 50%; bottom: 96%;
+      transform: translate(-50%, 10px) scale(.94);
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
+      background: var(--paper); color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: .6rem .95rem;
+      width: max-content; max-width: min(250px, 58vw);
+      text-align: center;
+      font-size: .82rem; font-weight: 500; line-height: 1.35;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .34);
+    }
+    #sm-bubble::after {
+      content: ""; position: absolute; top: 100%; left: 50%;
+      transform: translateX(-50%);
+      border: 8px solid transparent;
+      border-top-color: var(--paper);
+    }
+    #snowman-wrap.is-greeting #sm-bubble { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+    .sm-burst {
+      position: absolute; left: 50%; top: 30%;
+      width: 7px; height: 7px; border-radius: 9999px;
+      background: #fff; pointer-events: none;
+      box-shadow: 0 0 8px rgba(255, 255, 255, .8);
+      animation: smBurst .95s ease-out forwards;
+    }
+    @keyframes smBurst {
+      from { transform: translate(-50%, -50%) scale(1);   opacity: .95; }
+      to   { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(.25); opacity: 0; }
+    }
+
     /* ---------- Accesibilidad: movimiento reducido ---------- */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -352,6 +443,7 @@
         display: none !important;
       }
       .dish-image-wrap::after { display: none !important; }
+      #snowman-wrap { display: none !important; }
       .hero-bg {
         background: none !important;
         min-height: auto !important;
@@ -470,6 +562,88 @@
     </div>
 
     <div class="deco-trees" data-fill="#101e18" aria-hidden="true"></div>
+
+    <div id="snowman-wrap" role="button" tabindex="0"
+         aria-label="Muñeco de nieve. Púlsalo para que te salude."
+         title="¡Púlsame!"
+         onclick="snowmanGreet()"
+         onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); snowmanGreet(); }">
+      <div id="sm-bubble" role="status" aria-live="polite"></div>
+      <svg id="snowman" viewBox="0 0 300 440" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="smBall" cx="36%" cy="26%" r="80%">
+            <stop offset="0%"   stop-color="#ffffff"/>
+            <stop offset="58%"  stop-color="#edf3f4"/>
+            <stop offset="100%" stop-color="#bccdd0"/>
+          </radialGradient>
+          <linearGradient id="smCarrot" x1="0" y1="0" x2="1" y2="0.2">
+            <stop offset="0%"   stop-color="#f3993a"/>
+            <stop offset="100%" stop-color="#cf5d18"/>
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="150" cy="428" rx="98" ry="13" fill="#000814" opacity=".3"/>
+
+        <g id="sm-arm-left" stroke="#6b4a2f" stroke-width="7" stroke-linecap="round">
+          <path d="M98 254 L32 216"/>
+          <path d="M62 233 L48 210"/>
+          <path d="M48 226 L30 230"/>
+        </g>
+        <g id="sm-arm-right" stroke="#6b4a2f" stroke-width="7" stroke-linecap="round">
+          <path d="M202 254 L268 218"/>
+          <path d="M238 234 L252 211"/>
+          <path d="M252 227 L270 231"/>
+        </g>
+
+        <circle cx="150" cy="352" r="82" fill="url(#smBall)"/>
+        <circle cx="150" cy="250" r="60" fill="url(#smBall)"/>
+        <circle cx="150" cy="158" r="45" fill="url(#smBall)"/>
+
+        <g fill="#2b2b2b">
+          <circle cx="150" cy="286" r="6.5"/>
+          <circle cx="150" cy="320" r="6.5"/>
+          <circle cx="150" cy="354" r="6.5"/>
+        </g>
+
+        <path d="M108 196 Q150 222 192 196 Q195 211 190 220 Q150 242 110 220 Q105 209 108 196 Z" fill="#9e2b3a"/>
+        <g class="sm-scarf-tail">
+          <path d="M184 212 Q210 252 198 296 L172 290 Q182 250 166 219 Z" fill="#8a2230"/>
+          <path d="M173 291 l25 6 -4 13 -25 -6 z" fill="#731b27"/>
+        </g>
+
+        <g class="sm-eye">
+          <circle class="sm-socket" cx="133" cy="150" r="7.5" fill="#2b2b2b"/>
+          <circle class="sm-pupil"  cx="133" cy="150" r="2.7" fill="#f7fbfb"/>
+        </g>
+        <g class="sm-eye">
+          <circle class="sm-socket" cx="165" cy="150" r="7.5" fill="#2b2b2b"/>
+          <circle class="sm-pupil"  cx="165" cy="150" r="2.7" fill="#f7fbfb"/>
+        </g>
+
+        <path d="M150 163 L150 176 L199 171 Z" fill="url(#smCarrot)"/>
+        <path d="M150 163 L150 176 L199 171 Z" fill="#000" opacity=".08"/>
+
+        <g fill="#2b2b2b">
+          <circle cx="126" cy="180" r="3"/><circle cx="136" cy="187" r="3"/>
+          <circle cx="148" cy="190" r="3"/><circle cx="160" cy="188" r="3"/>
+          <circle cx="170" cy="182" r="3"/>
+        </g>
+
+        <g id="sm-hat">
+          <ellipse cx="150" cy="122" rx="63" ry="12" fill="#1b1b1b"/>
+          <path d="M118 122 L118 60 Q118 52 126 52 L174 52 Q182 52 182 60 L182 122 Z" fill="#272727"/>
+          <path d="M118 122 L118 60 Q118 52 126 52 L136 52 L136 122 Z" fill="#333"/>
+          <rect x="118" y="103" width="64" height="16" fill="#9e2b3a"/>
+          <g transform="translate(174 101)">
+            <path d="M0 2 Q11 -7 23 -1 Q11 7 0 2 Z" fill="#2f5139"/>
+            <path d="M3 7 Q14 2 25 9 Q13 14 3 7 Z" fill="#24402f"/>
+            <circle cx="13" cy="4" r="3.4" fill="#c33a2c"/>
+            <circle cx="20" cy="8" r="2.8" fill="#a32d22"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
     <div class="deco-drift" data-fill="#f6f3eb" aria-hidden="true"></div>
   </header>
 
@@ -646,61 +820,6 @@
   </section>
 
 
-  <!-- CRÉDITOS FOTOGRÁFICOS -->
-  <section id="creditos" class="no-print bg-forest text-[#8fa297] px-6 pt-10 pb-2">
-    <div class="w-full max-w-6xl mx-auto">
-      <h2 class="text-[0.65rem] uppercase tracking-[0.22em] font-bold text-gold-light/80 mb-3">Créditos fotográficos</h2>
-      <p class="text-xs leading-relaxed mb-4 max-w-3xl">
-        Las fotografías de los platos 01 a 08 están generadas por IA. Las de los platos 09 a 14
-        proceden de Wikimedia Commons, recortadas y reescaladas para esta página; cada una
-        conserva la licencia de su autor. El plato 15 todavía espera su foto.
-      </p>
-      <ul class="text-xs space-y-1.5 columns-1 sm:columns-2 [&>li]:break-inside-avoid">
-          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span class="font-serif text-gold-light/80">09</span>
-            <span class="text-[#9fb0a5]">Cangrejo a la ensalada mediterránea</span>
-            <span class="text-[#7f9087]">·</span>
-            <a href="https://commons.wikimedia.org/wiki/File:Centollo_Castro_Urdiales.jpg" target="_blank" rel="noopener" class="text-[#c9d4cc] hover:text-gold-light underline decoration-dotted underline-offset-2">Larra Jungle Princess from Kuala Lumpur, Malaysia</a>
-            <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" class="text-[#7f9087] hover:text-gold-light">(CC BY 2.0)</a>
-          </li>
-          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span class="font-serif text-gold-light/80">10</span>
-            <span class="text-[#9fb0a5]">Torta de patata con mayonesa de aguacate y salmón ahumado</span>
-            <span class="text-[#7f9087]">·</span>
-            <a href="https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Open_sandwich_with_smoked_salmon,_avocado,_and_coleslaw.jpg" target="_blank" rel="noopener" class="text-[#c9d4cc] hover:text-gold-light underline decoration-dotted underline-offset-2">HaJunkiyada</a>
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" class="text-[#7f9087] hover:text-gold-light">(CC BY-SA 4.0)</a>
-          </li>
-          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span class="font-serif text-gold-light/80">11</span>
-            <span class="text-[#9fb0a5]">Vasito de pulpo con puré de patata</span>
-            <span class="text-[#7f9087]">·</span>
-            <a href="https://commons.wikimedia.org/wiki/File:Pulpo_a_la_gallega_-_jlastras.jpg" target="_blank" rel="noopener" class="text-[#c9d4cc] hover:text-gold-light underline decoration-dotted underline-offset-2">Javier Lastras from España/Spain</a>
-            <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" class="text-[#7f9087] hover:text-gold-light">(CC BY 2.0)</a>
-          </li>
-          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span class="font-serif text-gold-light/80">12</span>
-            <span class="text-[#9fb0a5]">Almejas en salsa verde</span>
-            <span class="text-[#7f9087]">·</span>
-            <a href="https://commons.wikimedia.org/wiki/File:Spanien2013_Almejas_a_la_Marinera_1.JPG" target="_blank" rel="noopener" class="text-[#c9d4cc] hover:text-gold-light underline decoration-dotted underline-offset-2">Gordito1869</a>
-            <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener" class="text-[#7f9087] hover:text-gold-light">(CC BY 3.0)</a>
-          </li>
-          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span class="font-serif text-gold-light/80">13</span>
-            <span class="text-[#9fb0a5]">Brandada de bacalao</span>
-            <span class="text-[#7f9087]">·</span>
-            <a href="https://commons.wikimedia.org/wiki/File:Brandade_de_morue_au_pommes_de_terre_1.JPG" target="_blank" rel="noopener" class="text-[#c9d4cc] hover:text-gold-light underline decoration-dotted underline-offset-2">Marianne Casamance</a>
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" class="text-[#7f9087] hover:text-gold-light">(CC BY-SA 4.0)</a>
-          </li>
-          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span class="font-serif text-gold-light/80">14</span>
-            <span class="text-[#9fb0a5]">Gambas al horno</span>
-            <span class="text-[#7f9087]">·</span>
-            <a href="https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg" target="_blank" rel="noopener" class="text-[#c9d4cc] hover:text-gold-light underline decoration-dotted underline-offset-2">Banej</a>
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" class="text-[#7f9087] hover:text-gold-light">(CC BY-SA 4.0)</a>
-          </li>
-      </ul>
-    </div>
-  </section>
 
   <!-- PIE -->
   <footer class="bg-forest text-[#b8c4bc]">
@@ -1210,6 +1329,77 @@
       });
     }
 
+    /* ---------- Muñeco de nieve ---------- */
+    const SNOWMAN_FRASES = [
+      "¡Feliz Nochevieja!",
+      "¿Ya tienes las uvas peladas?",
+      "Doce uvas, doce deseos.",
+      "Yo de cenar nada, gracias.",
+      "Cuidado con atragantarse en la campanada diez.",
+      "Que no se te olvide enfriar el cava.",
+      "Aquí fuera hace un frío estupendo.",
+      "Las gambas al horno, de las últimas.",
+      "¿Me guardas un canapé?",
+      "Nos vemos en 2027."
+    ];
+
+    function burstSnow(wrap) {
+      for (let i = 0; i < 16; i++) {
+        const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.4;
+        const dist = 60 + Math.random() * 90;
+        const s = document.createElement("span");
+        s.className = "sm-burst";
+        s.style.setProperty("--bx", `${(Math.cos(ang) * dist).toFixed(0)}px`);
+        s.style.setProperty("--by", `${(Math.sin(ang) * dist - 30).toFixed(0)}px`);
+        s.style.width = s.style.height = `${(Math.random() * 5 + 4).toFixed(1)}px`;
+        s.style.animationDelay = `${(Math.random() * 0.12).toFixed(2)}s`;
+        wrap.appendChild(s);
+        setTimeout(() => s.remove(), 1200);
+      }
+    }
+
+    function snowmanGreet() {
+      const wrap = document.getElementById("snowman-wrap");
+      if (!wrap) return;
+      const bubble = document.getElementById("sm-bubble");
+      if (!wrap.classList.contains("is-greeting")) {
+        bubble.textContent = SNOWMAN_FRASES[Math.floor(Math.random() * SNOWMAN_FRASES.length)];
+      }
+      wrap.classList.add("is-greeting");
+      burstSnow(wrap);
+      clearTimeout(wrap._saludo);
+      wrap._saludo = setTimeout(() => wrap.classList.remove("is-greeting"), 3000);
+    }
+
+    /* Los ojos siguen al ratón */
+    function initEyeTracking() {
+      const ojos = [...document.querySelectorAll(".sm-eye")].map(g => ({
+        socket: g.querySelector(".sm-socket"),
+        pupil:  g.querySelector(".sm-pupil")
+      }));
+      if (!ojos.length) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      let raf = null, mx = 0, my = 0;
+      const mover = () => {
+        raf = null;
+        ojos.forEach(({ socket, pupil }) => {
+          const r = socket.getBoundingClientRect();
+          if (!r.width) return;
+          const dx = mx - (r.left + r.width / 2);
+          const dy = my - (r.top + r.height / 2);
+          const d = Math.hypot(dx, dy) || 1;
+          const k = Math.min(1, d / 240) * 3.4;
+          pupil.setAttribute("transform",
+            `translate(${(dx / d * k).toFixed(2)} ${(dy / d * k).toFixed(2)})`);
+        });
+      };
+      window.addEventListener("mousemove", e => {
+        mx = e.clientX; my = e.clientY;
+        if (!raf) raf = requestAnimationFrame(mover);
+      }, { passive: true });
+    }
+
     /* ---------- Nieve ---------- */
     function renderSnow() {
       const layer = document.getElementById("snow");
@@ -1347,6 +1537,7 @@
       renderBaubles();
       renderLandscape();
       renderSnow();
+      initEyeTracking();
       buildShoppingList();
       updateCountdown();
       setInterval(updateCountdown, 1000);
