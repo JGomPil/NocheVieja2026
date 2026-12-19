@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14251f">
+  <meta name="description" content="Una velada para compartir. Menú de Nochevieja 2026 con 14 aperitivos, marcas dietéticas e ingredientes.">
+  <title>Nochevieja 2026 · Una velada para compartir</title>
+
+  <!-- Google Fonts: Playfair Display & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#172820',
+            pine: '#243b30',
+            ink: '#172820',
+            muted: '#69766e',
+            cream: '#f6f3eb',
+            paper: '#fffdf8',
+            gold: '#b58b51',
+            'gold-light': '#e3c89d',
+            line: '#e7e1d5',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --forest: #172820;
+      --pine: #243b30;
+      --ink: #172820;
+      --muted: #69766e;
+      --cream: #f6f3eb;
+      --paper: #fffdf8;
+      --gold: #b58b51;
+      --gold-light: #e3c89d;
+      --line: #e7e1d5;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hero background */
+    .hero-bg {
+      background:
+        linear-gradient(105deg, rgba(23, 40, 32, 0.94) 0%, rgba(36, 59, 48, 0.78) 54%, rgba(23, 40, 32, 0.58) 100%),
+        url("https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=2200&q=85") center 45% / cover no-repeat;
+    }
+
+    /* Card hover zoom */
+    .dish-card .dish-img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dish-card:hover .dish-img {
+      transform: scale(1.05);
+    }
+
+    /* Subtle fade-in for filtered cards */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Modal transitions */
+    #recipe-modal {
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #recipe-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    #recipe-modal .modal-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transform: translateY(18px) scale(0.985);
+      opacity: 0;
+    }
+    #recipe-modal.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Scrollbar styling inside modal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #d8cfc0;
+      border-radius: 9999px;
+    }
+
+    /* Print styles */
+    @media print {
+      @page {
+        margin: 14mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #172820 !important;
+      }
+      nav, #filters, #countdown-box, .no-print, #recipe-modal, .dish-image-wrap, .view-recipe-hint {
+        display: none !important;
+      }
+      .hero-bg {
+        background: none !important;
+        min-height: auto !important;
+        padding: 8mm 0 6mm 0 !important;
+        color: #172820 !important;
+        border-bottom: 2px solid #b58b51;
+      }
+      .hero-bg h1, .hero-bg p, .hero-bg .eyebrow, .hero-bg .hero-meta span {
+        color: #172820 !important;
+      }
+      #menu-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+      .dish-card {
+        break-inside: avoid;
+        border: 1px solid #d9d1c3 !important;
+        box-shadow: none !important;
+        padding: 12px !important;
+        background: #ffffff !important;
+      }
+      .note-section {
+        break-inside: avoid;
+        background: #f6f3eb !important;
+        border: 1px solid #e7e1d5 !important;
+      }
+      footer, .closing-section {
+        background: #ffffff !important;
+        color: #172820 !important;
+        padding: 14px 0 !important;
+        border-top: 1px solid #e7e1d5;
+      }
+      .closing-section h2, .closing-section p, .closing-section .kicker {
+        color: #172820 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-light/40 selection:text-forest">
+
+  <!-- HERO EDITORIAL -->
+  <header class="hero-bg relative min-h-[86vh] flex items-center text-white px-6 py-20 sm:py-24">
+    <div class="w-full max-w-6xl mx-auto">
+      <div class="eyebrow inline-flex items-center gap-3 text-[0.72rem] tracking-[0.26em] uppercase font-bold text-gold-light mb-7">
+        <span class="w-8 h-[1px] bg-gold-light/70"></span>
+        31 · 12 · 2026 &nbsp;/&nbsp; Una noche especial
+      </div>
+
+      <h1 class="font-serif font-medium text-[clamp(3.1rem,7.8vw,6.4rem)] leading-[0.98] tracking-tight max-w-3xl mb-6">
+        Una velada<br><span class="italic font-normal text-gold-light">para compartir.</span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-[#f0eee7]/90 max-w-xl leading-relaxed mb-9">
+        Despedimos el año alrededor de la mesa, con pequeños bocados con nombres de estrella Michelin, buenos ingredientes y la mejor compañía.
+      </p>
+
+      <div class="hero-meta flex flex-wrap gap-x-7 gap-y-3 text-sm text-[#e7ddca] mb-12">
+        <span class="inline-flex items-center gap-2.5">
+          <i class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></i>
+          Nochevieja 2026
+        </span>
+        <span class="inline-flex items-center gap-2.5">
+          <i class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></i>
+          Cena de 14 aperitivos
+        </span>
+        <span class="inline-flex items-center gap-2.5">
+          <i class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></i>
+          En casa, juntos
+        </span>
+      </div>
+
+      <!-- Countdown Timer -->
+      <div id="countdown-box" class="inline-flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7 bg-forest/75 backdrop-blur-md border border-gold-light/25 rounded-2xl px-6 py-4 shadow-2xl">
+        <div class="text-[0.68rem] uppercase tracking-[0.2em] text-gold-light font-semibold">
+          Cuenta atrás<br class="hidden sm:block"> para el brindis
+        </div>
+        <div class="h-px sm:h-8 w-full sm:w-px bg-gold-light/20"></div>
+        <div class="flex items-center gap-5 sm:gap-6 font-serif tabular-nums" aria-live="polite">
+          <div class="text-center min-w-[44px]">
+            <div id="cd-days" class="text-2xl sm:text-3xl font-medium text-white leading-none">--</div>
+            <div class="text-[0.62rem] font-sans uppercase tracking-[0.16em] text-[#d5ddd6] mt-1">Días</div>
+          </div>
+          <span class="text-gold-light/50 text-xl -mt-3">:</span>
+          <div class="text-center min-w-[44px]">
+            <div id="cd-hours" class="text-2xl sm:text-3xl font-medium text-white leading-none">--</div>
+            <div class="text-[0.62rem] font-sans uppercase tracking-[0.16em] text-[#d5ddd6] mt-1">Horas</div>
+          </div>
+          <span class="text-gold-light/50 text-xl -mt-3">:</span>
+          <div class="text-center min-w-[44px]">
+            <div id="cd-mins" class="text-2xl sm:text-3xl font-medium text-white leading-none">--</div>
+            <div class="text-[0.62rem] font-sans uppercase tracking-[0.16em] text-[#d5ddd6] mt-1">Min</div>
+          </div>
+          <span class="text-gold-light/50 text-xl -mt-3">:</span>
+          <div class="text-center min-w-[44px]">
+            <div id="cd-secs" class="text-2xl sm:text-3xl font-medium text-gold-light leading-none">--</div>
+            <div class="text-[0.62rem] font-sans uppercase tracking-[0.16em] text-[#d5ddd6] mt-1">Seg</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="no-print mt-10">
+        <a href="#menu" class="inline-flex items-center gap-2.5 bg-gold hover:bg-[#c59b60] text-forest font-semibold text-sm px-6 py-3.5 rounded-full transition-all shadow-lg hover:shadow-xl">
+          Ver el menú
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="bg-pine/95 backdrop-blur-md text-white sticky top-0 z-40 border-b border-white/10">
+    <div class="w-full max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="font-serif tracking-[0.06em] text-base sm:text-lg whitespace-nowrap">
+        NOCHEVIEJA <span class="text-gold-light">/</span> 2026
+      </a>
+      <div class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm">
+        <a href="#menu" class="text-[#e9e5da] hover:text-gold-light transition-colors">El menú</a>
+        <a href="#detalle" class="text-[#e9e5da] hover:text-gold-light transition-colors">La velada</a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 bg-white/10 hover:bg-gold hover:text-forest text-white border border-white/15 hover:border-gold px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+          <span>Imprimir</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="w-full max-w-6xl mx-auto px-5 sm:px-6">
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="pt-16 sm:pt-20 pb-14 sm:pb-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-7">
+        <div>
+          <div class="text-gold text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1">Carta de aperitivos</div>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink">El menú</h2>
+        </div>
+        <p class="text-muted text-sm">
+          14 elaboraciones · Pulsa un plato para ver sus ingredientes
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FILTERS -->
+      <div id="filters" class="flex flex-wrap gap-2.5 mb-9" role="tablist" aria-label="Filtrar platos por categoría o dieta">
+        <!-- Buttons injected by JS -->
+      </div>
+
+      <!-- DISHES GRID -->
+      <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- LA VELADA / EDITORIAL NOTE -->
+    <section id="detalle" class="pb-16 sm:pb-20">
+      <aside class="note-section bg-[#eae5d9] rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start border border-line/80">
+        <div class="font-serif text-gold text-4xl leading-none select-none">✳</div>
+        <div class="flex-1">
+          <h3 class="font-serif text-2xl sm:text-[1.65rem] text-ink mb-2">El plan es sencillo</h3>
+          <p class="text-[#4f5d54] text-sm sm:text-[0.95rem] leading-relaxed mb-4">
+            Una cena sin plato principal: catorce propuestas para probar, compartir y disfrutar sin prisas.
+          </p>
+          <p class="text-[#4f5d54] text-sm sm:text-[0.95rem] leading-relaxed border-t border-[#d8d0c0] pt-4">
+            <strong class="text-ink font-semibold">Nota sobre las gambas al horno:</strong> la receta y el aliño definitivo siguen abiertos a debate en la mesa, aunque la versión con ajo, limón y hierbas aromáticas parte con ventaja.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <!-- CLOSING SECTION -->
+  <section class="closing-section text-center bg-pine text-white py-20 px-6">
+    <div class="kicker text-gold-light text-[0.72rem] uppercase tracking-[0.22em] font-bold mb-3">
+      31 de diciembre · 2026
+    </div>
+    <h2 class="font-serif text-[clamp(2rem,4.5vw,3.2rem)] leading-tight mb-3">
+      Que no falten motivos para brindar.
+    </h2>
+    <p class="text-[#d5ddd6] text-base sm:text-lg max-w-md mx-auto">
+      Feliz entrada de año.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-6 px-4 text-xs tracking-wide bg-forest text-[#b8c4bc]">
+    Una noche especial · Nochevieja 2026 · Una velada para compartir
+  </footer>
+
+  <!-- RECIPE MODAL (INGREDIENTS ONLY) -->
+  <div
+    id="recipe-modal"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 opacity-0 invisible"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <!-- Backdrop -->
+    <div class="fixed inset-0 bg-forest/80 backdrop-blur-sm" onclick="closeModal()"></div>
+
+    <!-- Modal Panel -->
+    <div class="modal-panel relative z-10 w-full max-w-2xl max-h-[90vh] bg-paper rounded-3xl overflow-hidden shadow-2xl border border-line flex flex-col">
+      <!-- Close Button -->
+      <button
+        type="button"
+        onclick="closeModal()"
+        aria-label="Cerrar"
+        class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-forest/80 hover:bg-forest text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Scrollable content -->
+      <div class="overflow-y-auto custom-scroll flex-1">
+        <!-- Header Media -->
+        <div id="modal-media" class="relative aspect-[16/10] w-full bg-forest overflow-hidden"></div>
+
+        <!-- Body: Title, Subtitle, Diet Badges & Ingredients only -->
+        <div class="p-6 sm:p-8 space-y-5">
+          <div>
+            <div class="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold font-bold mb-1">
+              <span id="modal-number" class="font-serif text-base">01</span>
+              <span>·</span>
+              <span id="modal-category"></span>
+            </div>
+            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl leading-snug text-ink"></h3>
+            <p id="modal-subtitle" class="text-sm text-muted italic mt-1"></p>
+          </div>
+
+          <div id="modal-diets" class="flex flex-wrap gap-2"></div>
+
+          <div class="pt-2 border-t border-line">
+            <h4 class="font-serif text-lg text-ink mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gold"></span>
+              Ingredientes
+            </h4>
+            <ul id="modal-ingredients" class="flex flex-wrap gap-2"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DISHES = [
+      {
+        id: "01",
+        image: "img/01.jpg",
+        title: "Canto al Pato en Tres Actos y Alba de Codorniz",
+        subtitle: "Blini de pato, foie y huevo de codorniz",
+        category: "Carne y foie",
+        diets: ["Apto diabéticos"],
+        ingredients: ["Blini", "Pato desmigado", "Foie", "Huevo de codorniz", "Mantequilla", "Pimienta negra"]
+      },
+      {
+        id: "02",
+        image: "img/02.jpg",
+        title: "Crujiente Viaje a Cantón en Marisco Tostado",
+        subtitle: "Sándwich de gamba china",
+        category: "Marisco",
+        diets: [],
+        ingredients: ["Pan de molde", "Gambas", "Huevo", "Jengibre", "Ajo", "Salsa de soja", "Semillas de sésamo"]
+      },
+      {
+        id: "03",
+        image: "img/03.jpg",
+        title: "Sinfonía de Otoño en Hojaldre y Nube Azul",
+        subtitle: "Hojaldre de pera, cebolla caramelizada y queso azul",
+        category: "Vegetariano / Hojaldre",
+        diets: ["Vegetariano"],
+        ingredients: ["Masa de hojaldre", "Pera", "Cebolla", "Queso azul", "Mantequilla", "Tomillo", "Nueces"]
+      },
+      {
+        id: "04",
+        image: "img/04.jpg",
+        title: "Esferas del Atlántico en Calma Dorada",
+        subtitle: "Albóndigas de langostinos",
+        category: "Marisco",
+        diets: [],
+        ingredients: ["Langostinos", "Huevo", "Pan rallado", "Ajo", "Perejil", "Aceite de oliva", "Limón"]
+      },
+      {
+        id: "05",
+        image: "img/05.jpg",
+        title: "Gruta de Tierra y Tentáculo Braseado",
+        subtitle: "Champiñón relleno de pulpo",
+        category: "Marisco",
+        diets: ["Sin gluten", "Apto diabéticos"],
+        ingredients: ["Champiñones portobello", "Pulpo cocido", "Aceite de oliva virgen extra", "Pimentón de la Vera", "Ajo", "Perejil", "Sal en escamas"]
+      },
+      {
+        id: "06",
+        image: "img/06.jpg",
+        title: "El Susurro del Bosque bajo Yema de Oro",
+        subtitle: "Huevo crujiente con crema de boletus y foie",
+        category: "Carne y foie",
+        diets: [],
+        ingredients: ["Huevo", "Boletus", "Nata líquida", "Foie", "Cebolla", "Panko", "Aceite de oliva", "Sal"]
+      },
+      {
+        id: "07",
+        image: "img/07.jpg",
+        title: "Concha de Afrodita bajo Rubí de Huerta",
+        subtitle: "Vieira con cobertura de tomate y gamba",
+        category: "Marisco",
+        diets: ["Apto diabéticos"],
+        ingredients: ["Vieiras en su concha", "Gambas", "Tomate natural", "Ajo", "Aceite de oliva", "Perejil", "Pan rallado"]
+      },
+      {
+        id: "08",
+        image: "img/08.jpg",
+        title: "Nube de Mantequilla y Crustáceo en Abrazo de Ajo",
+        subtitle: "Brioche de langostino con alioli",
+        category: "Marisco",
+        diets: [],
+        ingredients: ["Pan brioche", "Langostinos", "Alioli", "Ajo", "Aceite de oliva", "Cebollino", "Ralladura de limón"]
+      },
+      {
+        id: "09",
+        image: "img/09.jpg",
+        title: "Brisa del Egeo en Cuerpo de Crustáceo",
+        subtitle: "Cangrejo a la ensalada mediterránea",
+        category: "Marisco",
+        diets: ["Sin gluten", "Apto diabéticos"],
+        ingredients: ["Carne de cangrejo", "Pepino", "Tomate cherry", "Cebolla morada", "Aceitunas negras", "Aceite de oliva virgen extra", "Limón", "Eneldo"]
+      },
+      {
+        id: "10",
+        image: "img/10.jpg",
+        title: "Milhojas de Patata, Oro Verde y Humo del Norte",
+        subtitle: "Torta de patata con mayonesa de aguacate y salmón ahumado",
+        category: "Pescado",
+        diets: ["Sin gluten"],
+        ingredients: ["Patata", "Salmón ahumado", "Aguacate", "Mayonesa", "Zumo de lima", "Eneldo", "Pimienta negra"]
+      },
+      {
+        id: "11",
+        image: "img/11.jpg",
+        title: "Velo de Mar y Terciopelo de Tubérculo",
+        subtitle: "Vasito de pulpo con puré de patata",
+        category: "Marisco",
+        diets: ["Sin gluten"],
+        ingredients: ["Pulpo cocido", "Patata", "Mantequilla", "Leche", "Aceite de oliva virgen extra", "Pimentón dulce", "Pimentón picante", "Sal en escamas"]
+      },
+      {
+        id: "12",
+        image: "img/12.jpg",
+        title: "Susurro de Ría en Esmeralda de Perejil",
+        subtitle: "Almejas en salsa verde",
+        category: "Marisco",
+        diets: ["Sin gluten", "Apto diabéticos"],
+        ingredients: ["Almejas", "Ajo", "Perejil fresco", "Vino blanco seco", "Aceite de oliva virgen extra", "Guindilla", "Sal"]
+      },
+      {
+        id: "13",
+        image: "img/13.jpg",
+        title: "Nieve Salada del Cantábrico en Crema de Seda",
+        subtitle: "Brandada de bacalao",
+        category: "Pescado",
+        diets: ["Sin gluten", "Apto diabéticos"],
+        ingredients: ["Bacalao desalado", "Aceite de oliva virgen extra", "Leche", "Ajo", "Patata", "Pimienta blanca"]
+      },
+      {
+        id: "14",
+        image: "img/14.jpg",
+        title: "Danza Nocturna de Gambas al Vapor de Limón",
+        subtitle: "Gambas al horno",
+        category: "Marisco",
+        diets: ["Sin gluten", "Apto diabéticos"],
+        ingredients: ["Gambas enteras", "Ajo", "Limón", "Perejil fresco", "Aceite de oliva virgen extra", "Sal gruesa", "Guindilla"]
+      }
+    ];
+
+    const DIET_STYLES = {
+      "Sin gluten": "bg-[#efe6d2] text-[#7a5b24] border-[#dcc79c]",
+      "Vegetariano": "bg-[#e2eee5] text-[#245233] border-[#bdd8c5]",
+      "Apto diabéticos": "bg-[#e4edf4] text-[#244c69] border-[#bdd0e0]"
+    };
+
+    const DIET_ICONS = {
+      "Sin gluten": "🌾",
+      "Vegetariano": "🌿",
+      "Apto diabéticos": "💧"
+    };
+
+    const FILTERS = [
+      { id: "Todos", label: "Todos" },
+      { id: "Marisco", label: "Marisco" },
+      { id: "Pescado", label: "Pescado" },
+      { id: "Carne y foie", label: "Carne y foie" },
+      { id: "Vegetariano / Hojaldre", label: "Vegetariano / Hojaldre" },
+      { id: "Sin gluten", label: "Sin gluten" },
+      { id: "Vegetariano", label: "Vegetariano" },
+      { id: "Apto diabéticos", label: "Apto diabéticos" }
+    ];
+
+    let activeFilter = "Todos";
+
+    function matchesFilter(dish, filter) {
+      if (filter === "Todos") return true;
+      return dish.category === filter || dish.diets.includes(filter);
+    }
+
+    function renderDietBadges(diets) {
+      if (!diets || !diets.length) return "";
+      return diets.map(d => `
+        <span class="inline-flex items-center gap-1 text-[0.65rem] font-semibold px-2.5 py-1 rounded-full border ${DIET_STYLES[d] || 'bg-cream text-ink border-line'}">
+          <span>${DIET_ICONS[d] || "●"}</span>
+          ${d}
+        </span>
+      `).join("");
+    }
+
+    function renderMediaBlock(dish) {
+      return `
+        <div class="relative w-full h-full bg-forest overflow-hidden">
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-5"
+               style="background: radial-gradient(circle at 32% 22%, #2d4a3a 0%, #172820 72%);">
+            <div class="absolute inset-0 opacity-[0.08]"
+                 style="background-image: repeating-linear-gradient(135deg, #e3c89d 0 1px, transparent 1px 12px);"></div>
+            <div class="relative font-serif text-gold-light/85 text-[2.1rem] leading-none mb-2.5">${dish.id}</div>
+            <div class="relative w-9 h-px bg-gold/70 mb-3"></div>
+            <div class="relative font-serif italic text-[#e7ddca]/90 text-sm leading-snug max-w-[82%]">${dish.subtitle}</div>
+          </div>
+          <img
+            src="${dish.image}"
+            alt="${dish.subtitle}"
+            loading="lazy"
+            onerror="this.remove();"
+            class="dish-img relative z-10 w-full h-full object-cover"
+          >
+        </div>
+      `;
+    }
+
+    function renderFilters() {
+      const container = document.getElementById("filters");
+      container.innerHTML = FILTERS.map(f => {
+        const count = DISHES.filter(d => matchesFilter(d, f.id)).length;
+        const isActive = activeFilter === f.id;
+        return `
+          <button
+            type="button"
+            onclick="setFilter('${f.id.replace(/'/g, "\\'")}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer border ${
+              isActive
+                ? "bg-pine text-white border-pine shadow-md"
+                : "bg-paper text-ink border-line hover:border-gold hover:text-forest"
+            }"
+          >
+            ${f.label} <span class="ml-1 opacity-70 text-xs">(${count})</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setFilter(filter) {
+      activeFilter = filter;
+      renderFilters();
+      renderDishes();
+    }
+
+    function renderDishes() {
+      const grid = document.getElementById("menu-grid");
+      const filtered = DISHES.filter(d => matchesFilter(d, activeFilter));
+
+      grid.innerHTML = filtered.map((dish, idx) => `
+        <article
+          onclick="openModal('${dish.id}')"
+          class="dish-card animate-fade-up group bg-paper border border-line hover:border-gold/70 rounded-2xl overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+          style="animation-delay: ${Math.min(idx * 35, 300)}ms"
+        >
+          <div class="dish-image-wrap relative aspect-[16/10] w-full overflow-hidden bg-forest">
+            ${renderMediaBlock(dish)}
+            <div class="absolute top-3 left-3 z-20 bg-forest/85 backdrop-blur-sm text-gold-light font-serif text-sm px-2.5 py-1 rounded-lg border border-gold-light/20">
+              ${dish.id}
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 flex-1 flex flex-col">
+            <div class="text-[0.65rem] uppercase tracking-[0.16em] text-gold font-bold mb-1.5">
+              ${dish.category}
+            </div>
+            <h3 class="font-serif text-[1.2rem] leading-snug text-ink group-hover:text-pine transition-colors mb-1">
+              ${dish.title}
+            </h3>
+            <div class="text-[0.82rem] text-muted italic font-medium mb-4">
+              ${dish.subtitle}
+            </div>
+
+            ${dish.diets.length ? `
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                ${renderDietBadges(dish.diets)}
+              </div>
+            ` : ""}
+
+            <div class="mt-auto pt-4 border-t border-line/80 flex items-center justify-between text-xs text-[#5d6b62]">
+              <span>${dish.ingredients.length} ingredientes</span>
+              <span class="view-recipe-hint inline-flex items-center gap-1 text-gold font-semibold group-hover:translate-x-0.5 transition-transform">
+                Ver ingredientes
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openModal(id) {
+      const dish = DISHES.find(d => d.id === id);
+      if (!dish) return;
+
+      document.getElementById("modal-media").innerHTML = renderMediaBlock(dish);
+      document.getElementById("modal-number").textContent = dish.id;
+      document.getElementById("modal-category").textContent = dish.category;
+      document.getElementById("modal-title").textContent = dish.title;
+      document.getElementById("modal-subtitle").textContent = dish.subtitle;
+
+      const dietsWrap = document.getElementById("modal-diets");
+      if (dish.diets.length) {
+        dietsWrap.innerHTML = renderDietBadges(dish.diets);
+        dietsWrap.classList.remove("hidden");
+      } else {
+        dietsWrap.innerHTML = "";
+        dietsWrap.classList.add("hidden");
+      }
+
+      document.getElementById("modal-ingredients").innerHTML = dish.ingredients.map(item => `
+        <li class="inline-flex items-center gap-2 bg-cream border border-line text-ink text-sm px-3.5 py-2 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
+          <span>${item}</span>
+        </li>
+      `).join("");
+
+      const modal = document.getElementById("recipe-modal");
+      modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("recipe-modal");
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    function updateCountdown() {
+      const target = new Date("2026-12-31T23:59:59+01:00").getTime();
+      const diff = Math.max(0, target - Date.now());
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderFilters();
+      renderDishes();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
