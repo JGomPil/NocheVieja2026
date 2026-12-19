@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#14251f">
-  <meta name="description" content="Una velada para compartir. Menú de Nochevieja 2026 con 14 aperitivos, marcas dietéticas e ingredientes.">
+  <meta name="description" content="Una velada para compartir. Menú de Nochevieja 2026: 14 aperitivos, ingredientes, lista de la compra y las doce uvas a medianoche.">
   <title>Nochevieja 2026 · Una velada para compartir</title>
 
-  <!-- Google Fonts: Playfair Display & DM Sans -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍇</text></svg>">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -28,6 +28,9 @@
             gold: '#b58b51',
             'gold-light': '#e3c89d',
             line: '#e7e1d5',
+            wine: '#7d2433',
+            'wine-light': '#b4505f',
+            grape: '#5c3f73',
           },
           fontFamily: {
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
@@ -49,11 +52,11 @@
       --gold: #b58b51;
       --gold-light: #e3c89d;
       --line: #e7e1d5;
+      --wine: #7d2433;
+      --grape: #5c3f73;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 
     body {
       background-color: var(--cream);
@@ -62,76 +65,204 @@
       overflow-x: hidden;
     }
 
-    /* Hero background */
+    /* ---------- Fondo festivo del hero (sin imágenes externas) ---------- */
     .hero-bg {
+      position: relative;
       background:
-        linear-gradient(105deg, rgba(23, 40, 32, 0.94) 0%, rgba(36, 59, 48, 0.78) 54%, rgba(23, 40, 32, 0.58) 100%),
-        url("https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=2200&q=85") center 45% / cover no-repeat;
+        radial-gradient(900px 520px at 78% 18%, rgba(181, 139, 81, 0.30) 0%, transparent 62%),
+        radial-gradient(700px 480px at 12% 82%, rgba(125, 36, 51, 0.28) 0%, transparent 60%),
+        linear-gradient(160deg, #1b3025 0%, #172820 42%, #101e18 100%);
+      overflow: hidden;
+    }
+    /* Bokeh de luces navideñas */
+    .hero-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(227,200,157,0.55) 0%, rgba(227,200,157,0) 70%),
+        radial-gradient(circle, rgba(255,245,222,0.40) 0%, rgba(255,245,222,0) 70%),
+        radial-gradient(circle, rgba(180,80,95,0.38) 0%, rgba(180,80,95,0) 70%),
+        radial-gradient(circle, rgba(227,200,157,0.30) 0%, rgba(227,200,157,0) 70%),
+        radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%),
+        radial-gradient(circle, rgba(227,200,157,0.26) 0%, rgba(227,200,157,0) 70%);
+      background-repeat: no-repeat;
+      background-size: 260px 260px, 170px 170px, 210px 210px, 130px 130px, 300px 300px, 190px 190px;
+      background-position: 82% 22%, 68% 64%, 92% 72%, 74% 10%, 58% 88%, 96% 44%;
+      animation: bokeh 9s ease-in-out infinite alternate;
+    }
+    @keyframes bokeh {
+      from { opacity: 0.75; }
+      to   { opacity: 1; }
+    }
+    /* Estrellas fijas */
+    .stars {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(1.6px 1.6px at 12% 18%, rgba(255,255,255,.9), transparent),
+        radial-gradient(1.4px 1.4px at 28% 9%,  rgba(255,255,255,.7), transparent),
+        radial-gradient(1.8px 1.8px at 46% 24%, rgba(227,200,157,.9), transparent),
+        radial-gradient(1.3px 1.3px at 63% 7%,  rgba(255,255,255,.75), transparent),
+        radial-gradient(1.7px 1.7px at 88% 15%, rgba(255,255,255,.8), transparent),
+        radial-gradient(1.4px 1.4px at 36% 42%, rgba(227,200,157,.65), transparent),
+        radial-gradient(1.5px 1.5px at 8% 56%,  rgba(255,255,255,.6), transparent),
+        radial-gradient(1.6px 1.6px at 72% 38%, rgba(255,255,255,.7), transparent);
+      animation: starpulse 4.5s ease-in-out infinite alternate;
+    }
+    @keyframes starpulse { from { opacity: .55 } to { opacity: 1 } }
+
+    /* ---------- Guirnalda de bombillas ---------- */
+    .garland {
+      position: relative;
+      height: 30px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-evenly;
+      overflow: hidden;
+    }
+    .garland::before {
+      content: "";
+      position: absolute;
+      left: -2%; right: -2%; top: 6px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #16251d, #3c5b49 25%, #16251d 50%, #3c5b49 75%, #16251d);
+    }
+    .bulb {
+      position: relative;
+      width: 10px; height: 14px;
+      margin-top: 7px;
+      border-radius: 50% 50% 58% 58%;
+      animation: twinkle 3.4s ease-in-out infinite;
+    }
+    .bulb::before {
+      content: "";
+      position: absolute; top: -5px; left: 50%;
+      transform: translateX(-50%);
+      width: 3px; height: 5px;
+      background: #2f4a3b;
+      border-radius: 1px;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1;   filter: brightness(1.2); }
+      50%      { opacity: .42; filter: brightness(.75); }
     }
 
-    /* Card hover zoom */
-    .dish-card .dish-img {
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    /* ---------- Nieve ---------- */
+    #snow {
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      overflow: hidden;
     }
-    .dish-card:hover .dish-img {
-      transform: scale(1.05);
+    .flake {
+      position: absolute;
+      top: -8vh;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 7px rgba(255, 255, 255, .85);
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform;
     }
+    .flake-gold {
+      background: var(--gold-light);
+      box-shadow: 0 0 7px rgba(227, 200, 157, .95);
+    }
+    @keyframes fall {
+      from { transform: translate3d(0, -8vh, 0); }
+      to   { transform: translate3d(var(--drift, 0px), 108vh, 0); }
+    }
+    body.no-snow #snow { display: none; }
 
-    /* Subtle fade-in for filtered cards */
+    /* ---------- Tarjetas ---------- */
+    .dish-card .dish-img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .dish-card:hover .dish-img { transform: scale(1.05); }
+
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-up {
-      animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .animate-fade-up { animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* ---------- Separador de secciones con copo ---------- */
+    .snow-divider {
+      display: flex; align-items: center; gap: 1rem;
+      color: var(--gold);
+    }
+    .snow-divider::before, .snow-divider::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
     }
 
-    /* Modal transitions */
-    #recipe-modal {
-      transition: opacity 0.25s ease, visibility 0.25s ease;
+    /* ---------- Las doce uvas ---------- */
+    .uva {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      width: 46px; height: 46px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 34% 28%, #7d5a95 0%, #5c3f73 55%, #3f2b50 100%);
+      color: #f1e7f7;
+      font-weight: 600;
+      font-size: 0.8rem;
+      box-shadow: inset 0 -3px 7px rgba(0,0,0,.35), 0 2px 7px rgba(0,0,0,.22);
+      animation: uvaPop 7.2s ease-in-out infinite;
+      opacity: .45;
     }
-    #recipe-modal.is-open {
-      opacity: 1;
-      visibility: visible;
+    .uva::after {
+      content: "";
+      position: absolute; top: 7px; left: 10px;
+      width: 9px; height: 6px;
+      border-radius: 9999px;
+      background: rgba(255,255,255,.42);
+      transform: rotate(-18deg);
     }
+    @keyframes uvaPop {
+      0%, 100%  { opacity: .4;  transform: scale(.93); }
+      8%, 46%   { opacity: 1;   transform: scale(1); }
+      60%       { opacity: .4;  transform: scale(.93); }
+    }
+
+    /* ---------- Lista de la compra ---------- */
+    .shop-item input:checked + span { text-decoration: line-through; opacity: .45; }
+
+    /* ---------- Modal ---------- */
+    #recipe-modal { transition: opacity 0.25s ease, visibility 0.25s ease; }
+    #recipe-modal.is-open { opacity: 1; visibility: visible; }
     #recipe-modal .modal-panel {
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
       transform: translateY(18px) scale(0.985);
       opacity: 0;
     }
-    #recipe-modal.is-open .modal-panel {
-      transform: translateY(0) scale(1);
-      opacity: 1;
+    #recipe-modal.is-open .modal-panel { transform: translateY(0) scale(1); opacity: 1; }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #d8cfc0; border-radius: 9999px; }
+
+    .nav-scroll { scrollbar-width: none; }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+
+    /* ---------- Accesibilidad: movimiento reducido ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      #snow { display: none; }
+      .uva { opacity: 1; }
     }
 
-    /* Scrollbar styling inside modal */
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #d8cfc0;
-      border-radius: 9999px;
-    }
-
-    /* Print styles */
+    /* ---------- Impresión ---------- */
     @media print {
-      @page {
-        margin: 14mm;
-      }
-      body {
-        background: #ffffff !important;
-        color: #172820 !important;
-      }
-      nav, #filters, #countdown-box, .no-print, #recipe-modal, .dish-image-wrap, .view-recipe-hint {
+      @page { margin: 14mm; }
+      body { background: #ffffff !important; color: #172820 !important; }
+      nav, #filters, #countdown-box, .no-print, #recipe-modal,
+      .dish-image-wrap, .view-recipe-hint, #snow, .garland, .stars, .uvas-row {
         display: none !important;
       }
       .hero-bg {
@@ -141,14 +272,9 @@
         color: #172820 !important;
         border-bottom: 2px solid #b58b51;
       }
-      .hero-bg h1, .hero-bg p, .hero-bg .eyebrow, .hero-bg .hero-meta span {
-        color: #172820 !important;
-      }
-      #menu-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 10px !important;
-      }
+      .hero-bg::before { display: none !important; }
+      .hero-bg h1, .hero-bg p, .hero-bg .eyebrow, .hero-bg .hero-meta span { color: #172820 !important; }
+      #menu-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
       .dish-card {
         break-inside: avoid;
         border: 1px solid #d9d1c3 !important;
@@ -156,35 +282,42 @@
         padding: 12px !important;
         background: #ffffff !important;
       }
-      .note-section {
+      .note-section, .uvas-section {
         break-inside: avoid;
         background: #f6f3eb !important;
         border: 1px solid #e7e1d5 !important;
+        color: #172820 !important;
       }
+      .uvas-section h2, .uvas-section p, .uvas-section .kicker { color: #172820 !important; }
+      #compra { break-before: page; }
+      #shop-grid { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; }
       footer, .closing-section {
         background: #ffffff !important;
         color: #172820 !important;
         padding: 14px 0 !important;
         border-top: 1px solid #e7e1d5;
       }
-      .closing-section h2, .closing-section p, .closing-section .kicker {
-        color: #172820 !important;
-      }
+      .closing-section h2, .closing-section p, .closing-section .kicker { color: #172820 !important; }
     }
   </style>
 </head>
 <body class="antialiased selection:bg-gold-light/40 selection:text-forest">
 
-  <!-- HERO EDITORIAL -->
-  <header class="hero-bg relative min-h-[86vh] flex items-center text-white px-6 py-20 sm:py-24">
-    <div class="w-full max-w-6xl mx-auto">
+  <!-- NIEVE -->
+  <div id="snow" aria-hidden="true"></div>
+
+  <!-- HERO -->
+  <header class="hero-bg relative min-h-[88vh] flex items-center text-white px-6 py-20 sm:py-24">
+    <div class="stars" aria-hidden="true"></div>
+
+    <div class="relative z-10 w-full max-w-6xl mx-auto">
       <div class="eyebrow inline-flex items-center gap-3 text-[0.72rem] tracking-[0.26em] uppercase font-bold text-gold-light mb-7">
         <span class="w-8 h-[1px] bg-gold-light/70"></span>
         31 · 12 · 2026 &nbsp;/&nbsp; Una noche especial
       </div>
 
       <h1 class="font-serif font-medium text-[clamp(3.1rem,7.8vw,6.4rem)] leading-[0.98] tracking-tight max-w-3xl mb-6">
-        Una velada<br><span class="italic font-normal text-gold-light">para compartir.</span>
+        Una velada<br><span class="italic font-normal text-gold-light">para compartir</span>
       </h1>
 
       <p class="text-base sm:text-lg text-[#f0eee7]/90 max-w-xl leading-relaxed mb-9">
@@ -194,11 +327,11 @@
       <div class="hero-meta flex flex-wrap gap-x-7 gap-y-3 text-sm text-[#e7ddca] mb-12">
         <span class="inline-flex items-center gap-2.5">
           <i class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></i>
-          Nochevieja 2026
+          Cena de 14 aperitivos
         </span>
         <span class="inline-flex items-center gap-2.5">
           <i class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></i>
-          Cena de 14 aperitivos
+          Las doce uvas a las 00:00
         </span>
         <span class="inline-flex items-center gap-2.5">
           <i class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></i>
@@ -206,13 +339,13 @@
         </span>
       </div>
 
-      <!-- Countdown Timer -->
+      <!-- CUENTA ATRÁS -->
       <div id="countdown-box" class="inline-flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7 bg-forest/75 backdrop-blur-md border border-gold-light/25 rounded-2xl px-6 py-4 shadow-2xl">
         <div class="text-[0.68rem] uppercase tracking-[0.2em] text-gold-light font-semibold">
-          Cuenta atrás<br class="hidden sm:block"> para el brindis
+          Cuenta atrás<br class="hidden sm:block"> para las campanadas
         </div>
         <div class="h-px sm:h-8 w-full sm:w-px bg-gold-light/20"></div>
-        <div class="flex items-center gap-5 sm:gap-6 font-serif tabular-nums" aria-live="polite">
+        <div id="cd-digits" class="flex items-center gap-5 sm:gap-6 font-serif tabular-nums" aria-live="polite">
           <div class="text-center min-w-[44px]">
             <div id="cd-days" class="text-2xl sm:text-3xl font-medium text-white leading-none">--</div>
             <div class="text-[0.62rem] font-sans uppercase tracking-[0.16em] text-[#d5ddd6] mt-1">Días</div>
@@ -233,30 +366,44 @@
             <div class="text-[0.62rem] font-sans uppercase tracking-[0.16em] text-[#d5ddd6] mt-1">Seg</div>
           </div>
         </div>
+        <div id="cd-done" class="hidden font-serif text-2xl sm:text-3xl text-gold-light">¡Feliz 2027! 🥂</div>
       </div>
 
-      <div class="no-print mt-10">
+      <div class="no-print mt-10 flex flex-wrap items-center gap-3">
         <a href="#menu" class="inline-flex items-center gap-2.5 bg-gold hover:bg-[#c59b60] text-forest font-semibold text-sm px-6 py-3.5 rounded-full transition-all shadow-lg hover:shadow-xl">
           Ver el menú
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#uvas" class="inline-flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-medium text-sm px-5 py-3.5 rounded-full transition-all backdrop-blur-sm">
+          🍇 Las doce uvas
         </a>
       </div>
     </div>
   </header>
 
-  <!-- STICKY NAVIGATION -->
+  <!-- NAVEGACIÓN -->
   <nav class="bg-pine/95 backdrop-blur-md text-white sticky top-0 z-40 border-b border-white/10">
-    <div class="w-full max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div class="garland" aria-hidden="true"></div>
+    <div class="w-full max-w-6xl mx-auto px-5 sm:px-6 h-14 flex items-center justify-between gap-4">
       <a href="#" class="font-serif tracking-[0.06em] text-base sm:text-lg whitespace-nowrap">
         NOCHEVIEJA <span class="text-gold-light">/</span> 2026
       </a>
-      <div class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm">
-        <a href="#menu" class="text-[#e9e5da] hover:text-gold-light transition-colors">El menú</a>
-        <a href="#detalle" class="text-[#e9e5da] hover:text-gold-light transition-colors">La velada</a>
+      <div class="nav-scroll flex items-center gap-4 sm:gap-6 text-xs sm:text-sm overflow-x-auto">
+        <a href="#menu" class="text-[#e9e5da] hover:text-gold-light transition-colors whitespace-nowrap">El menú</a>
+        <a href="#uvas" class="text-[#e9e5da] hover:text-gold-light transition-colors whitespace-nowrap">Las uvas</a>
+        <a href="#compra" class="text-[#e9e5da] hover:text-gold-light transition-colors whitespace-nowrap">La compra</a>
+        <button
+          type="button"
+          id="snow-toggle"
+          onclick="toggleSnow()"
+          aria-label="Activar o desactivar la nieve"
+          title="Nieve"
+          class="shrink-0 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-sm transition-all cursor-pointer"
+        >❄</button>
         <button
           type="button"
           onclick="window.print()"
-          class="inline-flex items-center gap-2 bg-white/10 hover:bg-gold hover:text-forest text-white border border-white/15 hover:border-gold px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer"
+          class="shrink-0 inline-flex items-center gap-2 bg-white/10 hover:bg-gold hover:text-forest text-white border border-white/15 hover:border-gold px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer"
         >
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
           <span>Imprimir</span>
@@ -267,8 +414,8 @@
 
   <main class="w-full max-w-6xl mx-auto px-5 sm:px-6">
 
-    <!-- MENU SECTION -->
-    <section id="menu" class="pt-16 sm:pt-20 pb-14 sm:pb-16">
+    <!-- MENÚ -->
+    <section id="menu" class="pt-14 sm:pt-18 pb-14 sm:pb-16">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-7">
         <div>
           <div class="text-gold text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1">Carta de aperitivos</div>
@@ -279,18 +426,84 @@
         </p>
       </div>
 
-      <!-- INTERACTIVE FILTERS -->
       <div id="filters" class="flex flex-wrap gap-2.5 mb-9" role="tablist" aria-label="Filtrar platos por categoría o dieta">
-        <!-- Buttons injected by JS -->
+        <!-- Botones generados por JS -->
       </div>
 
-      <!-- DISHES GRID -->
       <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Cards injected by JS -->
+        <!-- Tarjetas generadas por JS -->
       </div>
     </section>
 
-    <!-- LA VELADA / EDITORIAL NOTE -->
+  </main>
+
+  <!-- LAS DOCE UVAS -->
+  <section id="uvas" class="uvas-section relative overflow-hidden text-white py-16 sm:py-20 px-6"
+           style="background: radial-gradient(800px 420px at 18% 20%, rgba(92,63,115,.45) 0%, transparent 62%), radial-gradient(700px 400px at 86% 78%, rgba(125,36,51,.40) 0%, transparent 60%), linear-gradient(150deg, #1d3326 0%, #172820 55%, #121f19 100%);">
+    <div class="stars" aria-hidden="true"></div>
+
+    <div class="relative z-10 w-full max-w-4xl mx-auto text-center">
+      <div class="kicker text-gold-light text-[0.7rem] uppercase tracking-[0.24em] font-bold mb-3">
+        00:00 · Las campanadas
+      </div>
+      <h2 class="font-serif text-[clamp(2rem,4.4vw,3rem)] leading-tight mb-4">
+        Las doce uvas
+      </h2>
+      <p class="text-[#d9e0da] text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-10">
+        A medianoche paramos la cena. Doce uvas, una por cada campanada, y doce deseos
+        para 2027. Conviene tenerlas peladas y sin pepitas antes de los cuartos: nadie
+        quiere pelear con una uva en la campanada diez.
+      </p>
+
+      <div class="uvas-row flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" aria-hidden="true">
+        <!-- 12 uvas generadas por JS -->
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4 text-left max-w-3xl mx-auto">
+        <div class="bg-white/[0.07] border border-white/15 rounded-2xl p-5 backdrop-blur-sm">
+          <div class="text-gold-light text-[0.65rem] uppercase tracking-[0.18em] font-bold mb-2">Antes de cenar</div>
+          <p class="text-[#d9e0da] text-sm leading-relaxed">Preparar doce uvas por persona en un cuenco pequeño, peladas y sin pepitas.</p>
+        </div>
+        <div class="bg-white/[0.07] border border-white/15 rounded-2xl p-5 backdrop-blur-sm">
+          <div class="text-gold-light text-[0.65rem] uppercase tracking-[0.18em] font-bold mb-2">23:55</div>
+          <p class="text-[#d9e0da] text-sm leading-relaxed">Cuencos repartidos, copas servidas y la tele puesta para los cuartos.</p>
+        </div>
+        <div class="bg-white/[0.07] border border-white/15 rounded-2xl p-5 backdrop-blur-sm">
+          <div class="text-gold-light text-[0.65rem] uppercase tracking-[0.18em] font-bold mb-2">00:00</div>
+          <p class="text-[#d9e0da] text-sm leading-relaxed">Una uva por campanada. Y después, el brindis y los abrazos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="w-full max-w-6xl mx-auto px-5 sm:px-6">
+
+    <!-- LISTA DE LA COMPRA -->
+    <section id="compra" class="pt-16 sm:pt-20 pb-14 sm:pb-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-7">
+        <div>
+          <div class="text-gold text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1">Para no olvidar nada</div>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink">La lista de la compra</h2>
+        </div>
+        <div class="flex items-center gap-4 text-sm">
+          <span id="shop-progress" class="text-muted"></span>
+          <button type="button" onclick="resetShopping()" class="no-print text-gold font-semibold hover:underline cursor-pointer">
+            Reiniciar
+          </button>
+        </div>
+      </div>
+
+      <p class="text-muted text-sm mb-7 max-w-2xl">
+        Todos los ingredientes de los catorce aperitivos, sin repeticiones y ordenados por
+        sección del súper. Lo que marques se guarda en este dispositivo.
+      </p>
+
+      <div id="shop-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Generado por JS -->
+      </div>
+    </section>
+
+    <!-- NOTA EDITORIAL -->
     <section id="detalle" class="pb-16 sm:pb-20">
       <aside class="note-section bg-[#eae5d9] rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start border border-line/80">
         <div class="font-serif text-gold text-4xl leading-none select-none">✳</div>
@@ -305,25 +518,88 @@
 
   </main>
 
-  <!-- CLOSING SECTION -->
-  <section class="closing-section text-center bg-pine text-white py-20 px-6">
-    <div class="kicker text-gold-light text-[0.72rem] uppercase tracking-[0.22em] font-bold mb-3">
-      31 de diciembre · 2026
+  <!-- CIERRE -->
+  <section class="closing-section relative overflow-hidden text-center bg-pine text-white py-20 px-6">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="relative z-10">
+      <div class="kicker text-gold-light text-[0.72rem] uppercase tracking-[0.22em] font-bold mb-3">
+        31 de diciembre · 2026
+      </div>
+      <h2 class="font-serif text-[clamp(2rem,4.5vw,3.2rem)] leading-tight mb-3">
+        Que no falten motivos para brindar
+      </h2>
+      <p class="text-[#d5ddd6] text-base sm:text-lg max-w-md mx-auto">
+        Feliz entrada de año.
+      </p>
     </div>
-    <h2 class="font-serif text-[clamp(2rem,4.5vw,3.2rem)] leading-tight mb-3">
-      Que no falten motivos para brindar.
-    </h2>
-    <p class="text-[#d5ddd6] text-base sm:text-lg max-w-md mx-auto">
-      Feliz entrada de año.
-    </p>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="text-center py-6 px-4 text-xs tracking-wide bg-forest text-[#b8c4bc]">
-    Una noche especial · Nochevieja 2026 · Una velada para compartir
+
+  <!-- CRÉDITOS FOTOGRÁFICOS -->
+  <section id="creditos" class="no-print bg-forest text-[#8fa297] px-6 pt-10 pb-2">
+    <div class="w-full max-w-6xl mx-auto">
+      <h2 class="text-[0.65rem] uppercase tracking-[0.22em] font-bold text-gold-light/80 mb-3">Créditos fotográficos</h2>
+      <p class="text-xs leading-relaxed mb-4 max-w-3xl">
+        Las fotografías de los platos 01 a 08 están generadas por IA. Las de los platos 09 a 14
+        proceden de Wikimedia Commons, recortadas y reescaladas para esta página; cada una
+        conserva la licencia de su autor.
+      </p>
+      <ul class="text-xs space-y-1.5 columns-1 sm:columns-2 [&>li]:break-inside-avoid">
+          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span class="font-serif text-gold-light/80">09</span>
+            <span class="text-[#9fb0a5]">Cangrejo a la ensalada mediterránea</span>
+            <span class="text-[#7f9087]">·</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Centollo_Castro_Urdiales.jpg" target="_blank" rel="noopener" class="text-[#c9d4cc] hover:text-gold-light underline decoration-dotted underline-offset-2">Larra Jungle Princess from Kuala Lumpur, Malaysia</a>
+            <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" class="text-[#7f9087] hover:text-gold-light">(CC BY 2.0)</a>
+          </li>
+          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span class="font-serif text-gold-light/80">10</span>
+            <span class="text-[#9fb0a5]">Torta de patata con mayonesa de aguacate y salmón ahumado</span>
+            <span class="text-[#7f9087]">·</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Open_sandwich_with_smoked_salmon,_avocado,_and_coleslaw.jpg" target="_blank" rel="noopener" class="text-[#c9d4cc] hover:text-gold-light underline decoration-dotted underline-offset-2">HaJunkiyada</a>
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" class="text-[#7f9087] hover:text-gold-light">(CC BY-SA 4.0)</a>
+          </li>
+          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span class="font-serif text-gold-light/80">11</span>
+            <span class="text-[#9fb0a5]">Vasito de pulpo con puré de patata</span>
+            <span class="text-[#7f9087]">·</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Pulpo_a_la_gallega_-_jlastras.jpg" target="_blank" rel="noopener" class="text-[#c9d4cc] hover:text-gold-light underline decoration-dotted underline-offset-2">Javier Lastras from España/Spain</a>
+            <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" class="text-[#7f9087] hover:text-gold-light">(CC BY 2.0)</a>
+          </li>
+          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span class="font-serif text-gold-light/80">12</span>
+            <span class="text-[#9fb0a5]">Almejas en salsa verde</span>
+            <span class="text-[#7f9087]">·</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Spanien2013_Almejas_a_la_Marinera_1.JPG" target="_blank" rel="noopener" class="text-[#c9d4cc] hover:text-gold-light underline decoration-dotted underline-offset-2">Gordito1869</a>
+            <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener" class="text-[#7f9087] hover:text-gold-light">(CC BY 3.0)</a>
+          </li>
+          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span class="font-serif text-gold-light/80">13</span>
+            <span class="text-[#9fb0a5]">Brandada de bacalao</span>
+            <span class="text-[#7f9087]">·</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Brandade_de_morue_au_pommes_de_terre_1.JPG" target="_blank" rel="noopener" class="text-[#c9d4cc] hover:text-gold-light underline decoration-dotted underline-offset-2">Marianne Casamance</a>
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" class="text-[#7f9087] hover:text-gold-light">(CC BY-SA 4.0)</a>
+          </li>
+          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span class="font-serif text-gold-light/80">14</span>
+            <span class="text-[#9fb0a5]">Gambas al horno</span>
+            <span class="text-[#7f9087]">·</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg" target="_blank" rel="noopener" class="text-[#c9d4cc] hover:text-gold-light underline decoration-dotted underline-offset-2">Banej</a>
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" class="text-[#7f9087] hover:text-gold-light">(CC BY-SA 4.0)</a>
+          </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PIE -->
+  <footer class="bg-forest text-[#b8c4bc]">
+    <div class="garland" aria-hidden="true"></div>
+    <div class="text-center py-6 px-4 text-xs tracking-wide">
+      Una noche especial · Nochevieja 2026 · Una velada para compartir
+    </div>
   </footer>
 
-  <!-- RECIPE MODAL (INGREDIENTS ONLY) -->
+  <!-- MODAL DE INGREDIENTES -->
   <div
     id="recipe-modal"
     class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 opacity-0 invisible"
@@ -331,12 +607,9 @@
     aria-modal="true"
     aria-labelledby="modal-title"
   >
-    <!-- Backdrop -->
     <div class="fixed inset-0 bg-forest/80 backdrop-blur-sm" onclick="closeModal()"></div>
 
-    <!-- Modal Panel -->
     <div class="modal-panel relative z-10 w-full max-w-2xl max-h-[90vh] bg-paper rounded-3xl overflow-hidden shadow-2xl border border-line flex flex-col">
-      <!-- Close Button -->
       <button
         type="button"
         onclick="closeModal()"
@@ -346,12 +619,9 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
-      <!-- Scrollable content -->
       <div class="overflow-y-auto custom-scroll flex-1">
-        <!-- Header Media -->
         <div id="modal-media" class="relative aspect-[16/10] w-full bg-forest overflow-hidden"></div>
 
-        <!-- Body: Title, Subtitle, Diet Badges & Ingredients only -->
         <div class="p-6 sm:p-8 space-y-5">
           <div>
             <div class="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold font-bold mb-1">
@@ -674,8 +944,7 @@
     }
 
     function closeModal() {
-      const modal = document.getElementById("recipe-modal");
-      modal.classList.remove("is-open");
+      document.getElementById("recipe-modal").classList.remove("is-open");
       document.body.style.overflow = "";
     }
 
@@ -683,26 +952,205 @@
       if (e.key === "Escape") closeModal();
     });
 
+    /* ---------- Cuenta atrás hasta las campanadas ---------- */
+    const CAMPANADAS = new Date("2027-01-01T00:00:00+01:00").getTime();
+
     function updateCountdown() {
-      const target = new Date("2026-12-31T23:59:59+01:00").getTime();
-      const diff = Math.max(0, target - Date.now());
+      const diff = CAMPANADAS - Date.now();
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+      if (diff <= 0) {
+        document.getElementById("cd-digits").classList.add("hidden");
+        document.getElementById("cd-done").classList.remove("hidden");
+        return;
+      }
 
-      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000) / 60000);
+      const secs  = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById("cd-days").textContent  = String(days).padStart(2, "0");
       document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      document.getElementById("cd-mins").textContent  = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent  = String(secs).padStart(2, "0");
     }
 
+    /* ---------- Las doce uvas ---------- */
+    function renderUvas() {
+      const row = document.querySelector(".uvas-row");
+      if (!row) return;
+      let html = "";
+      for (let i = 1; i <= 12; i++) {
+        html += `<span class="uva" style="animation-delay:${(i - 1) * 0.45}s">${i}</span>`;
+      }
+      row.innerHTML = html;
+    }
+
+    /* ---------- Guirnaldas ---------- */
+    const BULB_COLORS = ["#e3c89d", "#b4505f", "#fff3d8", "#8fbf94", "#d9a441"];
+
+    function renderGarlands() {
+      document.querySelectorAll(".garland").forEach(g => {
+        const n = Math.max(10, Math.min(30, Math.round(window.innerWidth / 58)));
+        let html = "";
+        for (let i = 0; i < n; i++) {
+          const c = BULB_COLORS[i % BULB_COLORS.length];
+          html += `<span class="bulb" style="background:${c};box-shadow:0 0 9px ${c};animation-delay:${(i % 5) * 0.42}s"></span>`;
+        }
+        g.innerHTML = html;
+      });
+    }
+
+    /* ---------- Nieve ---------- */
+    function renderSnow() {
+      const layer = document.getElementById("snow");
+      if (!layer) return;
+      const n = window.innerWidth < 640 ? 26 : 46;
+      let html = "";
+      for (let i = 0; i < n; i++) {
+        const gold  = i % 3 === 0;
+        const size  = (Math.random() * 4.5 + 2.5).toFixed(1);
+        const left  = (Math.random() * 100).toFixed(2);
+        const dur   = (Math.random() * 13 + 11).toFixed(1);
+        const delay = (-Math.random() * 24).toFixed(1);
+        const drift = Math.round(Math.random() * 90 - 45);
+        const op    = (Math.random() * 0.4 + 0.32).toFixed(2);
+        html += `<span class="flake${gold ? " flake-gold" : ""}" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;opacity:${op}"></span>`;
+      }
+      layer.innerHTML = html;
+    }
+
+    function toggleSnow() {
+      const off = document.body.classList.toggle("no-snow");
+      try { localStorage.setItem("nv26-snow", off ? "off" : "on"); } catch (e) {}
+      const btn = document.getElementById("snow-toggle");
+      btn.style.opacity = off ? "0.45" : "1";
+      btn.setAttribute("aria-pressed", String(!off));
+    }
+
+    /* ---------- Lista de la compra ---------- */
+    const SHOP_SECTIONS = [
+      { name: "Pescadería", icon: "🐟", match: ["gamba", "langostino", "pulpo", "vieira", "almeja", "cangrejo", "bacalao", "salmón", "marisco"] },
+      { name: "Carnicería y huevos", icon: "🍖", match: ["pato", "foie", "huevo"] },
+      { name: "Frutería y verdura", icon: "🥬", match: ["pera", "cebolla", "ajo", "perejil", "limón", "lima", "tomate", "pepino", "aguacate", "patata", "champiñ", "boletus", "jengibre", "eneldo", "cebollino", "tomillo", "guindilla", "aceituna"] },
+      { name: "Lácteos y refrigerados", icon: "🧈", match: ["mantequilla", "queso", "nata", "leche", "mayonesa", "alioli"] },
+      { name: "Panadería y masas", icon: "🥖", match: ["blini", "pan", "hojaldre", "panko", "brioche"] },
+      { name: "Despensa", icon: "🫙", match: [] }
+    ];
+
+    function sectionFor(name) {
+      const low = name.toLowerCase();
+      for (const s of SHOP_SECTIONS) {
+        if (s.match.some(m => low.includes(m))) return s.name;
+      }
+      return "Despensa";
+    }
+
+    function buildShoppingList() {
+      const map = new Map();
+      DISHES.forEach(d => d.ingredients.forEach(ing => {
+        const key = ing.toLowerCase();
+        if (!map.has(key)) map.set(key, { name: ing, dishes: [] });
+        map.get(key).dishes.push(d.id);
+      }));
+
+      const grouped = {};
+      [...map.values()].forEach(item => {
+        const sec = sectionFor(item.name);
+        (grouped[sec] = grouped[sec] || []).push(item);
+      });
+
+      const checked = loadChecked();
+      const grid = document.getElementById("shop-grid");
+
+      grid.innerHTML = SHOP_SECTIONS
+        .filter(s => grouped[s.name] && grouped[s.name].length)
+        .map(s => {
+          const items = grouped[s.name].sort((a, b) => a.name.localeCompare(b.name, "es"));
+          return `
+            <div class="bg-paper border border-line rounded-2xl p-5">
+              <div class="flex items-center gap-2 pb-3 mb-3 border-b border-line">
+                <span class="text-base" aria-hidden="true">${s.icon}</span>
+                <h3 class="font-serif text-lg text-ink">${s.name}</h3>
+                <span class="ml-auto text-xs text-muted">${items.length}</span>
+              </div>
+              <ul class="space-y-2">
+                ${items.map(it => {
+                  const id = "shop-" + it.name.toLowerCase().replace(/[^a-z0-9áéíóúüñ]+/gi, "-");
+                  return `
+                    <li class="shop-item">
+                      <label for="${id}" class="flex items-start gap-2.5 cursor-pointer group">
+                        <input type="checkbox" id="${id}" data-key="${it.name.toLowerCase()}"
+                               ${checked.includes(it.name.toLowerCase()) ? "checked" : ""}
+                               onchange="onShopCheck(this)"
+                               class="mt-[3px] w-4 h-4 shrink-0 accent-[#b58b51] cursor-pointer">
+                        <span class="text-sm text-ink leading-snug transition-all">
+                          ${it.name}
+                          <span class="text-[0.7rem] text-muted ml-1">· ${it.dishes.join(", ")}</span>
+                        </span>
+                      </label>
+                    </li>
+                  `;
+                }).join("")}
+              </ul>
+            </div>
+          `;
+        }).join("");
+
+      updateShopProgress();
+    }
+
+    function loadChecked() {
+      try { return JSON.parse(localStorage.getItem("nv26-compra") || "[]"); }
+      catch (e) { return []; }
+    }
+
+    function onShopCheck(input) {
+      const checked = new Set(loadChecked());
+      if (input.checked) checked.add(input.dataset.key);
+      else checked.delete(input.dataset.key);
+      try { localStorage.setItem("nv26-compra", JSON.stringify([...checked])); } catch (e) {}
+      updateShopProgress();
+    }
+
+    function updateShopProgress() {
+      const boxes = document.querySelectorAll("#shop-grid input[type=checkbox]");
+      const done = [...boxes].filter(b => b.checked).length;
+      const el = document.getElementById("shop-progress");
+      if (el) el.textContent = `${done} de ${boxes.length} comprados`;
+    }
+
+    function resetShopping() {
+      try { localStorage.removeItem("nv26-compra"); } catch (e) {}
+      document.querySelectorAll("#shop-grid input[type=checkbox]").forEach(b => { b.checked = false; });
+      updateShopProgress();
+    }
+
+    /* ---------- Arranque ---------- */
     document.addEventListener("DOMContentLoaded", () => {
       renderFilters();
       renderDishes();
+      renderUvas();
+      renderGarlands();
+      renderSnow();
+      buildShoppingList();
       updateCountdown();
       setInterval(updateCountdown, 1000);
+
+      let snowPref = "on";
+      try { snowPref = localStorage.getItem("nv26-snow") || "on"; } catch (e) {}
+      if (snowPref === "off") {
+        document.body.classList.add("no-snow");
+        const btn = document.getElementById("snow-toggle");
+        btn.style.opacity = "0.45";
+        btn.setAttribute("aria-pressed", "false");
+      }
+
+      let t;
+      window.addEventListener("resize", () => {
+        clearTimeout(t);
+        t = setTimeout(() => { renderGarlands(); renderSnow(); }, 250);
+      });
     });
   </script>
 </body>
