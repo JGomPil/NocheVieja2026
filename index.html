@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#14251f">
-  <meta name="description" content="Una velada para compartir. Menú de Nochevieja 2026: 14 aperitivos, ingredientes, lista de la compra y las doce uvas a medianoche.">
+  <meta name="description" content="Una velada para compartir. Menú de Nochevieja 2026: 15 aperitivos, ingredientes, lista de la compra y las doce uvas a medianoche.">
   <title>Nochevieja 2026 · Una velada para compartir</title>
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍇</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,6 +178,15 @@
     body.no-snow #snow { display: none; }
 
     /* ---------- Tarjetas ---------- */
+    .dish-image-wrap::after {
+      content: "";
+      position: absolute; top: -1px; left: 0; right: 0;
+      height: 15px; z-index: 21;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 22' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H400 V10 C362,18 334,5 296,10 C258,15 230,3 192,9 C154,15 126,4 88,9 C56,13 28,19 0,13 Z' fill='%23fffdf8'/%3E%3C/svg%3E") center top / 100% 100% no-repeat;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,.12));
+    }
+
     .dish-card .dish-img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
     .dish-card:hover .dish-img { transform: scale(1.05); }
 
@@ -245,6 +254,82 @@
     .nav-scroll { scrollbar-width: none; }
     .nav-scroll::-webkit-scrollbar { display: none; }
 
+    /* ---------- Guirnalda de ramas de pino ---------- */
+    .pine-garland {
+      position: absolute; top: 0; left: 0; right: 0;
+      display: flex; align-items: flex-start; justify-content: center;
+      pointer-events: none; z-index: 6;
+    }
+    .pine-garland .sprig { margin: 0 -21px; flex: 0 0 auto; }
+    .pine-garland .sprig:nth-child(even) { transform: scaleX(-1); }
+
+    /* ---------- Bolas colgantes ---------- */
+    .bauble-row {
+      position: absolute; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-around;
+      pointer-events: none; z-index: 7;
+    }
+    .bauble {
+      display: flex; flex-direction: column; align-items: center;
+      transform-origin: top center;
+      animation: sway 5.6s ease-in-out infinite;
+    }
+    .bauble i { display: block; width: 1px; background: rgba(227, 200, 157, .5); }
+    .bauble b {
+      display: block; position: relative;
+      border-radius: 9999px;
+      box-shadow: inset -4px -6px 10px rgba(0,0,0,.38), 0 3px 12px rgba(0,0,0,.3);
+    }
+    .bauble b::before {
+      content: ""; position: absolute; top: -5px; left: 50%;
+      transform: translateX(-50%);
+      width: 7px; height: 6px; border-radius: 2px;
+      background: #c9a461;
+    }
+    .bauble b::after {
+      content: ""; position: absolute; top: 18%; left: 22%;
+      width: 28%; height: 17%; border-radius: 9999px;
+      background: rgba(255,255,255,.5);
+      transform: rotate(-22deg);
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50%      { transform: rotate(3.5deg); }
+    }
+
+    /* ---------- Ventisca y bosque ---------- */
+    .deco-drift, .deco-trees {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      line-height: 0; pointer-events: none;
+    }
+    .deco-trees { z-index: 6; }
+    .deco-drift { z-index: 7; }
+    .deco-drift.is-top, .deco-trees.is-top {
+      bottom: auto; top: 0; transform: scaleY(-1);
+    }
+
+    /* Copos grandes y desenfocados en primer plano */
+    .flake-near { filter: blur(1.6px); }
+
+    /* ---------- Lazo de regalo en la nota ---------- */
+    .ribbon-corner {
+      position: absolute; top: 0; right: 0;
+      width: 104px; height: 104px; overflow: hidden;
+      border-top-right-radius: 1.5rem;
+      pointer-events: none;
+    }
+    .ribbon-corner span {
+      position: absolute; display: block;
+      width: 160px; padding: 6px 0;
+      right: -40px; top: 22px;
+      transform: rotate(45deg);
+      background: linear-gradient(180deg, #8e2c3c, #6d1e2c);
+      color: #f3e3c4;
+      font-size: 0.58rem; letter-spacing: 0.2em; font-weight: 700;
+      text-transform: uppercase; text-align: center;
+      box-shadow: 0 2px 7px rgba(0,0,0,.22);
+    }
+
     /* ---------- Accesibilidad: movimiento reducido ---------- */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -262,9 +347,11 @@
       @page { margin: 14mm; }
       body { background: #ffffff !important; color: #172820 !important; }
       nav, #filters, #countdown-box, .no-print, #recipe-modal,
-      .dish-image-wrap, .view-recipe-hint, #snow, .garland, .stars, .uvas-row {
+      .dish-image-wrap, .view-recipe-hint, #snow, .garland, .stars, .uvas-row,
+      .pine-garland, .bauble-row, .deco-drift, .deco-trees, .ribbon-corner {
         display: none !important;
       }
+      .dish-image-wrap::after { display: none !important; }
       .hero-bg {
         background: none !important;
         min-height: auto !important;
@@ -307,8 +394,10 @@
   <div id="snow" aria-hidden="true"></div>
 
   <!-- HERO -->
-  <header class="hero-bg relative min-h-[88vh] flex items-center text-white px-6 py-20 sm:py-24">
+  <header class="hero-bg relative min-h-[90vh] flex items-center text-white px-6 pt-28 pb-40 sm:pt-32 sm:pb-44">
     <div class="stars" aria-hidden="true"></div>
+    <div class="pine-garland" aria-hidden="true"></div>
+    <div class="bauble-row" data-baubles="7" aria-hidden="true"></div>
 
     <div class="relative z-10 w-full max-w-6xl mx-auto">
       <div class="eyebrow inline-flex items-center gap-3 text-[0.72rem] tracking-[0.26em] uppercase font-bold text-gold-light mb-7">
@@ -327,7 +416,7 @@
       <div class="hero-meta flex flex-wrap gap-x-7 gap-y-3 text-sm text-[#e7ddca] mb-12">
         <span class="inline-flex items-center gap-2.5">
           <i class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></i>
-          Cena de 14 aperitivos
+          Cena de 15 aperitivos
         </span>
         <span class="inline-flex items-center gap-2.5">
           <i class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></i>
@@ -379,6 +468,9 @@
         </a>
       </div>
     </div>
+
+    <div class="deco-trees" data-fill="#101e18" aria-hidden="true"></div>
+    <div class="deco-drift" data-fill="#f6f3eb" aria-hidden="true"></div>
   </header>
 
   <!-- NAVEGACIÓN -->
@@ -418,11 +510,11 @@
     <section id="menu" class="pt-14 sm:pt-18 pb-14 sm:pb-16">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-7">
         <div>
-          <div class="text-gold text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1">Carta de aperitivos</div>
+          <div class="flex items-center gap-2 text-gold text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M3.5 17l17-10"/><path d="M12 5.6 9.9 3.5M12 5.6l2.1-2.1M12 18.4l-2.1 2.1M12 18.4l2.1 2.1"/></svg><span>Carta de aperitivos</span></div>
           <h2 class="font-serif text-3xl sm:text-4xl text-ink">El menú</h2>
         </div>
         <p class="text-muted text-sm">
-          14 elaboraciones · Pulsa un plato para ver sus ingredientes
+          15 elaboraciones · Pulsa un plato para ver sus ingredientes
         </p>
       </div>
 
@@ -438,9 +530,10 @@
   </main>
 
   <!-- LAS DOCE UVAS -->
-  <section id="uvas" class="uvas-section relative overflow-hidden text-white py-16 sm:py-20 px-6"
+  <section id="uvas" class="uvas-section relative overflow-hidden text-white pt-24 pb-28 sm:pt-28 sm:pb-32 px-6"
            style="background: radial-gradient(800px 420px at 18% 20%, rgba(92,63,115,.45) 0%, transparent 62%), radial-gradient(700px 400px at 86% 78%, rgba(125,36,51,.40) 0%, transparent 60%), linear-gradient(150deg, #1d3326 0%, #172820 55%, #121f19 100%);">
     <div class="stars" aria-hidden="true"></div>
+    <div class="deco-drift is-top" data-fill="#f6f3eb" aria-hidden="true"></div>
 
     <div class="relative z-10 w-full max-w-4xl mx-auto text-center">
       <div class="kicker text-gold-light text-[0.7rem] uppercase tracking-[0.24em] font-bold mb-3">
@@ -474,6 +567,9 @@
         </div>
       </div>
     </div>
+
+    <div class="deco-trees" data-fill="#111f18" aria-hidden="true"></div>
+    <div class="deco-drift" data-fill="#f6f3eb" aria-hidden="true"></div>
   </section>
 
   <main class="w-full max-w-6xl mx-auto px-5 sm:px-6">
@@ -482,7 +578,7 @@
     <section id="compra" class="pt-16 sm:pt-20 pb-14 sm:pb-16">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-7">
         <div>
-          <div class="text-gold text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1">Para no olvidar nada</div>
+          <div class="flex items-center gap-2 text-gold text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M3.5 17l17-10"/><path d="M12 5.6 9.9 3.5M12 5.6l2.1-2.1M12 18.4l-2.1 2.1M12 18.4l2.1 2.1"/></svg><span>Para no olvidar nada</span></div>
           <h2 class="font-serif text-3xl sm:text-4xl text-ink">La lista de la compra</h2>
         </div>
         <div class="flex items-center gap-4 text-sm">
@@ -494,7 +590,7 @@
       </div>
 
       <p class="text-muted text-sm mb-7 max-w-2xl">
-        Todos los ingredientes de los catorce aperitivos, sin repeticiones y ordenados por
+        Todos los ingredientes de los quince aperitivos, sin repeticiones y ordenados por
         sección del súper. Lo que marques se guarda en este dispositivo.
       </p>
 
@@ -505,12 +601,15 @@
 
     <!-- NOTA EDITORIAL -->
     <section id="detalle" class="pb-16 sm:pb-20">
-      <aside class="note-section bg-[#eae5d9] rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start border border-line/80">
-        <div class="font-serif text-gold text-4xl leading-none select-none">✳</div>
+      <aside class="note-section relative overflow-hidden bg-[#eae5d9] rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start border border-line/80">
+        <div class="ribbon-corner" aria-hidden="true"><span>31 · 12</span></div>
+        <div class="text-gold shrink-0" aria-hidden="true">
+          <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 1.5v21M3 6.8l18 10.4M3 17.2L21 6.8"/><path d="M12 5.6 9.7 3.3M12 5.6l2.3-2.3M12 18.4l-2.3 2.3M12 18.4l2.3 2.3"/><path d="M6.9 8.8 3.8 9 6.9 8.8 5.6 5.9M17.1 15.2l3.1-.2-3.1.2 1.3 2.9"/><path d="M6.9 15.2 3.8 15l3.1.2-1.3 2.9M17.1 8.8l3.1.2-3.1-.2 1.3-2.9"/></svg>
+        </div>
         <div class="flex-1">
           <h3 class="font-serif text-2xl sm:text-[1.65rem] text-ink mb-2">El plan es sencillo</h3>
           <p class="text-[#4f5d54] text-sm sm:text-[0.95rem] leading-relaxed">
-            Una cena sin plato principal: catorce propuestas para probar, compartir y disfrutar sin prisas.
+            Una cena sin plato principal: quince propuestas para probar, compartir y disfrutar sin prisas.
           </p>
         </div>
       </aside>
@@ -519,9 +618,19 @@
   </main>
 
   <!-- CIERRE -->
-  <section class="closing-section relative overflow-hidden text-center bg-pine text-white py-20 px-6">
+  <section class="closing-section relative overflow-hidden text-center bg-pine text-white pt-28 pb-32 px-6">
     <div class="stars" aria-hidden="true"></div>
+    <div class="deco-drift is-top" data-fill="#f6f3eb" aria-hidden="true"></div>
+    <div class="bauble-row" data-baubles="5" aria-hidden="true"></div>
     <div class="relative z-10">
+      <div class="flex justify-center mb-5" aria-hidden="true">
+        <svg class="w-14 h-14 text-gold-light" viewBox="0 0 64 64" fill="none">
+          <path d="M32 2 L37.2 24.4 L59 20.6 L41.6 34.4 L55.4 52.6 L32 43.2 L8.6 52.6 L22.4 34.4 L5 20.6 L26.8 24.4 Z"
+                fill="currentColor" opacity="0.92"/>
+          <path d="M32 11 L35 25.6 L49 23.2 L37.8 32.2 L46.6 44 L32 38 L17.4 44 L26.2 32.2 L15 23.2 L29 25.6 Z"
+                fill="#fff6e2" opacity="0.45"/>
+        </svg>
+      </div>
       <div class="kicker text-gold-light text-[0.72rem] uppercase tracking-[0.22em] font-bold mb-3">
         31 de diciembre · 2026
       </div>
@@ -532,6 +641,8 @@
         Feliz entrada de año.
       </p>
     </div>
+
+    <div class="deco-trees" data-fill="#172820" aria-hidden="true"></div>
   </section>
 
 
@@ -542,7 +653,7 @@
       <p class="text-xs leading-relaxed mb-4 max-w-3xl">
         Las fotografías de los platos 01 a 08 están generadas por IA. Las de los platos 09 a 14
         proceden de Wikimedia Commons, recortadas y reescaladas para esta página; cada una
-        conserva la licencia de su autor.
+        conserva la licencia de su autor. El plato 15 todavía espera su foto.
       </p>
       <ul class="text-xs space-y-1.5 columns-1 sm:columns-2 [&>li]:break-inside-avoid">
           <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -774,6 +885,15 @@
         category: "Marisco",
         diets: ["Sin gluten", "Apto diabéticos"],
         ingredients: ["Gambas enteras", "Ajo", "Limón", "Perejil fresco", "Aceite de oliva virgen extra", "Sal gruesa", "Guindilla"]
+      },
+      {
+        id: "15",
+        image: "img/15.jpg",
+        title: "Caricia de Solomillo en Niebla de Malta",
+        subtitle: "Canapé de solomillo al whisky",
+        category: "Carne y foie",
+        diets: [],
+        ingredients: ["Solomillo de cerdo", "Pan tostado", "Ajo", "Whisky", "Caldo de carne", "Zumo de limón", "Mantequilla", "Aceite de oliva", "Perejil", "Pimienta negra"]
       }
     ];
 
@@ -824,7 +944,7 @@
                style="background: radial-gradient(circle at 32% 22%, #2d4a3a 0%, #172820 72%);">
             <div class="absolute inset-0 opacity-[0.08]"
                  style="background-image: repeating-linear-gradient(135deg, #e3c89d 0 1px, transparent 1px 12px);"></div>
-            <div class="relative font-serif text-gold/70 text-2xl leading-none mb-3 select-none">✳</div>
+            <div class="relative text-gold/70 mb-3"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2v20M3.5 7l17 10M3.5 17l17-10"/><path d="M12 5.6 9.9 3.5M12 5.6l2.1-2.1M12 18.4l-2.1 2.1M12 18.4l2.1 2.1"/></svg></div>
             <div class="relative w-9 h-px bg-gold/50 mb-3.5"></div>
             <div class="relative font-serif italic text-[#e7ddca]/90 text-sm leading-snug max-w-[82%]">${dish.subtitle}</div>
           </div>
@@ -1001,21 +1121,112 @@
       });
     }
 
+    /* ---------- Guirnalda de ramas de pino ---------- */
+    function sprigSVG(i) {
+      const verde = i % 2 ? "#26432f" : "#2f5139";
+      const baya  = i % 3 === 0;
+      return `
+        <svg class="sprig" width="84" height="56" viewBox="0 0 84 56" aria-hidden="true">
+          <g stroke="${verde}" stroke-width="2.8" stroke-linecap="round" fill="none">
+            <path d="M1 7 H83"/>
+            <path d="M8 7 L3 28 M15 7 L10 36 M22 7 L18 43 M29 7 L26 48 M36 7 L35 51
+                     M44 7 L45 51 M51 7 L54 48 M58 7 L62 43 M65 7 L70 36 M72 7 L77 28"/>
+          </g>
+          ${baya ? `<g fill="#9e2b3a">
+            <circle cx="38" cy="24" r="3.4"/><circle cx="45" cy="28" r="3"/><circle cx="41" cy="31" r="2.5"/>
+          </g>` : ""}
+        </svg>`;
+    }
+
+    function renderPineGarlands() {
+      document.querySelectorAll(".pine-garland").forEach(g => {
+        const n = Math.ceil(window.innerWidth / 42) + 2;
+        let html = "";
+        for (let i = 0; i < n; i++) html += sprigSVG(i);
+        g.innerHTML = html;
+      });
+    }
+
+    /* ---------- Bolas colgantes ---------- */
+    const BAUBLE_COLORS = [
+      ["#9e2b3a", 26], ["#c9a461", 20], ["#e7ddca", 17],
+      ["#6d8f74", 23], ["#b4505f", 18], ["#d9a441", 24], ["#8aa98f", 19]
+    ];
+
+    function renderBaubles() {
+      document.querySelectorAll(".bauble-row").forEach(row => {
+        const pedidas = parseInt(row.dataset.baubles || "6", 10);
+        const n = Math.min(pedidas, Math.max(3, Math.round(window.innerWidth / 190)));
+        let html = "";
+        for (let i = 0; i < n; i++) {
+          const [color, size] = BAUBLE_COLORS[i % BAUBLE_COLORS.length];
+          const hilo = 26 + ((i * 29) % 46);
+          html += `<span class="bauble" style="animation-delay:${(i % 4) * 0.7}s">
+                     <i style="height:${hilo}px"></i>
+                     <b style="width:${size}px;height:${size}px;background:radial-gradient(circle at 34% 28%, ${color} 0%, ${color} 45%, rgba(0,0,0,.55) 120%);"></b>
+                   </span>`;
+        }
+        row.innerHTML = html;
+      });
+    }
+
+    /* ---------- Bosque de abetos y ventisca ---------- */
+    function treelineSVG(fill) {
+      const W = 1440, H = 84;
+      let d = `M0,${H} `;
+      let x = -20, i = 0;
+      while (x < W) {
+        const ancho = 52 + (i % 5) * 16;
+        const alto  = 36 + ((i * 41) % 42);
+        d += `L${x.toFixed(0)},${H - 4} `
+           + `L${(x + ancho * 0.28).toFixed(0)},${(H - alto * 0.52).toFixed(0)} `
+           + `L${(x + ancho * 0.50).toFixed(0)},${(H - alto).toFixed(0)} `
+           + `L${(x + ancho * 0.72).toFixed(0)},${(H - alto * 0.52).toFixed(0)} `
+           + `L${(x + ancho).toFixed(0)},${H - 4} `;
+        x += ancho * 0.74;
+        i++;
+      }
+      d += `L${W},${H} Z`;
+      return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:70px;display:block">
+                <path d="${d}" fill="${fill}"/>
+              </svg>`;
+    }
+
+    function driftSVG(fill) {
+      return `<svg viewBox="0 0 1440 100" preserveAspectRatio="none" style="width:100%;height:62px;display:block">
+        <path d="M0,58 C110,92 230,28 350,47 C470,66 590,96 710,77 C830,58 950,18 1070,40 C1190,62 1320,92 1440,70 L1440,100 L0,100 Z"
+              fill="${fill}" opacity="0.45"/>
+        <path d="M0,74 C130,96 250,52 380,66 C510,80 620,100 760,88 C900,76 1010,44 1150,58 C1290,72 1370,96 1440,86 L1440,100 L0,100 Z"
+              fill="${fill}"/>
+      </svg>`;
+    }
+
+    function renderLandscape() {
+      document.querySelectorAll(".deco-trees").forEach(el => {
+        el.innerHTML = treelineSVG(el.dataset.fill || "#111f18");
+      });
+      document.querySelectorAll(".deco-drift").forEach(el => {
+        el.innerHTML = driftSVG(el.dataset.fill || "#f6f3eb");
+      });
+    }
+
     /* ---------- Nieve ---------- */
     function renderSnow() {
       const layer = document.getElementById("snow");
       if (!layer) return;
-      const n = window.innerWidth < 640 ? 26 : 46;
+      const n = window.innerWidth < 640 ? 34 : 64;
       let html = "";
       for (let i = 0; i < n; i++) {
         const gold  = i % 3 === 0;
-        const size  = (Math.random() * 4.5 + 2.5).toFixed(1);
+        const near  = i % 7 === 0;
+        const size  = near ? (Math.random() * 5 + 7).toFixed(1)
+                           : (Math.random() * 4.5 + 2.5).toFixed(1);
         const left  = (Math.random() * 100).toFixed(2);
         const dur   = (Math.random() * 13 + 11).toFixed(1);
         const delay = (-Math.random() * 24).toFixed(1);
         const drift = Math.round(Math.random() * 90 - 45);
         const op    = (Math.random() * 0.4 + 0.32).toFixed(2);
-        html += `<span class="flake${gold ? " flake-gold" : ""}" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;opacity:${op}"></span>`;
+        html += `<span class="flake${gold ? " flake-gold" : ""}${near ? " flake-near" : ""}" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;opacity:${op}"></span>`;
       }
       layer.innerHTML = html;
     }
@@ -1031,7 +1242,7 @@
     /* ---------- Lista de la compra ---------- */
     const SHOP_SECTIONS = [
       { name: "Pescadería", icon: "🐟", match: ["gamba", "langostino", "pulpo", "vieira", "almeja", "cangrejo", "bacalao", "salmón", "marisco"] },
-      { name: "Carnicería y huevos", icon: "🍖", match: ["pato", "foie", "huevo"] },
+      { name: "Carnicería y huevos", icon: "🍖", match: ["pato", "foie", "huevo", "solomillo", "cerdo", "ternera", "jamón"] },
       { name: "Frutería y verdura", icon: "🥬", match: ["pera", "cebolla", "ajo", "perejil", "limón", "lima", "tomate", "pepino", "aguacate", "patata", "champiñ", "boletus", "jengibre", "eneldo", "cebollino", "tomillo", "guindilla", "aceituna"] },
       { name: "Lácteos y refrigerados", icon: "🧈", match: ["mantequilla", "queso", "nata", "leche", "mayonesa", "alioli"] },
       { name: "Panadería y masas", icon: "🥖", match: ["blini", "pan", "hojaldre", "panko", "brioche"] },
@@ -1132,6 +1343,9 @@
       renderDishes();
       renderUvas();
       renderGarlands();
+      renderPineGarlands();
+      renderBaubles();
+      renderLandscape();
       renderSnow();
       buildShoppingList();
       updateCountdown();
@@ -1149,7 +1363,12 @@
       let t;
       window.addEventListener("resize", () => {
         clearTimeout(t);
-        t = setTimeout(() => { renderGarlands(); renderSnow(); }, 250);
+        t = setTimeout(() => {
+          renderGarlands();
+          renderPineGarlands();
+          renderBaubles();
+          renderSnow();
+        }, 250);
       });
     });
   </script>

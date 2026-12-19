@@ -1,6 +1,6 @@
 # Nochevieja 2026 · Una velada para compartir
 
-Carta web de la cena de Nochevieja: 14 aperitivos con nombres de estrella Michelin,
+Carta web de la cena de Nochevieja: 15 aperitivos con nombres de estrella Michelin,
 ingredientes, marcas dietéticas (sin gluten, vegetariano, apto diabéticos),
 filtros por categoría, cuenta atrás para el brindis y versión imprimible.
 
@@ -9,7 +9,7 @@ filtros por categoría, cuenta atrás para el brindis y versión imprimible.
 ## Estructura
 
 - `index.html` — la web entera (HTML + estilos + datos de los platos).
-- `img/01.jpg … 14.jpg` — una foto por plato, numeradas igual que la carta.
+- `img/01.jpg … 15.jpg` — una foto por plato, numeradas igual que la carta.
 
 ## Añadir o cambiar la foto de un plato
 
@@ -19,5 +19,5 @@ portada elegante con el número y el nombre del plato, así que nunca se ve rota
 
 ## Editar el menú
 
-Los 14 platos están en el array `DISHES`, dentro del `<script>` al final de
+Los 15 platos están en el array `DISHES`, dentro del `<script>` al final de
 `index.html`: título, subtítulo, categoría, dietas e ingredientes.

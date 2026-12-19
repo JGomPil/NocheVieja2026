@@ -60,3 +60,11 @@ Professional food photography, close-up 3/4 angle: whole baked prawns on a dark
 stoneware dish over coarse salt, glistening with garlic, lemon, chilli and olive
 oil, scattered fresh parsley and lemon wedges. Rustic dark wooden table, warm
 moody side lighting, shallow depth of field. 4:3, photorealistic.
+
+## 15 · Canapé de solomillo al whisky
+
+Professional food photography, close-up 3/4 angle: small canapés of pork
+tenderloin medallions on toasted bread, glazed with a glossy golden whisky and
+garlic sauce, a little sauce pooling on the plate, chopped parsley and cracked
+black pepper. Dark stoneware plate, rustic dark wooden table, warm moody side
+lighting, shallow depth of field. 4:3, photorealistic.
