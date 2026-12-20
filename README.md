@@ -26,8 +26,7 @@ Los 15 platos están en el array `DISHES`, dentro del `<script>` al final de
 
 Las fotos de los platos 01 a 08 están generadas por IA. Las de los platos 09 a 14
 proceden de Wikimedia Commons, recortadas a 16:10 y reescaladas para esta página;
-cada una conserva la licencia de su autor, que exige atribución. El plato 15
-todavía no tiene foto.
+cada una conserva la licencia de su autor, que exige atribución.
 
 | # | Plato | Autor | Licencia |
 |---|-------|-------|----------|
@@ -37,3 +36,4 @@ todavía no tiene foto.
 | 12 | Almejas en salsa verde | [Gordito1869](https://commons.wikimedia.org/wiki/File:Spanien2013_Almejas_a_la_Marinera_1.JPG) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | 13 | Brandada de bacalao | [Marianne Casamance](https://commons.wikimedia.org/wiki/File:Brandade_de_morue_au_pommes_de_terre_1.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | 14 | Gambas al horno | [Banej](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 15 | Canapé de solomillo al whisky | [Stefano Maltauro](https://commons.wikimedia.org/wiki/File:Tagliata_di_controfiletto.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |

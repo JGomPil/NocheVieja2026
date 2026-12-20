@@ -352,7 +352,7 @@
     }
     #snowman-wrap:hover #snowman,
     #snowman-wrap:focus-visible #snowman {
-      filter: drop-shadow(0 0 24px rgba(227, 200, 157, .38));
+      filter: drop-shadow(0 0 26px rgba(227, 200, 157, .42));
     }
     #snowman-wrap:focus-visible {
       outline: 2px solid var(--gold-light);
@@ -360,6 +360,34 @@
       border-radius: 1rem;
     }
 
+    /* El bloque de texto del hero es ancho pero casi todo hueco: que los
+       clics lleguen al muñeco que tiene detrás. */
+    .hero-content { pointer-events: none; }
+    .hero-content h1,
+    .hero-content p,
+    .hero-content .eyebrow,
+    .hero-content #countdown-box,
+    .hero-content a,
+    .hero-content button { pointer-events: auto; }
+
+    #sm-lean, #sm-dance { transform-box: view-box; transform-origin: 150px 424px; }
+    #sm-lean { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+    #snowman-wrap.is-dancing #sm-dance { animation: smDance 1.1s ease-in-out 3; }
+    @keyframes smDance {
+      0%, 100% { transform: rotate(0deg)  translateY(0); }
+      25%      { transform: rotate(-9deg) translateY(-16px); }
+      50%      { transform: rotate(0deg)  translateY(0); }
+      75%      { transform: rotate(9deg)  translateY(-16px); }
+    }
+
+    /* Parpadeo */
+    #sm-eye-l, #sm-eye-r { transform-box: view-box; transition: transform .09s ease; }
+    #sm-eye-l { transform-origin: 133px 150px; }
+    #sm-eye-r { transform-origin: 165px 150px; }
+    #snowman-wrap.is-blinking #sm-eye-l,
+    #snowman-wrap.is-blinking #sm-eye-r { transform: scaleY(.12); }
+
+    /* Bufanda */
     .sm-scarf-tail {
       transform-box: view-box;
       transform-origin: 182px 212px;
@@ -370,23 +398,38 @@
       50%      { transform: rotate(8deg); }
     }
 
-    #sm-arm-right {
-      transform-box: view-box;
-      transform-origin: 204px 252px;
-    }
+    /* Brazos */
+    #sm-arm-right { transform-box: view-box; transform-origin: 204px 252px; }
+    #sm-arm-left  { transform-box: view-box; transform-origin: 98px 254px; }
     #snowman-wrap.is-greeting #sm-arm-right { animation: smWave .5s ease-in-out 4; }
     @keyframes smWave {
       0%, 100% { transform: rotate(0deg); }
       50%      { transform: rotate(-28deg); }
     }
+    #snowman-wrap.throw-r #sm-arm-right { animation: smThrowR .45s ease-out; }
+    @keyframes smThrowR {
+      0% { transform: rotate(0deg); } 30% { transform: rotate(-62deg); } 100% { transform: rotate(0deg); }
+    }
+    #snowman-wrap.throw-l #sm-arm-left { animation: smThrowL .45s ease-out; }
+    @keyframes smThrowL {
+      0% { transform: rotate(0deg); } 30% { transform: rotate(62deg); } 100% { transform: rotate(0deg); }
+    }
 
+    /* Sombrero y nariz */
     #sm-hat {
       transform-box: view-box;
       transform-origin: 150px 122px;
       transition: transform .4s cubic-bezier(.22, 1, .36, 1);
     }
     #snowman-wrap.is-greeting #sm-hat { transform: translateY(-18px) rotate(-12deg); }
+    #sm-nose { transform-box: view-box; transform-origin: 150px 170px; }
+    #snowman-wrap.is-sneezing #sm-nose { animation: smNose .42s ease-in-out 3; }
+    @keyframes smNose {
+      0%, 100% { transform: rotate(0deg)  scale(1); }
+      50%      { transform: rotate(-11deg) scale(1.1); }
+    }
 
+    /* Bocadillo */
     #sm-bubble {
       position: absolute; left: 50%; bottom: 96%;
       transform: translate(-50%, 10px) scale(.94);
@@ -396,29 +439,39 @@
       border: 1px solid var(--line);
       border-radius: 1rem;
       padding: .6rem .95rem;
-      width: max-content; max-width: min(250px, 58vw);
+      width: max-content; max-width: min(250px, 72vw);
       text-align: center;
       font-size: .82rem; font-weight: 500; line-height: 1.35;
       box-shadow: 0 12px 30px rgba(0, 0, 0, .34);
     }
     #sm-bubble::after {
-      content: ""; position: absolute; top: 100%; left: 50%;
+      content: ""; position: absolute; top: 100%;
+      left: var(--sm-tail, 50%);
       transform: translateX(-50%);
       border: 8px solid transparent;
       border-top-color: var(--paper);
     }
-    #snowman-wrap.is-greeting #sm-bubble { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    #snowman-wrap.show-bubble #sm-bubble { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
+    /* Nieve que salta y bolas voladoras */
     .sm-burst {
-      position: absolute; left: 50%; top: 30%;
+      position: absolute;
+      left: var(--sx, 50%); top: var(--sy, 30%);
       width: 7px; height: 7px; border-radius: 9999px;
-      background: #fff; pointer-events: none;
+      background: #fff; pointer-events: none; z-index: 9;
       box-shadow: 0 0 8px rgba(255, 255, 255, .8);
       animation: smBurst .95s ease-out forwards;
     }
     @keyframes smBurst {
       from { transform: translate(-50%, -50%) scale(1);   opacity: .95; }
       to   { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(.25); opacity: 0; }
+    }
+    .sm-snowball {
+      position: absolute; left: 0; top: 0;
+      width: 20px; height: 20px; border-radius: 9999px;
+      background: radial-gradient(circle at 34% 30%, #ffffff 0%, #e8f0f0 55%, #bccdd0 100%);
+      box-shadow: 0 0 14px rgba(255, 255, 255, .75);
+      pointer-events: none; z-index: 9;
     }
 
     /* ---------- Accesibilidad: movimiento reducido ---------- */
@@ -437,7 +490,7 @@
     @media print {
       @page { margin: 14mm; }
       body { background: #ffffff !important; color: #172820 !important; }
-      nav, #filters, #countdown-box, .no-print, #recipe-modal,
+      nav, #countdown-box, .no-print, #recipe-modal,
       .dish-image-wrap, .view-recipe-hint, #snow, .garland, .stars, .uvas-row,
       .pine-garland, .bauble-row, .deco-drift, .deco-trees, .ribbon-corner {
         display: none !important;
@@ -491,9 +544,9 @@
     <div class="pine-garland" aria-hidden="true"></div>
     <div class="bauble-row" data-baubles="7" aria-hidden="true"></div>
 
-    <div class="relative z-10 w-full max-w-6xl mx-auto">
+    <div class="hero-content relative z-10 w-full max-w-6xl mx-auto">
       <div class="eyebrow inline-flex items-center gap-3 text-[0.72rem] tracking-[0.26em] uppercase font-bold text-gold-light mb-7">
-        <span class="w-8 h-[1px] bg-gold-light/70"></span>
+        <span class="hidden sm:block w-8 h-[1px] bg-gold-light/70"></span>
         31 · 12 · 2026 &nbsp;/&nbsp; Una noche especial
       </div>
 
@@ -521,28 +574,28 @@
       </div>
 
       <!-- CUENTA ATRÁS -->
-      <div id="countdown-box" class="inline-flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7 bg-forest/75 backdrop-blur-md border border-gold-light/25 rounded-2xl px-6 py-4 shadow-2xl">
+      <div id="countdown-box" class="flex w-full sm:w-auto sm:inline-flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-7 bg-forest/75 backdrop-blur-md border border-gold-light/25 rounded-2xl px-4 sm:px-6 py-4 shadow-2xl">
         <div class="text-[0.68rem] uppercase tracking-[0.2em] text-gold-light font-semibold">
           Cuenta atrás<br class="hidden sm:block"> para las campanadas
         </div>
         <div class="h-px sm:h-8 w-full sm:w-px bg-gold-light/20"></div>
-        <div id="cd-digits" class="flex items-center gap-5 sm:gap-6 font-serif tabular-nums" aria-live="polite">
-          <div class="text-center min-w-[44px]">
+        <div id="cd-digits" class="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-6 font-serif tabular-nums" aria-live="polite">
+          <div class="text-center min-w-[40px]">
             <div id="cd-days" class="text-2xl sm:text-3xl font-medium text-white leading-none">--</div>
             <div class="text-[0.62rem] font-sans uppercase tracking-[0.16em] text-[#d5ddd6] mt-1">Días</div>
           </div>
-          <span class="text-gold-light/50 text-xl -mt-3">:</span>
-          <div class="text-center min-w-[44px]">
+          <span class="text-gold-light/50 text-lg sm:text-xl -mt-3">:</span>
+          <div class="text-center min-w-[40px]">
             <div id="cd-hours" class="text-2xl sm:text-3xl font-medium text-white leading-none">--</div>
             <div class="text-[0.62rem] font-sans uppercase tracking-[0.16em] text-[#d5ddd6] mt-1">Horas</div>
           </div>
-          <span class="text-gold-light/50 text-xl -mt-3">:</span>
-          <div class="text-center min-w-[44px]">
+          <span class="text-gold-light/50 text-lg sm:text-xl -mt-3">:</span>
+          <div class="text-center min-w-[40px]">
             <div id="cd-mins" class="text-2xl sm:text-3xl font-medium text-white leading-none">--</div>
             <div class="text-[0.62rem] font-sans uppercase tracking-[0.16em] text-[#d5ddd6] mt-1">Min</div>
           </div>
-          <span class="text-gold-light/50 text-xl -mt-3">:</span>
-          <div class="text-center min-w-[44px]">
+          <span class="text-gold-light/50 text-lg sm:text-xl -mt-3">:</span>
+          <div class="text-center min-w-[40px]">
             <div id="cd-secs" class="text-2xl sm:text-3xl font-medium text-gold-light leading-none">--</div>
             <div class="text-[0.62rem] font-sans uppercase tracking-[0.16em] text-[#d5ddd6] mt-1">Seg</div>
           </div>
@@ -563,84 +616,124 @@
 
     <div class="deco-trees" data-fill="#101e18" aria-hidden="true"></div>
 
-    <div id="snowman-wrap" role="button" tabindex="0"
-         aria-label="Muñeco de nieve. Púlsalo para que te salude."
-         title="¡Púlsame!"
-         onclick="snowmanGreet()"
-         onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); snowmanGreet(); }">
+    <div id="snowman-wrap" tabindex="0"
+         role="button"
+         aria-label="Muñeco de nieve. Púlsalo para que te salude, pulsa su gorro para cambiárselo o su nariz para hacerle cosquillas."
+         title="Púlsame. Y prueba con el gorro, la nariz… o haz clic en la nieve.">
       <div id="sm-bubble" role="status" aria-live="polite"></div>
       <svg id="snowman" viewBox="0 0 300 440" fill="none" aria-hidden="true">
         <defs>
-          <radialGradient id="smBall" cx="36%" cy="26%" r="80%">
+          <radialGradient id="smBall" cx="36%" cy="24%" r="82%">
             <stop offset="0%"   stop-color="#ffffff"/>
-            <stop offset="58%"  stop-color="#edf3f4"/>
-            <stop offset="100%" stop-color="#bccdd0"/>
+            <stop offset="52%"  stop-color="#eef4f5"/>
+            <stop offset="100%" stop-color="#b6c9cd"/>
           </radialGradient>
           <linearGradient id="smCarrot" x1="0" y1="0" x2="1" y2="0.2">
-            <stop offset="0%"   stop-color="#f3993a"/>
-            <stop offset="100%" stop-color="#cf5d18"/>
+            <stop offset="0%"   stop-color="#f6a243"/>
+            <stop offset="100%" stop-color="#cb5712"/>
           </linearGradient>
+          <radialGradient id="smCheek" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#e98a8a" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#e98a8a" stop-opacity="0"/>
+          </radialGradient>
         </defs>
 
-        <ellipse cx="150" cy="428" rx="98" ry="13" fill="#000814" opacity=".3"/>
+        <g id="sm-dance"><g id="sm-lean">
 
-        <g id="sm-arm-left" stroke="#6b4a2f" stroke-width="7" stroke-linecap="round">
-          <path d="M98 254 L32 216"/>
-          <path d="M62 233 L48 210"/>
-          <path d="M48 226 L30 230"/>
-        </g>
-        <g id="sm-arm-right" stroke="#6b4a2f" stroke-width="7" stroke-linecap="round">
-          <path d="M202 254 L268 218"/>
-          <path d="M238 234 L252 211"/>
-          <path d="M252 227 L270 231"/>
-        </g>
+          <ellipse cx="150" cy="428" rx="98" ry="13" fill="#000814" opacity=".3"/>
 
-        <circle cx="150" cy="352" r="82" fill="url(#smBall)"/>
-        <circle cx="150" cy="250" r="60" fill="url(#smBall)"/>
-        <circle cx="150" cy="158" r="45" fill="url(#smBall)"/>
-
-        <g fill="#2b2b2b">
-          <circle cx="150" cy="286" r="6.5"/>
-          <circle cx="150" cy="320" r="6.5"/>
-          <circle cx="150" cy="354" r="6.5"/>
-        </g>
-
-        <path d="M108 196 Q150 222 192 196 Q195 211 190 220 Q150 242 110 220 Q105 209 108 196 Z" fill="#9e2b3a"/>
-        <g class="sm-scarf-tail">
-          <path d="M184 212 Q210 252 198 296 L172 290 Q182 250 166 219 Z" fill="#8a2230"/>
-          <path d="M173 291 l25 6 -4 13 -25 -6 z" fill="#731b27"/>
-        </g>
-
-        <g class="sm-eye">
-          <circle class="sm-socket" cx="133" cy="150" r="7.5" fill="#2b2b2b"/>
-          <circle class="sm-pupil"  cx="133" cy="150" r="2.7" fill="#f7fbfb"/>
-        </g>
-        <g class="sm-eye">
-          <circle class="sm-socket" cx="165" cy="150" r="7.5" fill="#2b2b2b"/>
-          <circle class="sm-pupil"  cx="165" cy="150" r="2.7" fill="#f7fbfb"/>
-        </g>
-
-        <path d="M150 163 L150 176 L199 171 Z" fill="url(#smCarrot)"/>
-        <path d="M150 163 L150 176 L199 171 Z" fill="#000" opacity=".08"/>
-
-        <g fill="#2b2b2b">
-          <circle cx="126" cy="180" r="3"/><circle cx="136" cy="187" r="3"/>
-          <circle cx="148" cy="190" r="3"/><circle cx="160" cy="188" r="3"/>
-          <circle cx="170" cy="182" r="3"/>
-        </g>
-
-        <g id="sm-hat">
-          <ellipse cx="150" cy="122" rx="63" ry="12" fill="#1b1b1b"/>
-          <path d="M118 122 L118 60 Q118 52 126 52 L174 52 Q182 52 182 60 L182 122 Z" fill="#272727"/>
-          <path d="M118 122 L118 60 Q118 52 126 52 L136 52 L136 122 Z" fill="#333"/>
-          <rect x="118" y="103" width="64" height="16" fill="#9e2b3a"/>
-          <g transform="translate(174 101)">
-            <path d="M0 2 Q11 -7 23 -1 Q11 7 0 2 Z" fill="#2f5139"/>
-            <path d="M3 7 Q14 2 25 9 Q13 14 3 7 Z" fill="#24402f"/>
-            <circle cx="13" cy="4" r="3.4" fill="#c33a2c"/>
-            <circle cx="20" cy="8" r="2.8" fill="#a32d22"/>
+          <g id="sm-arm-left" stroke="#6b4a2f" stroke-width="7" stroke-linecap="round">
+            <path d="M98 254 L32 216"/>
+            <path d="M62 233 L48 210"/>
+            <path d="M48 226 L30 230"/>
           </g>
-        </g>
+          <g id="sm-arm-right" stroke="#6b4a2f" stroke-width="7" stroke-linecap="round">
+            <path d="M202 254 L268 218"/>
+            <path d="M238 234 L252 211"/>
+            <path d="M252 227 L270 231"/>
+          </g>
+
+          <circle cx="150" cy="352" r="82" fill="url(#smBall)"/>
+          <circle cx="150" cy="250" r="60" fill="url(#smBall)"/>
+          <circle cx="150" cy="158" r="45" fill="url(#smBall)"/>
+
+          <!-- brillo de nieve -->
+          <g fill="#ffffff" opacity=".75">
+            <circle cx="108" cy="330" r="2.2"/><circle cx="188" cy="310" r="1.8"/>
+            <circle cx="126" cy="392" r="2"/>  <circle cx="200" cy="372" r="2.4"/>
+            <circle cx="118" cy="240" r="1.9"/><circle cx="186" cy="268" r="1.7"/>
+            <circle cx="124" cy="132" r="1.8"/><circle cx="176" cy="126" r="1.6"/>
+          </g>
+
+          <g fill="#2b2b2b">
+            <circle cx="150" cy="286" r="6.5"/>
+            <circle cx="150" cy="320" r="6.5"/>
+            <circle cx="150" cy="354" r="6.5"/>
+          </g>
+
+          <path d="M108 196 Q150 222 192 196 Q195 211 190 220 Q150 242 110 220 Q105 209 108 196 Z" fill="#9e2b3a"/>
+          <g class="sm-scarf-tail">
+            <path d="M184 212 Q210 252 198 296 L172 290 Q182 250 166 219 Z" fill="#8a2230"/>
+            <path d="M173 291 l25 6 -4 13 -25 -6 z" fill="#731b27"/>
+          </g>
+
+          <ellipse cx="118" cy="172" rx="13" ry="9" fill="url(#smCheek)"/>
+          <ellipse cx="182" cy="170" rx="13" ry="9" fill="url(#smCheek)"/>
+
+          <g id="sm-eye-l">
+            <circle class="sm-socket" cx="133" cy="150" r="7.5" fill="#2b2b2b"/>
+            <circle class="sm-pupil"  cx="133" cy="150" r="2.7" fill="#f7fbfb"/>
+          </g>
+          <g id="sm-eye-r">
+            <circle class="sm-socket" cx="165" cy="150" r="7.5" fill="#2b2b2b"/>
+            <circle class="sm-pupil"  cx="165" cy="150" r="2.7" fill="#f7fbfb"/>
+          </g>
+
+          <g id="sm-nose">
+            <path d="M150 163 L150 176 L199 171 Z" fill="url(#smCarrot)"/>
+            <path d="M150 170 L199 171 L150 176 Z" fill="#000" opacity=".12"/>
+            <circle cx="176" cy="170" r="16" fill="transparent" pointer-events="all"/>
+          </g>
+
+          <g fill="#2b2b2b">
+            <circle cx="126" cy="180" r="3"/><circle cx="136" cy="187" r="3"/>
+            <circle cx="148" cy="190" r="3"/><circle cx="160" cy="188" r="3"/>
+            <circle cx="170" cy="182" r="3"/>
+          </g>
+
+          <g id="sm-hat">
+            <rect x="92" y="28" width="116" height="100" fill="transparent" pointer-events="all"/>
+
+            <g class="sm-hat-opt" data-hat="chistera">
+              <ellipse cx="150" cy="122" rx="63" ry="12" fill="#1b1b1b"/>
+              <path d="M118 122 L118 60 Q118 52 126 52 L174 52 Q182 52 182 60 L182 122 Z" fill="#272727"/>
+              <path d="M118 122 L118 60 Q118 52 126 52 L136 52 L136 122 Z" fill="#343434"/>
+              <rect x="118" y="103" width="64" height="16" fill="#9e2b3a"/>
+              <g transform="translate(174 101)">
+                <path d="M0 2 Q11 -7 23 -1 Q11 7 0 2 Z" fill="#2f5139"/>
+                <path d="M3 7 Q14 2 25 9 Q13 14 3 7 Z" fill="#24402f"/>
+                <circle cx="13" cy="4" r="3.4" fill="#c33a2c"/>
+                <circle cx="20" cy="8" r="2.8" fill="#a32d22"/>
+              </g>
+            </g>
+
+            <g class="sm-hat-opt" data-hat="papanoel" style="display:none">
+              <path d="M104 118 Q110 54 158 42 Q202 32 214 56 Q198 94 152 120 Z" fill="#bb2b36"/>
+              <path d="M104 118 Q110 54 158 42 Q168 60 146 120 Z" fill="#a0212b"/>
+              <rect x="98" y="108" width="104" height="22" rx="11" fill="#f6f8f8"/>
+              <circle cx="216" cy="52" r="14" fill="#f6f8f8"/>
+            </g>
+
+            <g class="sm-hat-opt" data-hat="fiesta" style="display:none">
+              <path d="M150 34 L184 120 L116 120 Z" fill="#c9a461"/>
+              <path d="M150 34 L167 77 L133 77 Z" fill="#e0bd81"/>
+              <path d="M131 92 L169 92 L173 102 L127 102 Z" fill="#9e2b3a"/>
+              <path d="M124 108 L176 108 L179 118 L121 118 Z" fill="#2f5139"/>
+              <circle cx="150" cy="30" r="9" fill="#e7ddca"/>
+            </g>
+          </g>
+
+        </g></g>
       </svg>
     </div>
 
@@ -650,11 +743,12 @@
   <!-- NAVEGACIÓN -->
   <nav class="bg-pine/95 backdrop-blur-md text-white sticky top-0 z-40 border-b border-white/10">
     <div class="garland" aria-hidden="true"></div>
-    <div class="w-full max-w-6xl mx-auto px-5 sm:px-6 h-14 flex items-center justify-between gap-4">
-      <a href="#" class="font-serif tracking-[0.06em] text-base sm:text-lg whitespace-nowrap">
-        NOCHEVIEJA <span class="text-gold-light">/</span> 2026
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#" class="font-serif tracking-[0.06em] text-sm sm:text-lg whitespace-nowrap shrink-0">
+        <span class="sm:hidden">NV <span class="text-gold-light">·</span> 2026</span>
+        <span class="hidden sm:inline">NOCHEVIEJA <span class="text-gold-light">/</span> 2026</span>
       </a>
-      <div class="nav-scroll flex items-center gap-4 sm:gap-6 text-xs sm:text-sm overflow-x-auto">
+      <div class="nav-scroll flex items-center gap-3 sm:gap-6 text-xs sm:text-sm overflow-x-auto">
         <a href="#menu" class="text-[#e9e5da] hover:text-gold-light transition-colors whitespace-nowrap">El menú</a>
         <a href="#uvas" class="text-[#e9e5da] hover:text-gold-light transition-colors whitespace-nowrap">Las uvas</a>
         <a href="#compra" class="text-[#e9e5da] hover:text-gold-light transition-colors whitespace-nowrap">La compra</a>
@@ -669,10 +763,11 @@
         <button
           type="button"
           onclick="window.print()"
-          class="shrink-0 inline-flex items-center gap-2 bg-white/10 hover:bg-gold hover:text-forest text-white border border-white/15 hover:border-gold px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer"
+          aria-label="Imprimir la carta"
+          class="shrink-0 inline-flex items-center gap-2 bg-white/10 hover:bg-gold hover:text-forest text-white border border-white/15 hover:border-gold px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer"
         >
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
-          <span>Imprimir</span>
+          <span class="hidden sm:inline">Imprimir</span>
         </button>
       </div>
     </div>
@@ -690,10 +785,6 @@
         <p class="text-muted text-sm">
           15 elaboraciones · Pulsa un plato para ver sus ingredientes
         </p>
-      </div>
-
-      <div id="filters" class="flex flex-wrap gap-2.5 mb-9" role="tablist" aria-label="Filtrar platos por categoría o dieta">
-        <!-- Botones generados por JS -->
       </div>
 
       <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -863,8 +954,6 @@
             <p id="modal-subtitle" class="text-sm text-muted italic mt-1"></p>
           </div>
 
-          <div id="modal-diets" class="flex flex-wrap gap-2"></div>
-
           <div class="pt-2 border-t border-line">
             <h4 class="font-serif text-lg text-ink mb-3 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-gold"></span>
@@ -1016,46 +1105,6 @@
       }
     ];
 
-    const DIET_STYLES = {
-      "Sin gluten": "bg-[#efe6d2] text-[#7a5b24] border-[#dcc79c]",
-      "Vegetariano": "bg-[#e2eee5] text-[#245233] border-[#bdd8c5]",
-      "Apto diabéticos": "bg-[#e4edf4] text-[#244c69] border-[#bdd0e0]"
-    };
-
-    const DIET_ICONS = {
-      "Sin gluten": "🌾",
-      "Vegetariano": "🌿",
-      "Apto diabéticos": "💧"
-    };
-
-    const FILTERS = [
-      { id: "Todos", label: "Todos" },
-      { id: "Marisco", label: "Marisco" },
-      { id: "Pescado", label: "Pescado" },
-      { id: "Carne y foie", label: "Carne y foie" },
-      { id: "Vegetariano / Hojaldre", label: "Vegetariano / Hojaldre" },
-      { id: "Sin gluten", label: "Sin gluten" },
-      { id: "Vegetariano", label: "Vegetariano" },
-      { id: "Apto diabéticos", label: "Apto diabéticos" }
-    ];
-
-    let activeFilter = "Todos";
-
-    function matchesFilter(dish, filter) {
-      if (filter === "Todos") return true;
-      return dish.category === filter || dish.diets.includes(filter);
-    }
-
-    function renderDietBadges(diets) {
-      if (!diets || !diets.length) return "";
-      return diets.map(d => `
-        <span class="inline-flex items-center gap-1 text-[0.65rem] font-semibold px-2.5 py-1 rounded-full border ${DIET_STYLES[d] || 'bg-cream text-ink border-line'}">
-          <span>${DIET_ICONS[d] || "●"}</span>
-          ${d}
-        </span>
-      `).join("");
-    }
-
     function renderMediaBlock(dish) {
       return `
         <div class="relative w-full h-full bg-forest overflow-hidden">
@@ -1078,38 +1127,10 @@
       `;
     }
 
-    function renderFilters() {
-      const container = document.getElementById("filters");
-      container.innerHTML = FILTERS.map(f => {
-        const count = DISHES.filter(d => matchesFilter(d, f.id)).length;
-        const isActive = activeFilter === f.id;
-        return `
-          <button
-            type="button"
-            onclick="setFilter('${f.id.replace(/'/g, "\\'")}')"
-            class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer border ${
-              isActive
-                ? "bg-pine text-white border-pine shadow-md"
-                : "bg-paper text-ink border-line hover:border-gold hover:text-forest"
-            }"
-          >
-            ${f.label} <span class="ml-1 opacity-70 text-xs">(${count})</span>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function setFilter(filter) {
-      activeFilter = filter;
-      renderFilters();
-      renderDishes();
-    }
-
     function renderDishes() {
       const grid = document.getElementById("menu-grid");
-      const filtered = DISHES.filter(d => matchesFilter(d, activeFilter));
 
-      grid.innerHTML = filtered.map((dish, idx) => `
+      grid.innerHTML = DISHES.map((dish, idx) => `
         <article
           onclick="openModal('${dish.id}')"
           class="dish-card animate-fade-up group bg-paper border border-line hover:border-gold/70 rounded-2xl overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
@@ -1133,12 +1154,6 @@
               ${dish.subtitle}
             </div>
 
-            ${dish.diets.length ? `
-              <div class="flex flex-wrap gap-1.5 mb-4">
-                ${renderDietBadges(dish.diets)}
-              </div>
-            ` : ""}
-
             <div class="mt-auto pt-4 border-t border-line/80 flex items-center justify-between text-xs text-[#5d6b62]">
               <span>${dish.ingredients.length} ingredientes</span>
               <span class="view-recipe-hint inline-flex items-center gap-1 text-gold font-semibold group-hover:translate-x-0.5 transition-transform">
@@ -1160,15 +1175,6 @@
       document.getElementById("modal-category").textContent = dish.category;
       document.getElementById("modal-title").textContent = dish.title;
       document.getElementById("modal-subtitle").textContent = dish.subtitle;
-
-      const dietsWrap = document.getElementById("modal-diets");
-      if (dish.diets.length) {
-        dietsWrap.innerHTML = renderDietBadges(dish.diets);
-        dietsWrap.classList.remove("hidden");
-      } else {
-        dietsWrap.innerHTML = "";
-        dietsWrap.classList.add("hidden");
-      }
 
       document.getElementById("modal-ingredients").innerHTML = dish.ingredients.map(item => `
         <li class="inline-flex items-center gap-2 bg-cream border border-line text-ink text-sm px-3.5 py-2 rounded-full">
@@ -1340,47 +1346,211 @@
       "Aquí fuera hace un frío estupendo.",
       "Las gambas al horno, de las últimas.",
       "¿Me guardas un canapé?",
+      "Tírame una bola de nieve, va.",
       "Nos vemos en 2027."
     ];
 
-    function burstSnow(wrap) {
-      for (let i = 0; i < 16; i++) {
-        const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.4;
-        const dist = 60 + Math.random() * 90;
+    const SOMBREROS = [
+      { id: "chistera", nombre: "Chistera de gala." },
+      { id: "papanoel", nombre: "¿Mejor así?" },
+      { id: "fiesta",   nombre: "¡Ahora sí que es Nochevieja!" }
+    ];
+
+    let smSaludos = 0;
+
+    function smWrap() { return document.getElementById("snowman-wrap"); }
+
+    /* Lo recoloca para que no se salga por los lados de la pantalla,
+       moviendo también el pico para que siga apuntando al muñeco. */
+    function smColocarBocadillo() {
+      const wrap = smWrap();
+      const bocadillo = document.getElementById("sm-bubble");
+      if (!wrap || !bocadillo) return;
+
+      bocadillo.style.left = "50%";
+      bocadillo.style.removeProperty("--sm-tail");
+
+      /* Medimos con el ancho de maquetación, no con el rect: durante la
+         animación de entrada el elemento está escalado y engaña. */
+      const ancho = bocadillo.offsetWidth;
+      const wr = wrap.getBoundingClientRect();
+      if (!ancho || !wr.width) return;
+
+      const margen = 10;
+      const centro = wr.left + wr.width / 2;
+      const idealIzq = centro - ancho / 2;
+      const maxIzq = Math.max(margen, window.innerWidth - margen - ancho);
+      const finalIzq = Math.min(Math.max(idealIzq, margen), maxIzq);
+      const desvio = finalIzq - idealIzq;
+
+      if (Math.abs(desvio) > 0.5) {
+        bocadillo.style.left = `calc(50% + ${desvio.toFixed(0)}px)`;
+        const pico = Math.max(18, Math.min(ancho - 18, ancho / 2 - desvio));
+        bocadillo.style.setProperty("--sm-tail", `${pico.toFixed(0)}px`);
+      }
+    }
+
+    function smDecir(texto, ms = 3000) {
+      const wrap = smWrap();
+      if (!wrap) return;
+      document.getElementById("sm-bubble").textContent = texto;
+      wrap.classList.add("show-bubble");
+      requestAnimationFrame(smColocarBocadillo);
+      clearTimeout(wrap._bubble);
+      wrap._bubble = setTimeout(() => wrap.classList.remove("show-bubble"), ms);
+    }
+
+    function burstSnow(sx, sy, n = 16, container = null) {
+      const host = container || smWrap();
+      if (!host) return;
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+        const dist = 55 + Math.random() * 95;
         const s = document.createElement("span");
         s.className = "sm-burst";
+        if (sx != null) { s.style.setProperty("--sx", sx + "px"); s.style.setProperty("--sy", sy + "px"); }
         s.style.setProperty("--bx", `${(Math.cos(ang) * dist).toFixed(0)}px`);
-        s.style.setProperty("--by", `${(Math.sin(ang) * dist - 30).toFixed(0)}px`);
+        s.style.setProperty("--by", `${(Math.sin(ang) * dist - 26).toFixed(0)}px`);
         s.style.width = s.style.height = `${(Math.random() * 5 + 4).toFixed(1)}px`;
         s.style.animationDelay = `${(Math.random() * 0.12).toFixed(2)}s`;
-        wrap.appendChild(s);
+        host.appendChild(s);
         setTimeout(() => s.remove(), 1200);
       }
     }
 
-    function snowmanGreet() {
-      const wrap = document.getElementById("snowman-wrap");
-      if (!wrap) return;
-      const bubble = document.getElementById("sm-bubble");
-      if (!wrap.classList.contains("is-greeting")) {
-        bubble.textContent = SNOWMAN_FRASES[Math.floor(Math.random() * SNOWMAN_FRASES.length)];
-      }
-      wrap.classList.add("is-greeting");
-      burstSnow(wrap);
-      clearTimeout(wrap._saludo);
-      wrap._saludo = setTimeout(() => wrap.classList.remove("is-greeting"), 3000);
+    function smQuitarClase(wrap, clase, ms) {
+      wrap.classList.add(clase);
+      setTimeout(() => wrap.classList.remove(clase), ms);
     }
 
-    /* Los ojos siguen al ratón */
-    function initEyeTracking() {
-      const ojos = [...document.querySelectorAll(".sm-eye")].map(g => ({
-        socket: g.querySelector(".sm-socket"),
-        pupil:  g.querySelector(".sm-pupil")
-      }));
-      if (!ojos.length) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    /* Saludo: se levanta el gorro, saluda y suelta una frase */
+    function snowmanGreet() {
+      const wrap = smWrap();
+      if (!wrap) return;
+      smSaludos++;
 
+      if (smSaludos % 5 === 0) {
+        smDecir("¡Que empiece la fiesta!", 3600);
+        smQuitarClase(wrap, "is-dancing", 3400);
+        burstSnow(null, null, 24);
+        return;
+      }
+
+      smDecir(SNOWMAN_FRASES[Math.floor(Math.random() * SNOWMAN_FRASES.length)]);
+      smQuitarClase(wrap, "is-greeting", 3000);
+      burstSnow();
+    }
+
+    /* Le cambiamos el gorro */
+    function snowmanHat(delta = 1) {
+      const opciones = [...document.querySelectorAll(".sm-hat-opt")];
+      if (!opciones.length) return;
+      let i = opciones.findIndex(o => o.style.display !== "none");
+      i = (i + delta + opciones.length) % opciones.length;
+      opciones.forEach((o, k) => { o.style.display = k === i ? "" : "none"; });
+      try { localStorage.setItem("nv26-gorro", SOMBREROS[i].id); } catch (e) {}
+      smDecir(SOMBREROS[i].nombre, 2200);
+      burstSnow(null, null, 10);
+    }
+
+    /* Cosquillas en la nariz */
+    function snowmanBoop() {
+      const wrap = smWrap();
+      if (!wrap) return;
+      smDecir("¡Achís! Es la zanahoria.", 2200);
+      smQuitarClase(wrap, "is-sneezing", 1300);
+      burstSnow(null, null, 8);
+    }
+
+    /* Nos tira una bola de nieve a donde pulsemos */
+    function snowmanThrow(clientX, clientY) {
+      const hero = document.querySelector(".hero-bg");
+      const wrap = smWrap();
+      if (!hero || !wrap) return;
+      const hr = hero.getBoundingClientRect();
+      const wr = wrap.getBoundingClientRect();
+
+      const destX = clientX - hr.left;
+      const destY = clientY - hr.top;
+      const centro = wr.left - hr.left + wr.width / 2;
+      const izquierda = destX < centro;
+
+      const x0 = wr.left - hr.left + wr.width * (izquierda ? 0.08 : 0.92);
+      const y0 = wr.top - hr.top + wr.height * 0.50;
+
+      smQuitarClase(wrap, izquierda ? "throw-l" : "throw-r", 460);
+
+      const bola = document.createElement("div");
+      bola.className = "sm-snowball";
+      hero.appendChild(bola);
+
+      const dur = Math.min(900, 360 + Math.hypot(destX - x0, destY - y0) * 0.55);
+      const alto = Math.min(y0, destY) - 80;
+      const anim = bola.animate([
+        { transform: `translate(${x0}px, ${y0}px) scale(.55)`, opacity: 1 },
+        { transform: `translate(${(x0 + destX) / 2}px, ${alto}px) scale(1)`, offset: .5 },
+        { transform: `translate(${destX}px, ${destY}px) scale(.9)`, opacity: 1 }
+      ], { duration: dur, easing: "linear", fill: "forwards" });
+
+      anim.onfinish = () => {
+        bola.remove();
+        burstSnow(destX, destY, 14, hero);
+      };
+    }
+
+    /* Ojos que siguen al ratón, inclinación y parpadeo */
+    function initSnowman() {
+      const wrap = smWrap();
+      if (!wrap) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      try {
+        const guardado = localStorage.getItem("nv26-gorro");
+        const i = SOMBREROS.findIndex(h => h.id === guardado);
+        if (i > 0) {
+          const opciones = [...document.querySelectorAll(".sm-hat-opt")];
+          opciones.forEach((o, k) => { o.style.display = k === i ? "" : "none"; });
+        }
+      } catch (e) {}
+
+      wrap.addEventListener("click", e => {
+        if (e.target.closest("#sm-hat")) { e.stopPropagation(); snowmanHat(); return; }
+        if (e.target.closest("#sm-nose")) { e.stopPropagation(); snowmanBoop(); return; }
+        snowmanGreet();
+      });
+      wrap.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); snowmanGreet(); }
+        if (e.key.toLowerCase() === "g") { e.preventDefault(); snowmanHat(); }
+      });
+
+      const hero = document.querySelector(".hero-bg");
+      if (hero) {
+        hero.addEventListener("click", e => {
+          if (e.target.closest("#snowman-wrap, a, button")) return;
+          snowmanThrow(e.clientX, e.clientY);
+        });
+      }
+
+      if (reduce) return;
+
+      /* Parpadeo */
+      (function parpadear() {
+        const espera = 2600 + Math.random() * 4200;
+        setTimeout(() => {
+          wrap.classList.add("is-blinking");
+          setTimeout(() => wrap.classList.remove("is-blinking"), 140);
+          parpadear();
+        }, espera);
+      })();
+
+      /* Pupilas e inclinación */
+      const ojos = [["sm-eye-l"], ["sm-eye-r"]].map(([id]) => {
+        const g = document.getElementById(id);
+        return { socket: g.querySelector(".sm-socket"), pupil: g.querySelector(".sm-pupil") };
+      });
+      const lean = document.getElementById("sm-lean");
       let raf = null, mx = 0, my = 0;
+
       const mover = () => {
         raf = null;
         ojos.forEach(({ socket, pupil }) => {
@@ -1393,7 +1563,14 @@
           pupil.setAttribute("transform",
             `translate(${(dx / d * k).toFixed(2)} ${(dy / d * k).toFixed(2)})`);
         });
+        const wr = wrap.getBoundingClientRect();
+        if (wr.width && lean && !wrap.classList.contains("is-dancing")) {
+          const dx = mx - (wr.left + wr.width / 2);
+          const giro = Math.max(-3.6, Math.min(3.6, dx / 190));
+          lean.style.transform = `rotate(${giro.toFixed(2)}deg)`;
+        }
       };
+
       window.addEventListener("mousemove", e => {
         mx = e.clientX; my = e.clientY;
         if (!raf) raf = requestAnimationFrame(mover);
@@ -1529,7 +1706,6 @@
 
     /* ---------- Arranque ---------- */
     document.addEventListener("DOMContentLoaded", () => {
-      renderFilters();
       renderDishes();
       renderUvas();
       renderGarlands();
@@ -1537,7 +1713,7 @@
       renderBaubles();
       renderLandscape();
       renderSnow();
-      initEyeTracking();
+      initSnowman();
       buildShoppingList();
       updateCountdown();
       setInterval(updateCountdown, 1000);
