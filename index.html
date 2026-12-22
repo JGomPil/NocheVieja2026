@@ -8,530 +8,25 @@
   <title>Nochevieja 2026 · Una velada para compartir</title>
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Nochevieja 26">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <!-- Vista previa al compartir el enlace -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Nochevieja 2026">
+  <meta property="og:title" content="Nochevieja 2026 · Una velada para compartir">
+  <meta property="og:description" content="15 aperitivos, la lista de la compra y las doce uvas a medianoche.">
+  <meta property="og:image" content="og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Una velada para compartir · Nochevieja 2026">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            forest: '#172820',
-            pine: '#243b30',
-            ink: '#172820',
-            muted: '#69766e',
-            cream: '#f6f3eb',
-            paper: '#fffdf8',
-            gold: '#b58b51',
-            'gold-light': '#e3c89d',
-            line: '#e7e1d5',
-            wine: '#7d2433',
-            'wine-light': '#b4505f',
-            grape: '#5c3f73',
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    :root {
-      --forest: #172820;
-      --pine: #243b30;
-      --ink: #172820;
-      --muted: #69766e;
-      --cream: #f6f3eb;
-      --paper: #fffdf8;
-      --gold: #b58b51;
-      --gold-light: #e3c89d;
-      --line: #e7e1d5;
-      --wine: #7d2433;
-      --grape: #5c3f73;
-    }
-
-    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
-
-    body {
-      background-color: var(--cream);
-      color: var(--ink);
-      font-family: "DM Sans", system-ui, sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* ---------- Fondo festivo del hero (sin imágenes externas) ---------- */
-    .hero-bg {
-      position: relative;
-      background:
-        radial-gradient(900px 520px at 78% 18%, rgba(181, 139, 81, 0.30) 0%, transparent 62%),
-        radial-gradient(700px 480px at 12% 82%, rgba(125, 36, 51, 0.28) 0%, transparent 60%),
-        linear-gradient(160deg, #1b3025 0%, #172820 42%, #101e18 100%);
-      overflow: hidden;
-    }
-    /* Bokeh de luces navideñas */
-    .hero-bg::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(circle, rgba(227,200,157,0.55) 0%, rgba(227,200,157,0) 70%),
-        radial-gradient(circle, rgba(255,245,222,0.40) 0%, rgba(255,245,222,0) 70%),
-        radial-gradient(circle, rgba(180,80,95,0.38) 0%, rgba(180,80,95,0) 70%),
-        radial-gradient(circle, rgba(227,200,157,0.30) 0%, rgba(227,200,157,0) 70%),
-        radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%),
-        radial-gradient(circle, rgba(227,200,157,0.26) 0%, rgba(227,200,157,0) 70%);
-      background-repeat: no-repeat;
-      background-size: 260px 260px, 170px 170px, 210px 210px, 130px 130px, 300px 300px, 190px 190px;
-      background-position: 82% 22%, 68% 64%, 92% 72%, 74% 10%, 58% 88%, 96% 44%;
-      animation: bokeh 9s ease-in-out infinite alternate;
-    }
-    @keyframes bokeh {
-      from { opacity: 0.75; }
-      to   { opacity: 1; }
-    }
-    /* Estrellas fijas */
-    .stars {
-      position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        radial-gradient(1.6px 1.6px at 12% 18%, rgba(255,255,255,.9), transparent),
-        radial-gradient(1.4px 1.4px at 28% 9%,  rgba(255,255,255,.7), transparent),
-        radial-gradient(1.8px 1.8px at 46% 24%, rgba(227,200,157,.9), transparent),
-        radial-gradient(1.3px 1.3px at 63% 7%,  rgba(255,255,255,.75), transparent),
-        radial-gradient(1.7px 1.7px at 88% 15%, rgba(255,255,255,.8), transparent),
-        radial-gradient(1.4px 1.4px at 36% 42%, rgba(227,200,157,.65), transparent),
-        radial-gradient(1.5px 1.5px at 8% 56%,  rgba(255,255,255,.6), transparent),
-        radial-gradient(1.6px 1.6px at 72% 38%, rgba(255,255,255,.7), transparent);
-      animation: starpulse 4.5s ease-in-out infinite alternate;
-    }
-    @keyframes starpulse { from { opacity: .55 } to { opacity: 1 } }
-
-    /* ---------- Guirnalda de bombillas ---------- */
-    .garland {
-      position: relative;
-      height: 30px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-evenly;
-      overflow: hidden;
-    }
-    .garland::before {
-      content: "";
-      position: absolute;
-      left: -2%; right: -2%; top: 6px;
-      height: 2px;
-      border-radius: 2px;
-      background: linear-gradient(90deg, #16251d, #3c5b49 25%, #16251d 50%, #3c5b49 75%, #16251d);
-    }
-    .bulb {
-      position: relative;
-      width: 10px; height: 14px;
-      margin-top: 7px;
-      border-radius: 50% 50% 58% 58%;
-      animation: twinkle 3.4s ease-in-out infinite;
-    }
-    .bulb::before {
-      content: "";
-      position: absolute; top: -5px; left: 50%;
-      transform: translateX(-50%);
-      width: 3px; height: 5px;
-      background: #2f4a3b;
-      border-radius: 1px;
-    }
-    @keyframes twinkle {
-      0%, 100% { opacity: 1;   filter: brightness(1.2); }
-      50%      { opacity: .42; filter: brightness(.75); }
-    }
-
-    /* ---------- Nieve ---------- */
-    #snow {
-      position: fixed; inset: 0;
-      pointer-events: none;
-      z-index: 30;
-      overflow: hidden;
-    }
-    .flake {
-      position: absolute;
-      top: -8vh;
-      border-radius: 9999px;
-      background: #ffffff;
-      box-shadow: 0 0 7px rgba(255, 255, 255, .85);
-      animation-name: fall;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-      will-change: transform;
-    }
-    .flake-gold {
-      background: var(--gold-light);
-      box-shadow: 0 0 7px rgba(227, 200, 157, .95);
-    }
-    @keyframes fall {
-      from { transform: translate3d(0, -8vh, 0); }
-      to   { transform: translate3d(var(--drift, 0px), 108vh, 0); }
-    }
-    body.no-snow #snow { display: none; }
-
-    /* ---------- Tarjetas ---------- */
-    .dish-image-wrap::after {
-      content: "";
-      position: absolute; top: -1px; left: 0; right: 0;
-      height: 15px; z-index: 21;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 22' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H400 V10 C362,18 334,5 296,10 C258,15 230,3 192,9 C154,15 126,4 88,9 C56,13 28,19 0,13 Z' fill='%23fffdf8'/%3E%3C/svg%3E") center top / 100% 100% no-repeat;
-      pointer-events: none;
-      filter: drop-shadow(0 1px 1px rgba(0,0,0,.12));
-    }
-
-    .dish-card .dish-img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-    .dish-card:hover .dish-img { transform: scale(1.05); }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up { animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    /* ---------- Separador de secciones con copo ---------- */
-    .snow-divider {
-      display: flex; align-items: center; gap: 1rem;
-      color: var(--gold);
-    }
-    .snow-divider::before, .snow-divider::after {
-      content: ""; flex: 1; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--line), transparent);
-    }
-
-    /* ---------- Las doce uvas ---------- */
-    .uva {
-      position: relative;
-      display: flex; align-items: center; justify-content: center;
-      width: 46px; height: 46px;
-      border-radius: 9999px;
-      background: radial-gradient(circle at 34% 28%, #7d5a95 0%, #5c3f73 55%, #3f2b50 100%);
-      color: #f1e7f7;
-      font-weight: 600;
-      font-size: 0.8rem;
-      box-shadow: inset 0 -3px 7px rgba(0,0,0,.35), 0 2px 7px rgba(0,0,0,.22);
-      animation: uvaPop 7.2s ease-in-out infinite;
-      opacity: .45;
-    }
-    .uva::after {
-      content: "";
-      position: absolute; top: 7px; left: 10px;
-      width: 9px; height: 6px;
-      border-radius: 9999px;
-      background: rgba(255,255,255,.42);
-      transform: rotate(-18deg);
-    }
-    @keyframes uvaPop {
-      0%, 100%  { opacity: .4;  transform: scale(.93); }
-      8%, 46%   { opacity: 1;   transform: scale(1); }
-      60%       { opacity: .4;  transform: scale(.93); }
-    }
-
-    /* ---------- Lista de la compra ---------- */
-    .shop-item input:checked + span { text-decoration: line-through; opacity: .45; }
-
-    /* ---------- Modal ---------- */
-    #recipe-modal { transition: opacity 0.25s ease, visibility 0.25s ease; }
-    #recipe-modal.is-open { opacity: 1; visibility: visible; }
-    #recipe-modal .modal-panel {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-      transform: translateY(18px) scale(0.985);
-      opacity: 0;
-    }
-    #recipe-modal.is-open .modal-panel { transform: translateY(0) scale(1); opacity: 1; }
-
-    .custom-scroll::-webkit-scrollbar { width: 6px; }
-    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #d8cfc0; border-radius: 9999px; }
-
-    .nav-scroll { scrollbar-width: none; }
-    .nav-scroll::-webkit-scrollbar { display: none; }
-
-    /* ---------- Guirnalda de ramas de pino ---------- */
-    .pine-garland {
-      position: absolute; top: 0; left: 0; right: 0;
-      display: flex; align-items: flex-start; justify-content: center;
-      pointer-events: none; z-index: 6;
-    }
-    .pine-garland .sprig { margin: 0 -21px; flex: 0 0 auto; }
-    .pine-garland .sprig:nth-child(even) { transform: scaleX(-1); }
-
-    /* ---------- Bolas colgantes ---------- */
-    .bauble-row {
-      position: absolute; top: 0; left: 0; right: 0;
-      display: flex; justify-content: space-around;
-      pointer-events: none; z-index: 7;
-    }
-    .bauble {
-      display: flex; flex-direction: column; align-items: center;
-      transform-origin: top center;
-      animation: sway 5.6s ease-in-out infinite;
-    }
-    .bauble i { display: block; width: 1px; background: rgba(227, 200, 157, .5); }
-    .bauble b {
-      display: block; position: relative;
-      border-radius: 9999px;
-      box-shadow: inset -4px -6px 10px rgba(0,0,0,.38), 0 3px 12px rgba(0,0,0,.3);
-    }
-    .bauble b::before {
-      content: ""; position: absolute; top: -5px; left: 50%;
-      transform: translateX(-50%);
-      width: 7px; height: 6px; border-radius: 2px;
-      background: #c9a461;
-    }
-    .bauble b::after {
-      content: ""; position: absolute; top: 18%; left: 22%;
-      width: 28%; height: 17%; border-radius: 9999px;
-      background: rgba(255,255,255,.5);
-      transform: rotate(-22deg);
-    }
-    @keyframes sway {
-      0%, 100% { transform: rotate(-3.5deg); }
-      50%      { transform: rotate(3.5deg); }
-    }
-
-    /* ---------- Ventisca y bosque ---------- */
-    .deco-drift, .deco-trees {
-      position: absolute; left: 0; right: 0; bottom: 0;
-      line-height: 0; pointer-events: none;
-    }
-    .deco-trees { z-index: 5; }
-    .deco-drift { z-index: 7; }
-    .deco-drift.is-top, .deco-trees.is-top {
-      bottom: auto; top: 0; transform: scaleY(-1);
-    }
-
-    /* Copos grandes y desenfocados en primer plano */
-    .flake-near { filter: blur(1.6px); }
-
-    /* ---------- Lazo de regalo en la nota ---------- */
-    .ribbon-corner {
-      position: absolute; top: 0; right: 0;
-      width: 104px; height: 104px; overflow: hidden;
-      border-top-right-radius: 1.5rem;
-      pointer-events: none;
-    }
-    .ribbon-corner span {
-      position: absolute; display: block;
-      width: 160px; padding: 6px 0;
-      right: -40px; top: 22px;
-      transform: rotate(45deg);
-      background: linear-gradient(180deg, #8e2c3c, #6d1e2c);
-      color: #f3e3c4;
-      font-size: 0.58rem; letter-spacing: 0.2em; font-weight: 700;
-      text-transform: uppercase; text-align: center;
-      box-shadow: 0 2px 7px rgba(0,0,0,.22);
-    }
-
-    /* ---------- Muñeco de nieve ---------- */
-    #snowman-wrap {
-      position: absolute;
-      right: clamp(0.25rem, 3.5vw, 5rem);
-      bottom: 16px;
-      z-index: 6;
-      height: clamp(188px, 32vw, 430px);
-      aspect-ratio: 300 / 440;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-    #snowman {
-      width: 100%; height: 100%; overflow: visible;
-      animation: smBob 6.5s ease-in-out infinite;
-      transition: filter .3s ease;
-    }
-    @keyframes smBob {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-8px); }
-    }
-    #snowman-wrap:hover #snowman,
-    #snowman-wrap:focus-visible #snowman {
-      filter: drop-shadow(0 0 26px rgba(227, 200, 157, .42));
-    }
-    #snowman-wrap:focus-visible {
-      outline: 2px solid var(--gold-light);
-      outline-offset: 8px;
-      border-radius: 1rem;
-    }
-
-    /* El bloque de texto del hero es ancho pero casi todo hueco: que los
-       clics lleguen al muñeco que tiene detrás. */
-    .hero-content { pointer-events: none; }
-    .hero-content h1,
-    .hero-content p,
-    .hero-content .eyebrow,
-    .hero-content #countdown-box,
-    .hero-content a,
-    .hero-content button { pointer-events: auto; }
-
-    #sm-lean, #sm-dance { transform-box: view-box; transform-origin: 150px 424px; }
-    #sm-lean { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
-    #snowman-wrap.is-dancing #sm-dance { animation: smDance 1.1s ease-in-out 3; }
-    @keyframes smDance {
-      0%, 100% { transform: rotate(0deg)  translateY(0); }
-      25%      { transform: rotate(-9deg) translateY(-16px); }
-      50%      { transform: rotate(0deg)  translateY(0); }
-      75%      { transform: rotate(9deg)  translateY(-16px); }
-    }
-
-    /* Parpadeo */
-    #sm-eye-l, #sm-eye-r { transform-box: view-box; transition: transform .09s ease; }
-    #sm-eye-l { transform-origin: 133px 150px; }
-    #sm-eye-r { transform-origin: 165px 150px; }
-    #snowman-wrap.is-blinking #sm-eye-l,
-    #snowman-wrap.is-blinking #sm-eye-r { transform: scaleY(.12); }
-
-    /* Bufanda */
-    .sm-scarf-tail {
-      transform-box: view-box;
-      transform-origin: 182px 212px;
-      animation: smScarf 3.8s ease-in-out infinite;
-    }
-    @keyframes smScarf {
-      0%, 100% { transform: rotate(-3deg); }
-      50%      { transform: rotate(8deg); }
-    }
-
-    /* Brazos */
-    #sm-arm-right { transform-box: view-box; transform-origin: 204px 252px; }
-    #sm-arm-left  { transform-box: view-box; transform-origin: 98px 254px; }
-    #snowman-wrap.is-greeting #sm-arm-right { animation: smWave .5s ease-in-out 4; }
-    @keyframes smWave {
-      0%, 100% { transform: rotate(0deg); }
-      50%      { transform: rotate(-28deg); }
-    }
-    #snowman-wrap.throw-r #sm-arm-right { animation: smThrowR .45s ease-out; }
-    @keyframes smThrowR {
-      0% { transform: rotate(0deg); } 30% { transform: rotate(-62deg); } 100% { transform: rotate(0deg); }
-    }
-    #snowman-wrap.throw-l #sm-arm-left { animation: smThrowL .45s ease-out; }
-    @keyframes smThrowL {
-      0% { transform: rotate(0deg); } 30% { transform: rotate(62deg); } 100% { transform: rotate(0deg); }
-    }
-
-    /* Sombrero y nariz */
-    #sm-hat {
-      transform-box: view-box;
-      transform-origin: 150px 122px;
-      transition: transform .4s cubic-bezier(.22, 1, .36, 1);
-    }
-    #snowman-wrap.is-greeting #sm-hat { transform: translateY(-18px) rotate(-12deg); }
-    #sm-nose { transform-box: view-box; transform-origin: 150px 170px; }
-    #snowman-wrap.is-sneezing #sm-nose { animation: smNose .42s ease-in-out 3; }
-    @keyframes smNose {
-      0%, 100% { transform: rotate(0deg)  scale(1); }
-      50%      { transform: rotate(-11deg) scale(1.1); }
-    }
-
-    /* Bocadillo */
-    #sm-bubble {
-      position: absolute; left: 50%; bottom: 96%;
-      transform: translate(-50%, 10px) scale(.94);
-      opacity: 0; pointer-events: none;
-      transition: opacity .25s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
-      background: var(--paper); color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 1rem;
-      padding: .6rem .95rem;
-      width: max-content; max-width: min(250px, 72vw);
-      text-align: center;
-      font-size: .82rem; font-weight: 500; line-height: 1.35;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, .34);
-    }
-    #sm-bubble::after {
-      content: ""; position: absolute; top: 100%;
-      left: var(--sm-tail, 50%);
-      transform: translateX(-50%);
-      border: 8px solid transparent;
-      border-top-color: var(--paper);
-    }
-    #snowman-wrap.show-bubble #sm-bubble { opacity: 1; transform: translate(-50%, 0) scale(1); }
-
-    /* Nieve que salta y bolas voladoras */
-    .sm-burst {
-      position: absolute;
-      left: var(--sx, 50%); top: var(--sy, 30%);
-      width: 7px; height: 7px; border-radius: 9999px;
-      background: #fff; pointer-events: none; z-index: 9;
-      box-shadow: 0 0 8px rgba(255, 255, 255, .8);
-      animation: smBurst .95s ease-out forwards;
-    }
-    @keyframes smBurst {
-      from { transform: translate(-50%, -50%) scale(1);   opacity: .95; }
-      to   { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(.25); opacity: 0; }
-    }
-    .sm-snowball {
-      position: absolute; left: 0; top: 0;
-      width: 20px; height: 20px; border-radius: 9999px;
-      background: radial-gradient(circle at 34% 30%, #ffffff 0%, #e8f0f0 55%, #bccdd0 100%);
-      box-shadow: 0 0 14px rgba(255, 255, 255, .75);
-      pointer-events: none; z-index: 9;
-    }
-
-    /* ---------- Accesibilidad: movimiento reducido ---------- */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-        scroll-behavior: auto !important;
-      }
-      #snow { display: none; }
-      .uva { opacity: 1; }
-    }
-
-    /* ---------- Impresión ---------- */
-    @media print {
-      @page { margin: 14mm; }
-      body { background: #ffffff !important; color: #172820 !important; }
-      nav, #countdown-box, .no-print, #recipe-modal,
-      .dish-image-wrap, .view-recipe-hint, #snow, .garland, .stars, .uvas-row,
-      .pine-garland, .bauble-row, .deco-drift, .deco-trees, .ribbon-corner {
-        display: none !important;
-      }
-      .dish-image-wrap::after { display: none !important; }
-      #snowman-wrap { display: none !important; }
-      .hero-bg {
-        background: none !important;
-        min-height: auto !important;
-        padding: 8mm 0 6mm 0 !important;
-        color: #172820 !important;
-        border-bottom: 2px solid #b58b51;
-      }
-      .hero-bg::before { display: none !important; }
-      .hero-bg h1, .hero-bg p, .hero-bg .eyebrow, .hero-bg .hero-meta span { color: #172820 !important; }
-      #menu-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-      .dish-card {
-        break-inside: avoid;
-        border: 1px solid #d9d1c3 !important;
-        box-shadow: none !important;
-        padding: 12px !important;
-        background: #ffffff !important;
-      }
-      .note-section, .uvas-section {
-        break-inside: avoid;
-        background: #f6f3eb !important;
-        border: 1px solid #e7e1d5 !important;
-        color: #172820 !important;
-      }
-      .uvas-section h2, .uvas-section p, .uvas-section .kicker { color: #172820 !important; }
-      #compra { break-before: page; }
-      #shop-grid { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; }
-      footer, .closing-section {
-        background: #ffffff !important;
-        color: #172820 !important;
-        padding: 14px 0 !important;
-        border-top: 1px solid #e7e1d5;
-      }
-      .closing-section h2, .closing-section p, .closing-section .kicker { color: #172820 !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="app.css">
 </head>
 <body class="antialiased selection:bg-gold-light/40 selection:text-forest">
 
@@ -783,7 +278,7 @@
           <h2 class="font-serif text-3xl sm:text-4xl text-ink">El menú</h2>
         </div>
         <p class="text-muted text-sm">
-          15 elaboraciones · Pulsa un plato para ver sus ingredientes
+          15 elaboraciones<span class="no-print"> · Pulsa un plato para ver sus ingredientes</span>
         </p>
       </div>
 
@@ -813,8 +308,17 @@
         quiere pelear con una uva en la campanada diez.
       </p>
 
-      <div class="uvas-row flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" aria-hidden="true">
+      <div class="uvas-row flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8" aria-hidden="true">
         <!-- 12 uvas generadas por JS -->
+      </div>
+
+      <div class="no-print mb-10">
+        <button type="button" onclick="campAbrir()"
+                class="inline-flex items-center gap-2.5 bg-gold hover:bg-gold-light text-forest font-semibold px-6 py-3.5 rounded-full text-sm transition-colors cursor-pointer shadow-xl">
+          <span aria-hidden="true">&#128276;</span>
+          Modo campanadas
+        </button>
+        <p class="text-[#9fb0a4] text-xs mt-3">Las doce al ritmo de Sol, para no perder la cuenta. Puedes ensayarlo ahora.</p>
       </div>
 
       <div class="grid sm:grid-cols-3 gap-4 text-left max-w-3xl mx-auto">
@@ -966,11 +470,80 @@
     </div>
   </div>
 
+  <!-- MODO CAMPANADAS -->
+  <div id="campanadas" class="fixed inset-0 z-[60] hidden no-print" role="dialog" aria-modal="true" aria-labelledby="camp-title">
+    <div class="camp-fondo absolute inset-0"></div>
+    <div class="stars" aria-hidden="true"></div>
+
+    <div class="relative h-full w-full overflow-y-auto flex flex-col items-center justify-center text-center px-6 py-12">
+
+      <div class="absolute top-4 right-4 flex items-center gap-2">
+        <button type="button" id="camp-silencio" onclick="campSilencio()" aria-pressed="false"
+                aria-label="Silenciar las campanadas"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-base transition-colors cursor-pointer">&#128276;</button>
+        <button type="button" onclick="campCerrar()" aria-label="Salir del modo campanadas"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xl leading-none transition-colors cursor-pointer">&times;</button>
+      </div>
+
+      <div class="kicker text-gold-light text-[0.7rem] uppercase tracking-[0.24em] font-bold mb-3">
+        00:00 &middot; Las campanadas
+      </div>
+      <h2 id="camp-title" class="font-serif text-[clamp(1.8rem,5vw,2.6rem)] leading-tight text-white mb-3">
+        Las doce uvas
+      </h2>
+      <p id="camp-estado" class="text-[#d9e0da] text-sm sm:text-base max-w-md mx-auto mb-7" role="status" aria-live="polite">
+        Cuenco en la mano. Cuando quieras, empezamos.
+      </p>
+
+      <div id="camp-cuenta" class="font-serif text-gold-light leading-none mb-6 tabular-nums" aria-hidden="true">&middot;</div>
+
+      <div id="camp-uvas" class="grid grid-cols-6 gap-2.5 sm:gap-4 mb-9" aria-hidden="true"></div>
+
+      <div id="camp-acciones" class="flex flex-wrap justify-center gap-3">
+        <button type="button" onclick="campEnsayar()"
+                class="bg-gold hover:bg-gold-light text-forest font-semibold px-6 py-3 rounded-full text-sm transition-colors cursor-pointer">
+          Ensayar ahora
+        </button>
+        <button type="button" id="camp-btn-armar" onclick="campArmar()"
+                class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium px-6 py-3 rounded-full text-sm transition-colors cursor-pointer">
+          Esperar a las 00:00
+        </button>
+      </div>
+
+      <div id="camp-espera" class="hidden">
+        <div class="text-[#9fb0a4] text-[0.7rem] uppercase tracking-[0.2em] font-bold mb-2">Empiezan en</div>
+        <div id="camp-reloj" class="font-serif text-gold-light text-4xl sm:text-5xl tabular-nums mb-5">&mdash;</div>
+        <button type="button" onclick="campDesarmar()"
+                class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium px-5 py-2.5 rounded-full text-xs transition-colors cursor-pointer">
+          Cancelar la espera
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    /* La web se guarda entera en el móvil: después funciona sin conexión
+       y se puede añadir a la pantalla de inicio. */
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").then(reg => {
+          if (navigator.serviceWorker.controller) {
+            navigator.serviceWorker.controller.postMessage("guardar-fotos");
+          }
+          reg.addEventListener("updatefound", () => {
+            const nuevo = reg.installing;
+            if (nuevo) nuevo.addEventListener("statechange", () => {
+              if (nuevo.state === "activated") console.log("Nochevieja: versión nueva lista.");
+            });
+          });
+        }).catch(() => {});
+      });
+    }
+
     const DISHES = [
       {
         id: "01",
-        image: "img/01.jpg",
+        image: "img/01.webp",
         title: "Canto al Pato en Tres Actos y Alba de Codorniz",
         subtitle: "Blini de pato, foie y huevo de codorniz",
         category: "Carne y foie",
@@ -979,7 +552,7 @@
       },
       {
         id: "02",
-        image: "img/02.jpg",
+        image: "img/02.webp",
         title: "Crujiente Viaje a Cantón en Marisco Tostado",
         subtitle: "Sándwich de gamba china",
         category: "Marisco",
@@ -988,7 +561,7 @@
       },
       {
         id: "03",
-        image: "img/03.jpg",
+        image: "img/03.webp",
         title: "Sinfonía de Otoño en Hojaldre y Nube Azul",
         subtitle: "Hojaldre de pera, cebolla caramelizada y queso azul",
         category: "Vegetariano / Hojaldre",
@@ -997,7 +570,7 @@
       },
       {
         id: "04",
-        image: "img/04.jpg",
+        image: "img/04.webp",
         title: "Esferas del Atlántico en Calma Dorada",
         subtitle: "Albóndigas de langostinos",
         category: "Marisco",
@@ -1006,7 +579,7 @@
       },
       {
         id: "05",
-        image: "img/05.jpg",
+        image: "img/05.webp",
         title: "Gruta de Tierra y Tentáculo Braseado",
         subtitle: "Champiñón relleno de pulpo",
         category: "Marisco",
@@ -1015,7 +588,7 @@
       },
       {
         id: "06",
-        image: "img/06.jpg",
+        image: "img/06.webp",
         title: "El Susurro del Bosque bajo Yema de Oro",
         subtitle: "Huevo crujiente con crema de boletus y foie",
         category: "Carne y foie",
@@ -1024,7 +597,7 @@
       },
       {
         id: "07",
-        image: "img/07.jpg",
+        image: "img/07.webp",
         title: "Concha de Afrodita bajo Rubí de Huerta",
         subtitle: "Vieira con cobertura de tomate y gamba",
         category: "Marisco",
@@ -1033,7 +606,7 @@
       },
       {
         id: "08",
-        image: "img/08.jpg",
+        image: "img/08.webp",
         title: "Nube de Mantequilla y Crustáceo en Abrazo de Ajo",
         subtitle: "Brioche de langostino con alioli",
         category: "Marisco",
@@ -1042,7 +615,7 @@
       },
       {
         id: "09",
-        image: "img/09.jpg",
+        image: "img/09.webp",
         title: "Brisa del Egeo en Cuerpo de Crustáceo",
         subtitle: "Canapé de cangrejo a la ensalada mediterránea",
         category: "Marisco",
@@ -1051,7 +624,7 @@
       },
       {
         id: "10",
-        image: "img/10.jpg",
+        image: "img/10.webp",
         title: "Milhojas de Patata, Oro Verde y Humo del Norte",
         subtitle: "Torta de patata con mayonesa de aguacate y salmón ahumado",
         category: "Pescado",
@@ -1060,7 +633,7 @@
       },
       {
         id: "11",
-        image: "img/11.jpg",
+        image: "img/11.webp",
         title: "Velo de Mar y Terciopelo de Tubérculo",
         subtitle: "Vasito de pulpo con puré de patata",
         category: "Marisco",
@@ -1069,7 +642,7 @@
       },
       {
         id: "12",
-        image: "img/12.jpg",
+        image: "img/12.webp",
         title: "Susurro de Ría en Esmeralda de Perejil",
         subtitle: "Almejas en salsa verde",
         category: "Marisco",
@@ -1078,7 +651,7 @@
       },
       {
         id: "13",
-        image: "img/13.jpg",
+        image: "img/13.webp",
         title: "Nieve Salada del Cantábrico en Crema de Seda",
         subtitle: "Brandada de bacalao",
         category: "Pescado",
@@ -1087,7 +660,7 @@
       },
       {
         id: "14",
-        image: "img/14.jpg",
+        image: "img/14.webp",
         title: "Danza Nocturna de Gambas al Vapor de Limón",
         subtitle: "Gambas al horno",
         category: "Marisco",
@@ -1096,7 +669,7 @@
       },
       {
         id: "15",
-        image: "img/15.jpg",
+        image: "img/15.webp",
         title: "Caricia de Solomillo en Niebla de Malta",
         subtitle: "Canapé de solomillo al whisky",
         category: "Carne y foie",
@@ -1161,6 +734,10 @@
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
               </span>
             </div>
+
+            <ul class="ingredientes-papel">
+              ${dish.ingredients.map(i => `<li>${i}</li>`).join("")}
+            </ul>
           </div>
         </article>
       `).join("");
@@ -1194,7 +771,10 @@
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") {
+        if (document.getElementById("campanadas").classList.contains("is-open")) campCerrar();
+        else closeModal();
+      }
     });
 
     /* ---------- Cuenta atrás hasta las campanadas ---------- */
@@ -1333,6 +913,234 @@
       document.querySelectorAll(".deco-drift").forEach(el => {
         el.innerHTML = driftSVG(el.dataset.fill || "#f6f3eb");
       });
+    }
+
+    /* ---------- Modo campanadas ----------
+       Cuatro cuartos, una pausa y las doce campanadas cada tres segundos,
+       como en la Puerta del Sol. El sonido se sintetiza aquí mismo, así que
+       no hay nada que descargar y funciona sin conexión. */
+    const CAMP_PASO    = 3000;   // entre campanada y campanada
+    const CAMP_CUARTO  = 1000;   // entre cuarto y cuarto
+    const CAMP_PREVIO  = 7000;   // los cuartos arrancan esto antes de la primera
+
+    let campCtx = null;
+    let campMudo = false;
+    let campTimers = [];
+    let campEspera = null;
+    let campWake = null;
+
+    function campCtxAsegurar() {
+      try {
+        if (!campCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          campCtx = new AC();
+        }
+        if (campCtx.state === "suspended") campCtx.resume();
+      } catch (e) { campCtx = null; }
+      return campCtx;
+    }
+
+    /* Una campana sintetizada: parciales inarmónicos que se apagan a
+       distinta velocidad, más el golpe seco del badajo. */
+    function campCampana(cuando, grande) {
+      const ctx = campCtx;
+      if (!ctx || campMudo) return;
+
+      /* El reloj del audio no admite tiempos pasados: si la secuencia arranca
+         con los cuartos ya empezados, tocamos esa campana enseguida. */
+      cuando = Math.max(cuando, ctx.currentTime + 0.02);
+
+      const salida = ctx.createGain();
+      salida.gain.value = grande ? 0.9 : 0.5;
+      salida.connect(ctx.destination);
+
+      const f0        = grande ? 174 : 523;
+      const parciales = grande ? [1, 2.01, 2.97, 4.19, 5.44, 6.81] : [1, 2.76, 5.41];
+      const pesos     = grande ? [1, .62, .45, .3, .19, .11]       : [1, .48, .2];
+      const largo     = grande ? 3.4 : 1.1;
+
+      parciales.forEach((p, i) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.value = f0 * p * (1 + (Math.random() - 0.5) * 0.003);
+        const dur = largo * (1 - i * 0.11);
+        g.gain.setValueAtTime(0.0001, cuando);
+        g.gain.exponentialRampToValueAtTime(pesos[i] * 0.28, cuando + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, cuando + dur);
+        o.connect(g); g.connect(salida);
+        o.start(cuando);
+        o.stop(cuando + dur + 0.05);
+      });
+
+      const n = ctx.createBufferSource();
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.06), ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+      n.buffer = buf;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(grande ? 0.14 : 0.08, cuando);
+      ng.gain.exponentialRampToValueAtTime(0.0001, cuando + 0.06);
+      n.connect(ng); ng.connect(salida);
+      n.start(cuando);
+    }
+
+    function campRenderUvas() {
+      const cont = document.getElementById("camp-uvas");
+      if (!cont || cont.children.length) return;
+      let html = "";
+      for (let i = 1; i <= 12; i++) html += `<span class="camp-uva" data-uva="${i}">${i}</span>`;
+      cont.innerHTML = html;
+    }
+
+    function campReset() {
+      campTimers.forEach(clearTimeout);
+      campTimers = [];
+      document.querySelectorAll(".camp-uva").forEach(u => u.classList.remove("is-on", "is-hit"));
+      const c = document.getElementById("camp-cuenta");
+      c.textContent = "·";
+      c.classList.remove("is-hit");
+      document.getElementById("campanadas").classList.remove("is-flash");
+    }
+
+    function campDecir(texto) { document.getElementById("camp-estado").textContent = texto; }
+
+    function campGolpe(n) {
+      const marco  = document.getElementById("campanadas");
+      const cuenta = document.getElementById("camp-cuenta");
+      const uva    = document.querySelector(`.camp-uva[data-uva="${n}"]`);
+
+      cuenta.textContent = n;
+      cuenta.classList.remove("is-hit");
+      void cuenta.offsetWidth;
+      cuenta.classList.add("is-hit");
+
+      if (uva) {
+        uva.classList.add("is-on", "is-hit");
+        setTimeout(() => uva.classList.remove("is-hit"), 220);
+      }
+
+      marco.classList.remove("is-flash");
+      void marco.offsetWidth;
+      marco.classList.add("is-flash");
+
+      campDecir(n < 12 ? `Uva ${n} de 12` : "¡Doce! Feliz 2027.");
+      try { if (navigator.vibrate) navigator.vibrate(n < 12 ? 55 : [90, 60, 140]); } catch (e) {}
+    }
+
+    /* baseMs: instante (epoch) en que debe sonar la PRIMERA campanada */
+    function campLanzar(baseMs) {
+      campReset();
+      campCtxAsegurar();
+      document.getElementById("camp-acciones").classList.add("hidden");
+      document.getElementById("camp-espera").classList.add("hidden");
+
+      const ahora   = Date.now();
+      const ctxBase = campCtx ? campCtx.currentTime + (baseMs - ahora) / 1000 : 0;
+      const en = (ms, fn) => campTimers.push(setTimeout(fn, Math.max(0, baseMs - CAMP_PREVIO + ms - ahora)));
+
+      campDecir("Los cuartos…");
+
+      for (let i = 0; i < 4; i++) {
+        const t = i * CAMP_CUARTO;
+        if (campCtx) campCampana(ctxBase - CAMP_PREVIO / 1000 + t / 1000, false);
+        en(t, () => { document.getElementById("camp-cuenta").textContent = "·".repeat(i + 1); });
+      }
+      en(4 * CAMP_CUARTO + 200, () => {
+        campDecir("Atento, que empiezan.");
+        document.getElementById("camp-cuenta").textContent = "·";
+      });
+
+      for (let i = 1; i <= 12; i++) {
+        const t = CAMP_PREVIO + (i - 1) * CAMP_PASO;
+        if (campCtx) campCampana(ctxBase + ((i - 1) * CAMP_PASO) / 1000, true);
+        en(t, () => campGolpe(i));
+      }
+
+      en(CAMP_PREVIO + 11 * CAMP_PASO + 1800, () => {
+        campDecir("Feliz entrada de año. Ahora, el brindis.");
+        document.getElementById("camp-cuenta").textContent = "2027";
+        document.getElementById("camp-acciones").classList.remove("hidden");
+        campSoltarWake();
+      });
+    }
+
+    function campEnsayar() {
+      campCtxAsegurar();
+      campLanzar(Date.now() + CAMP_PREVIO + 900);
+    }
+
+    async function campPedirWake() {
+      try { if ("wakeLock" in navigator) campWake = await navigator.wakeLock.request("screen"); } catch (e) {}
+    }
+    function campSoltarWake() {
+      try { if (campWake) { campWake.release(); campWake = null; } } catch (e) {}
+    }
+
+    function campArmar() {
+      campCtxAsegurar();          // el audio necesita nacer de un gesto del usuario
+      campReset();
+      campPedirWake();
+      document.getElementById("camp-acciones").classList.add("hidden");
+      document.getElementById("camp-espera").classList.remove("hidden");
+      campDecir("Esperando a las campanadas. Deja la pantalla encendida.");
+
+      clearInterval(campEspera);
+      const tic = () => {
+        const falta = CAMPANADAS - Date.now();
+        if (falta <= CAMP_PREVIO) {
+          clearInterval(campEspera);
+          campEspera = null;
+          campLanzar(Date.now() + Math.max(0, falta));
+          return;
+        }
+        const seg = Math.floor(falta / 1000);
+        const d  = Math.floor(seg / 86400);
+        const h  = String(Math.floor(seg / 3600) % 24).padStart(2, "0");
+        const m  = String(Math.floor(seg / 60) % 60).padStart(2, "0");
+        const sg = String(seg % 60).padStart(2, "0");
+        document.getElementById("camp-reloj").textContent = (d > 0 ? `${d}d ` : "") + `${h}:${m}:${sg}`;
+      };
+      tic();
+      campEspera = setInterval(tic, 250);
+    }
+
+    function campDesarmar() {
+      clearInterval(campEspera);
+      campEspera = null;
+      campSoltarWake();
+      campReset();
+      document.getElementById("camp-espera").classList.add("hidden");
+      document.getElementById("camp-acciones").classList.remove("hidden");
+      campDecir("Cuenco en la mano. Cuando quieras, empezamos.");
+    }
+
+    function campSilencio() {
+      campMudo = !campMudo;
+      const b = document.getElementById("camp-silencio");
+      b.textContent = campMudo ? "🔕" : "🔔";
+      b.setAttribute("aria-pressed", String(campMudo));
+      b.setAttribute("aria-label", campMudo ? "Volver a oír las campanadas" : "Silenciar las campanadas");
+    }
+
+    function campAbrir() {
+      campRenderUvas();
+      campReset();
+      document.getElementById("campanadas").classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("camp-acciones").classList.remove("hidden");
+      document.getElementById("camp-espera").classList.add("hidden");
+      campDecir("Cuenco en la mano. Cuando quieras, empezamos.");
+    }
+
+    function campCerrar() {
+      clearInterval(campEspera);
+      campEspera = null;
+      campSoltarWake();
+      campReset();
+      document.getElementById("campanadas").classList.remove("is-open");
+      document.body.style.overflow = "";
     }
 
     /* ---------- Muñeco de nieve ---------- */

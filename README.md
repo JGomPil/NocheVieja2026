@@ -1,32 +1,88 @@
 # Nochevieja 2026 · Una velada para compartir
 
-Carta web de la cena de Nochevieja: 15 aperitivos con nombres de estrella Michelin,
-ingredientes, marcas dietéticas (sin gluten, vegetariano, apto diabéticos),
-filtros por categoría, cuenta atrás para el brindis y versión imprimible.
+Carta web de la cena de Nochevieja: 15 aperitivos con nombres de estrella
+Michelin, sus ingredientes, lista de la compra que se marca sola, cuenta atrás
+para el brindis, modo campanadas para las doce uvas y versión imprimible.
 
 **Ver la web:** https://jgompil.github.io/NocheVieja2026/
 
+Funciona sin conexión: en la primera visita se guarda entera en el navegador,
+así que sirve igual en el súper sin cobertura o con la red saturada a las doce.
+Desde el móvil se puede añadir a la pantalla de inicio y se abre como una app.
+
 ## Estructura
 
-- `index.html` — la web entera (HTML + estilos + datos de los platos).
-- `img/01.jpg … 15.jpg` — una foto por plato, numeradas igual que la carta.
+| Archivo | Qué es |
+|---|---|
+| `index.html` | La web entera: marcado, datos de los platos y toda la lógica. |
+| `app.css` | Todos los estilos: tipografías propias, Tailwind compilado y CSS a mano. |
+| `fonts/` | Playfair Display y DM Sans en local. La web no llama a Google Fonts. |
+| `img/01.webp … 15.webp` | Una foto por plato, numeradas igual que la carta. |
+| `sw.js` | Service worker: guarda la web para que funcione sin conexión. |
+| `manifest.webmanifest`, `icon-*.png` | Para añadirla a la pantalla de inicio. |
+| `og.jpg` | La tarjeta que se ve al compartir el enlace por WhatsApp. |
+| `tools/build-sw.py` | Regenera `sw.js`. **Hay que ejecutarlo antes de publicar.** |
+
+## Antes de publicar un cambio
+
+```bash
+python3 tools/build-sw.py
+```
+
+Eso actualiza la versión del service worker. Si se olvida, los móviles que ya
+tengan la web guardada pueden seguir viendo la versión vieja.
 
 ## Añadir o cambiar la foto de un plato
 
-Basta con dejar la imagen en `img/` con el número del plato (`img/09.jpg`, por
-ejemplo). La web la recoge sola. Si el archivo no existe, la tarjeta muestra una
-portada elegante con el número y el nombre del plato, así que nunca se ve rota.
+La foto va en `img/` con el número del plato y en formato WebP
+(`img/09.webp`, por ejemplo), recortada a 16:10. Para convertir un JPEG:
+
+```bash
+python3 -c "from PIL import Image; Image.open('foto.jpg').convert('RGB').save('img/09.webp','WEBP',quality=82,method=6)"
+```
+
+Si el archivo no existe, la tarjeta muestra una portada elegante con el número y
+el nombre del plato, así que nunca se ve rota. Después, `build-sw.py`.
 
 ## Editar el menú
 
 Los 15 platos están en el array `DISHES`, dentro del `<script>` al final de
-`index.html`: título, subtítulo, categoría, dietas e ingredientes.
+`index.html`: título, subtítulo, categoría e ingredientes. La lista de la compra
+y el buscador de secciones del súper salen solos de ahí.
+
+## Tocar los estilos
+
+`app.css` lleva tres partes seguidas: las declaraciones `@font-face`, el Tailwind
+compilado y, al final, el CSS escrito a mano (bajo `===== Estilos propios =====`).
+Para los retoques normales se edita esa última parte y ya está.
+
+Solo hace falta recompilar Tailwind si se usa **una clase de Tailwind nueva** que
+no estuviera ya en la página:
+
+```bash
+# desde la raíz del repositorio
+npx tailwindcss@3 -c tools/tailwind.config.js -i tools/in.css -o /tmp/out.css --minify
+```
+
+…y se pega el resultado en su sitio dentro de `app.css`.
+
+## Modo campanadas
+
+El botón de la sección de las uvas abre una pantalla con las doce uvas grandes.
+Toca los cuatro cuartos, espera y suelta las doce campanadas cada tres segundos,
+encendiendo una uva en cada una. El sonido se sintetiza en el navegador con la
+Web Audio API, así que no hay ningún archivo de audio que descargar.
+
+Hay dos modos: **ensayar ahora** y **esperar a las 00:00**, que se queda en
+cuenta atrás hasta la medianoche del 31 y arranca solo. Mientras espera mantiene
+la pantalla encendida.
 
 ## Créditos fotográficos
 
-Las fotos de los platos 01 a 08 están generadas por IA. Las de los platos 09 a 14
-proceden de Wikimedia Commons, recortadas a 16:10 y reescaladas para esta página;
-cada una conserva la licencia de su autor, que exige atribución.
+Las fotos de los platos 01 a 08 están generadas por IA. Las de los platos 09 y 11
+las aportó Javier. El resto proceden de Wikimedia Commons, recortadas a 16:10 y
+reescaladas para esta página; cada una conserva la licencia de su autor, que
+exige atribución.
 
 | # | Plato | Autor | Licencia |
 |---|-------|-------|----------|

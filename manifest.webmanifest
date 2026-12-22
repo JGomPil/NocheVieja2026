@@ -1,0 +1,17 @@
+{
+  "name": "Nochevieja 2026 · Una velada para compartir",
+  "short_name": "Nochevieja 26",
+  "description": "El menú de la cena, la lista de la compra y las doce uvas. Funciona sin conexión.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#172820",
+  "theme_color": "#14251f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
