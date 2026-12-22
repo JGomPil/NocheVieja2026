@@ -30,9 +30,7 @@ cada una conserva la licencia de su autor, que exige atribución.
 
 | # | Plato | Autor | Licencia |
 |---|-------|-------|----------|
-| 09 | Cangrejo a la ensalada mediterránea | [Larra Jungle Princess from Kuala Lumpur, Malaysia](https://commons.wikimedia.org/wiki/File:Centollo_Castro_Urdiales.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | 10 | Torta de patata con mayonesa de aguacate y salmón ahumado | [HaJunkiyada](https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Open_sandwich_with_smoked_salmon,_avocado,_and_coleslaw.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| 11 | Vasito de pulpo con puré de patata | [Javier Lastras from España/Spain](https://commons.wikimedia.org/wiki/File:Pulpo_a_la_gallega_-_jlastras.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | 12 | Almejas en salsa verde | [Gordito1869](https://commons.wikimedia.org/wiki/File:Spanien2013_Almejas_a_la_Marinera_1.JPG) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | 13 | Brandada de bacalao | [Marianne Casamance](https://commons.wikimedia.org/wiki/File:Brandade_de_morue_au_pommes_de_terre_1.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | 14 | Gambas al horno | [Banej](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
