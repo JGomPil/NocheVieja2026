@@ -14,14 +14,6 @@ im.resize((1200,750), Image.LANCZOS).save('img/06.webp','WEBP',quality=84,method
 
 Después, `python3 tools/build-sw.py` y publicar.
 
-## Menú alternativo · 08 · Brioche de calamares y bacon veganos con alioli
-
-Guardar como `img/alt-08.webp`.
-
-> A small glossy brioche bun filled with golden fried calamari rings and strips
-> of crisp bacon, a swirl of garlic aioli and chopped chives, on a dark ceramic
-> plate, warm low-key restaurant lighting, shallow depth of field, 16:10.
-
 ## Menú alternativo · 10 · Vasito de boletus con emulsión de patata
 
 Guardar como `img/alt-10.webp`.
