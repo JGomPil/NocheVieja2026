@@ -1,6 +1,6 @@
 /* Service worker de la web de Nochevieja.
    Generado por tools/build-sw.py — no editar a mano. */
-const VERSION   = "nv26-8d28ad76c2";
+const VERSION   = "nv26-c8487c0a2a";
 const CACHE     = "nv26";
 const ESQUELETO = [
   "./",
@@ -42,8 +42,8 @@ const FOTOS     = [
   "img/w900/postre.webp"
 ];
 const RESUMEN   = {
-  "index.html": "e9cc1d0ea347",
-  "app.css": "f8e9de9fef35",
+  "index.html": "91e292a2a5c6",
+  "app.css": "377de8652c8d",
   "manifest.webmanifest": "63379c9c0a0d",
   "icon-192.png": "f79211ea1bef",
   "icon-512.png": "1adb0f40ea11",
@@ -76,7 +76,7 @@ const RESUMEN   = {
   "img/w900/alt-10.webp": "64e4b658bac5",
   "img/w900/alt-12.webp": "c5b79da9d87d",
   "img/w900/postre.webp": "e40bde0f93c2",
-  "./": "e9cc1d0ea347"
+  "./": "91e292a2a5c6"
 };
 
 

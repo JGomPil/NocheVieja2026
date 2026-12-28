@@ -110,6 +110,25 @@ Los bloques con `data-reveal` entran subiendo 18 px al asomar por abajo, con
 vuelven a esconder al subir. Si el sistema pide menos movimiento, o no hay
 JavaScript, sale todo puesto desde el principio, y al imprimir también.
 
+## La ventana del plato vive en la dirección
+
+`#plato=07` abre ese plato, y de ahí salen tres cosas con el mismo
+mecanismo: el botón Atrás cierra la ventana en vez de sacarte de la web, se
+puede mandar el enlace de un plato suelto, y pasar al de al lado (flechas,
+botones sobre la foto o deslizando el dedo) es cambiar la dirección con
+`replaceState`, para que Atrás no te lleve plato a plato hacia atrás.
+
+`aplicarHash()` es el único sitio que decide qué se ve: lo llaman la carga y
+cada `hashchange`. Si entras por un enlace directo a un plato vegetariano,
+al cerrar te quedas en el menú vegetariano, no en el normal.
+
+## El aviso de las campanadas
+
+Con la página abierta, a los cinco minutos sale un aviso con el botón de
+preparar las uvas, y en el último minuto el modo campanadas se abre solo,
+salvo que lo hayan quitado con "No, gracias". Es solo la página: no manda
+nada al móvil ni funciona con la web cerrada.
+
 ## El service worker y las publicaciones
 
 La caché se llama siempre `nv26` y dentro guarda, en `__resumenes`, qué
