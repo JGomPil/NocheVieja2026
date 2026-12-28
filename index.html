@@ -14,17 +14,26 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  <!-- Vista previa al compartir el enlace -->
+  <!-- Vista previa al compartir el enlace.
+       WhatsApp y Facebook exigen que og:image sea una URL ABSOLUTA: con una
+       ruta relativa no se ve ninguna imagen. Si algún día cambia el dominio,
+       hay que cambiarla aquí, en og:url y en twitter:image. -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Nochevieja 2026">
+  <meta property="og:url" content="https://jgompil.github.io/NocheVieja2026/">
   <meta property="og:title" content="Nochevieja 2026 · Una velada para compartir">
   <meta property="og:description" content="15 aperitivos, un postre de mandarinas y las doce uvas a medianoche.">
-  <meta property="og:image" content="og.jpg">
+  <meta property="og:image" content="https://jgompil.github.io/NocheVieja2026/og.jpg">
+  <meta property="og:image:secure_url" content="https://jgompil.github.io/NocheVieja2026/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Una velada para compartir · Nochevieja 2026">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nochevieja 2026 · Una velada para compartir">
+  <meta name="twitter:description" content="15 aperitivos, un postre de mandarinas y las doce uvas a medianoche.">
+  <meta name="twitter:image" content="https://jgompil.github.io/NocheVieja2026/og.jpg">
 
   <link rel="stylesheet" href="app.css">
 </head>

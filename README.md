@@ -77,6 +77,20 @@ npx tailwindcss@3 -c tools/tailwind.config.js -i tools/in.css -o /tmp/out.css --
 
 …y se pega el resultado en su sitio dentro de `app.css`.
 
+## La vista previa de WhatsApp
+
+La imagen que sale al pegar el enlace es `og.jpg` (1200x630). Dos cosas que
+tienen que cumplirse o no se ve nada:
+
+- **`og:image` tiene que ser una URL absoluta**, no `og.jpg` a secas. Si algún
+  día cambia el dominio hay que tocarla en `index.html`, junto con `og:url` y
+  `twitter:image`.
+- **JPEG en línea de base, no progresivo.** El rastreador de WhatsApp se atraganta
+  con los progresivos. Para comprobarlo: `file og.jpg` debe decir `baseline`.
+
+WhatsApp guarda la vista previa en caché un buen rato. Para forzar una nueva al
+probar, basta con añadir algo al enlace: `...NocheVieja2026/?v=2`.
+
 ## Modo campanadas
 
 El botón de la sección de las uvas abre una pantalla con las doce uvas grandes.
