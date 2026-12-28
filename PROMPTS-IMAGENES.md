@@ -14,15 +14,6 @@ im.resize((1200,750), Image.LANCZOS).save('img/06.webp','WEBP',quality=84,method
 
 Después, `python3 tools/build-sw.py` y publicar.
 
-## 06 · Champiñón relleno de huevo con crema de boletus
-
-Va en los dos menús, así que esta foto sirve para los dos (`img/06.webp`).
-
-> A large roasted mushroom cap filled with a soft egg, the yolk just running,
-> sitting in a velvety boletus cream, micro herbs and a drizzle of olive oil,
-> dark ceramic bowl, warm low-key restaurant lighting, shallow depth of field,
-> 16:10.
-
 ## Menú alternativo · 08 · Brioche de calamares y bacon veganos con alioli
 
 Guardar como `img/alt-08.webp`.
