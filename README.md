@@ -1,7 +1,7 @@
 # Nochevieja 2026 · Una velada para compartir
 
 Carta web de la cena de Nochevieja: 15 aperitivos con nombres de estrella
-Michelin, sus ingredientes, lista de la compra que se marca sola, cuenta atrás
+Michelin, sus ingredientes, el postre, cuenta atrás
 para el brindis, modo campanadas para las doce uvas y versión imprimible.
 
 **Ver la web:** https://jgompil.github.io/NocheVieja2026/
@@ -47,8 +47,9 @@ el nombre del plato, así que nunca se ve rota. Después, `build-sw.py`.
 ## Editar el menú
 
 Los 15 platos están en el array `DISHES`, dentro del `<script>` al final de
-`index.html`: título, subtítulo, categoría e ingredientes. La lista de la compra
-y el buscador de secciones del súper salen solos de ahí.
+`index.html`: título, subtítulo, categoría e ingredientes. El postre va aparte,
+en la constante `POSTRE` justo debajo, porque tiene su propia sección y no se
+cuenta entre los quince.
 
 ## Tocar los estilos
 

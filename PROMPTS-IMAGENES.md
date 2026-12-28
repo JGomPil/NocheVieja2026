@@ -67,3 +67,10 @@ tenderloin medallions on toasted bread, glazed with a glossy golden whisky and
 garlic sauce, a little sauce pooling on the plate, chopped parsley and cracked
 black pepper. Dark stoneware plate, rustic dark wooden table, warm moody side
 lighting, shallow depth of field. 4:3, photorealistic.
+
+## Postre · Mandarinas rellenas de mousse
+
+Professional food photography, close-up 3/4 angle: several hollowed mandarin
+shells filled with pale orange citrus mousse, piped smooth and topped with a
+small mint leaf and a curl of zest. Dark ceramic plate, rustic dark wooden
+table, warm moody side lighting, shallow depth of field. 4:3, photorealistic.

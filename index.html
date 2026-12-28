@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#14251f">
-  <meta name="description" content="Una velada para compartir. Menú de Nochevieja 2026: 15 aperitivos, ingredientes, lista de la compra y las doce uvas a medianoche.">
+  <meta name="description" content="Una velada para compartir. Menú de Nochevieja 2026: 15 aperitivos, un postre y las doce uvas a medianoche.">
   <title>Nochevieja 2026 · Una velada para compartir</title>
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
@@ -19,7 +19,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Nochevieja 2026">
   <meta property="og:title" content="Nochevieja 2026 · Una velada para compartir">
-  <meta property="og:description" content="15 aperitivos, la lista de la compra y las doce uvas a medianoche.">
+  <meta property="og:description" content="15 aperitivos, un postre de mandarinas y las doce uvas a medianoche.">
   <meta property="og:image" content="og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -56,7 +56,7 @@
       <div class="hero-meta flex flex-wrap gap-x-7 gap-y-3 text-sm text-[#e7ddca] mb-12">
         <span class="inline-flex items-center gap-2.5">
           <i class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></i>
-          Cena de 15 aperitivos
+          Cena de 15 aperitivos y un postre
         </span>
         <span class="inline-flex items-center gap-2.5">
           <i class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></i>
@@ -246,7 +246,6 @@
       <div class="nav-scroll flex items-center gap-3 sm:gap-6 text-xs sm:text-sm overflow-x-auto">
         <a href="#menu" class="text-[#e9e5da] hover:text-gold-light transition-colors whitespace-nowrap">El menú</a>
         <a href="#uvas" class="text-[#e9e5da] hover:text-gold-light transition-colors whitespace-nowrap">Las uvas</a>
-        <a href="#compra" class="text-[#e9e5da] hover:text-gold-light transition-colors whitespace-nowrap">La compra</a>
         <button
           type="button"
           id="snow-toggle"
@@ -284,6 +283,26 @@
 
       <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Tarjetas generadas por JS -->
+      </div>
+    </section>
+
+    <!-- EL POSTRE -->
+    <section id="postre" class="pb-16 sm:pb-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-7">
+        <div>
+          <div class="flex items-center gap-2 text-gold text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 6V3.8M12 6c-1.6-.4-2.6-1.3-3-2.7 1.6-.2 2.7.4 3 2.7Z"/></svg>
+            <span>Y para terminar</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink">El postre</h2>
+        </div>
+        <p class="text-muted text-sm">
+          Antes de las uvas<span class="no-print"> · Pulsa para ver sus ingredientes</span>
+        </p>
+      </div>
+
+      <div id="postre-card">
+        <!-- Generado por JS -->
       </div>
     </section>
 
@@ -342,31 +361,6 @@
   </section>
 
   <main class="w-full max-w-6xl mx-auto px-5 sm:px-6">
-
-    <!-- LISTA DE LA COMPRA -->
-    <section id="compra" class="pt-16 sm:pt-20 pb-14 sm:pb-16">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-7">
-        <div>
-          <div class="flex items-center gap-2 text-gold text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M3.5 17l17-10"/><path d="M12 5.6 9.9 3.5M12 5.6l2.1-2.1M12 18.4l-2.1 2.1M12 18.4l2.1 2.1"/></svg><span>Para no olvidar nada</span></div>
-          <h2 class="font-serif text-3xl sm:text-4xl text-ink">La lista de la compra</h2>
-        </div>
-        <div class="flex items-center gap-4 text-sm">
-          <span id="shop-progress" class="text-muted"></span>
-          <button type="button" onclick="resetShopping()" class="no-print text-gold font-semibold hover:underline cursor-pointer">
-            Reiniciar
-          </button>
-        </div>
-      </div>
-
-      <p class="text-muted text-sm mb-7 max-w-2xl">
-        Todos los ingredientes de los quince aperitivos, sin repeticiones y ordenados por
-        sección del súper. Lo que marques se guarda en este dispositivo.
-      </p>
-
-      <div id="shop-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Generado por JS -->
-      </div>
-    </section>
 
     <!-- NOTA EDITORIAL -->
     <section id="detalle" class="pb-16 sm:pb-20">
@@ -678,6 +672,20 @@
       }
     ];
 
+    /* El postre va aparte de los quince aperitivos: cierra la cena. */
+    const POSTRE = {
+      id: "P",
+      image: "",
+      title: "Faroles de Invierno con Alma de Nube",
+      subtitle: "Mandarinas rellenas de mousse",
+      category: "Postre",
+      diets: ["Sin gluten", "Vegetariano"],
+      ingredients: ["Mandarinas", "Nata para montar", "Azúcar", "Gelatina neutra", "Queso crema", "Hojas de menta"]
+    };
+
+    /* Todo lo que se puede abrir en la ficha grande. */
+    const TODO = DISHES.concat([POSTRE]);
+
     function renderMediaBlock(dish) {
       return `
         <div class="relative w-full h-full bg-forest overflow-hidden">
@@ -689,13 +697,13 @@
             <div class="relative w-9 h-px bg-gold/50 mb-3.5"></div>
             <div class="relative font-serif italic text-[#e7ddca]/90 text-sm leading-snug max-w-[82%]">${dish.subtitle}</div>
           </div>
-          <img
+          ${dish.image ? `<img
             src="${dish.image}"
             alt="${dish.subtitle}"
             loading="lazy"
             onerror="this.remove();"
             class="dish-img relative z-10 w-full h-full object-cover"
-          >
+          >` : ""}
         </div>
       `;
     }
@@ -743,8 +751,46 @@
       `).join("");
     }
 
+    function renderPostre() {
+      const slot = document.getElementById("postre-card");
+      slot.innerHTML = `
+        <article
+          onclick="openModal('${POSTRE.id}')"
+          class="postre-card group grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] rounded-2xl overflow-hidden cursor-pointer border border-gold/35 hover:border-gold transition-all duration-300 hover:shadow-xl"
+        >
+          <div class="dish-image-wrap relative aspect-[16/10] md:aspect-auto md:min-h-[270px] w-full overflow-hidden bg-forest">
+            ${renderMediaBlock(POSTRE)}
+          </div>
+
+          <div class="p-6 sm:p-9 flex flex-col justify-center">
+            <div class="text-[0.65rem] uppercase tracking-[0.16em] text-gold font-bold mb-2">
+              ${POSTRE.category}
+            </div>
+            <h3 class="font-serif text-[1.55rem] sm:text-[1.9rem] leading-snug text-ink group-hover:text-pine transition-colors mb-1.5">
+              ${POSTRE.title}
+            </h3>
+            <div class="text-[0.95rem] text-muted italic font-medium mb-5">
+              ${POSTRE.subtitle}
+            </div>
+
+            <div class="pt-4 border-t border-line/80 flex items-center justify-between text-xs text-[#5d6b62]">
+              <span>${POSTRE.ingredients.length} ingredientes</span>
+              <span class="view-recipe-hint inline-flex items-center gap-1 text-gold font-semibold group-hover:translate-x-0.5 transition-transform">
+                Ver ingredientes
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+
+            <ul class="ingredientes-papel">
+              ${POSTRE.ingredients.map(i => `<li>${i}</li>`).join("")}
+            </ul>
+          </div>
+        </article>
+      `;
+    }
+
     function openModal(id) {
-      const dish = DISHES.find(d => d.id === id);
+      const dish = TODO.find(d => d.id === id);
       if (!dish) return;
 
       document.getElementById("modal-media").innerHTML = renderMediaBlock(dish);
@@ -1414,107 +1460,10 @@
       btn.setAttribute("aria-pressed", String(!off));
     }
 
-    /* ---------- Lista de la compra ---------- */
-    const SHOP_SECTIONS = [
-      { name: "Pescadería", icon: "🐟", match: ["gamba", "langostino", "pulpo", "vieira", "almeja", "cangrejo", "bacalao", "salmón", "marisco"] },
-      { name: "Carnicería y huevos", icon: "🍖", match: ["pato", "foie", "huevo", "solomillo", "cerdo", "ternera", "jamón"] },
-      { name: "Frutería y verdura", icon: "🥬", match: ["pera", "cebolla", "ajo", "perejil", "limón", "lima", "tomate", "pimiento", "pepino", "aguacate", "patata", "champiñ", "boletus", "jengibre", "eneldo", "cebollino", "tomillo", "guindilla", "aceituna"] },
-      { name: "Lácteos y refrigerados", icon: "🧈", match: ["mantequilla", "queso", "nata", "leche", "mayonesa", "alioli"] },
-      { name: "Panadería y masas", icon: "🥖", match: ["blini", "pan", "hojaldre", "panko", "brioche"] },
-      { name: "Despensa", icon: "🫙", match: [] }
-    ];
-
-    function sectionFor(name) {
-      const low = name.toLowerCase();
-      for (const s of SHOP_SECTIONS) {
-        if (s.match.some(m => low.includes(m))) return s.name;
-      }
-      return "Despensa";
-    }
-
-    function buildShoppingList() {
-      const map = new Map();
-      DISHES.forEach(d => d.ingredients.forEach(ing => {
-        const key = ing.toLowerCase();
-        if (!map.has(key)) map.set(key, { name: ing, dishes: [] });
-        map.get(key).dishes.push(d.id);
-      }));
-
-      const grouped = {};
-      [...map.values()].forEach(item => {
-        const sec = sectionFor(item.name);
-        (grouped[sec] = grouped[sec] || []).push(item);
-      });
-
-      const checked = loadChecked();
-      const grid = document.getElementById("shop-grid");
-
-      grid.innerHTML = SHOP_SECTIONS
-        .filter(s => grouped[s.name] && grouped[s.name].length)
-        .map(s => {
-          const items = grouped[s.name].sort((a, b) => a.name.localeCompare(b.name, "es"));
-          return `
-            <div class="bg-paper border border-line rounded-2xl p-5">
-              <div class="flex items-center gap-2 pb-3 mb-3 border-b border-line">
-                <span class="text-base" aria-hidden="true">${s.icon}</span>
-                <h3 class="font-serif text-lg text-ink">${s.name}</h3>
-                <span class="ml-auto text-xs text-muted">${items.length}</span>
-              </div>
-              <ul class="space-y-2">
-                ${items.map(it => {
-                  const id = "shop-" + it.name.toLowerCase().replace(/[^a-z0-9áéíóúüñ]+/gi, "-");
-                  return `
-                    <li class="shop-item">
-                      <label for="${id}" class="flex items-start gap-2.5 cursor-pointer group">
-                        <input type="checkbox" id="${id}" data-key="${it.name.toLowerCase()}"
-                               ${checked.includes(it.name.toLowerCase()) ? "checked" : ""}
-                               onchange="onShopCheck(this)"
-                               class="mt-[3px] w-4 h-4 shrink-0 accent-[#b58b51] cursor-pointer">
-                        <span class="text-sm text-ink leading-snug transition-all">
-                          ${it.name}
-                          <span class="text-[0.7rem] text-muted ml-1">· ${it.dishes.join(", ")}</span>
-                        </span>
-                      </label>
-                    </li>
-                  `;
-                }).join("")}
-              </ul>
-            </div>
-          `;
-        }).join("");
-
-      updateShopProgress();
-    }
-
-    function loadChecked() {
-      try { return JSON.parse(localStorage.getItem("nv26-compra") || "[]"); }
-      catch (e) { return []; }
-    }
-
-    function onShopCheck(input) {
-      const checked = new Set(loadChecked());
-      if (input.checked) checked.add(input.dataset.key);
-      else checked.delete(input.dataset.key);
-      try { localStorage.setItem("nv26-compra", JSON.stringify([...checked])); } catch (e) {}
-      updateShopProgress();
-    }
-
-    function updateShopProgress() {
-      const boxes = document.querySelectorAll("#shop-grid input[type=checkbox]");
-      const done = [...boxes].filter(b => b.checked).length;
-      const el = document.getElementById("shop-progress");
-      if (el) el.textContent = `${done} de ${boxes.length} comprados`;
-    }
-
-    function resetShopping() {
-      try { localStorage.removeItem("nv26-compra"); } catch (e) {}
-      document.querySelectorAll("#shop-grid input[type=checkbox]").forEach(b => { b.checked = false; });
-      updateShopProgress();
-    }
-
     /* ---------- Arranque ---------- */
     document.addEventListener("DOMContentLoaded", () => {
       renderDishes();
+      renderPostre();
       renderUvas();
       renderGarlands();
       renderPineGarlands();
@@ -1522,7 +1471,6 @@
       renderLandscape();
       renderSnow();
       initSnowman();
-      buildShoppingList();
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
