@@ -30,6 +30,7 @@ Desde el móvil se puede añadir a la pantalla de inicio y se abre como una app.
 | `og.jpg` | La tarjeta que se ve al compartir el enlace por WhatsApp. |
 | `INGREDIENTES.md` | Los ingredientes de cada plato. **No se publica** (`.gitignore`). |
 | `tools/build-og.py` | Redibuja `og.jpg` con las tipografías de la web. |
+| `tools/meter-foto.py` | Mete una foto en `img/`, recortada a 16:10 y en WebP. |
 | `tools/build-sw.py` | Regenera `sw.js`. **Hay que ejecutarlo antes de publicar.** |
 
 ## Antes de publicar un cambio
@@ -47,8 +48,10 @@ La foto va en `img/` con el número del plato y en formato WebP
 (`img/09.webp`, por ejemplo), recortada a 16:10. Para convertir un JPEG:
 
 ```bash
-python3 -c "from PIL import Image; Image.open('foto.jpg').convert('RGB').save('img/09.webp','WEBP',quality=82,method=6)"
+tools/meter-foto.py ~/Downloads/foto.jpeg 09.webp
 ```
+
+Recorta a 16:10, escala a 1200x750 y guarda en WebP.
 
 Si el archivo no existe, la tarjeta muestra una portada elegante con el número y
 el nombre del plato, así que nunca se ve rota. Después, `build-sw.py`.
