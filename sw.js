@@ -1,6 +1,7 @@
 /* Service worker de la web de Nochevieja.
    Generado por tools/build-sw.py — no editar a mano. */
-const VERSION   = "nv26-cf4b1f5939";
+const VERSION   = "nv26-154569c1fc";
+const CACHE     = "nv26";
 const ESQUELETO = [
   "./",
   "index.html",
@@ -16,65 +17,150 @@ const ESQUELETO = [
   "fonts/playfair-display.woff2"
 ];
 const FOTOS     = [
-  "img/01.webp",
-  "img/02.webp",
-  "img/03.webp",
-  "img/04.webp",
-  "img/05.webp",
-  "img/06.webp",
-  "img/07.webp",
-  "img/08.webp",
-  "img/09.webp",
-  "img/10.webp",
-  "img/11.webp",
-  "img/12.webp",
-  "img/13.webp",
-  "img/14.webp",
-  "img/15.webp",
-  "img/16.webp",
-  "img/alt-04.webp",
-  "img/alt-05.webp",
-  "img/alt-07.webp",
-  "img/alt-08.webp",
-  "img/alt-10.webp",
-  "img/alt-12.webp",
-  "img/postre.webp"
+  "img/w900/01.webp",
+  "img/w900/02.webp",
+  "img/w900/03.webp",
+  "img/w900/04.webp",
+  "img/w900/05.webp",
+  "img/w900/06.webp",
+  "img/w900/07.webp",
+  "img/w900/08.webp",
+  "img/w900/09.webp",
+  "img/w900/10.webp",
+  "img/w900/11.webp",
+  "img/w900/12.webp",
+  "img/w900/13.webp",
+  "img/w900/14.webp",
+  "img/w900/15.webp",
+  "img/w900/16.webp",
+  "img/w900/alt-04.webp",
+  "img/w900/alt-05.webp",
+  "img/w900/alt-07.webp",
+  "img/w900/alt-08.webp",
+  "img/w900/alt-10.webp",
+  "img/w900/alt-12.webp",
+  "img/w900/postre.webp"
 ];
+const RESUMEN   = {
+  "index.html": "0223453f0f49",
+  "app.css": "f8e9de9fef35",
+  "manifest.webmanifest": "63379c9c0a0d",
+  "icon-192.png": "f79211ea1bef",
+  "icon-512.png": "1adb0f40ea11",
+  "icon-maskable.png": "71def5ec8228",
+  "apple-touch-icon.png": "b3b268ec5700",
+  "fonts/dm-sans-italic.woff2": "06596e93170b",
+  "fonts/dm-sans.woff2": "aa530716b0d3",
+  "fonts/playfair-display-italic.woff2": "c68530044e7c",
+  "fonts/playfair-display.woff2": "5d91eb5d522a",
+  "img/w900/01.webp": "4c9f18973b60",
+  "img/w900/02.webp": "d5dd70ba1e60",
+  "img/w900/03.webp": "51eb163fb49f",
+  "img/w900/04.webp": "b6eff916b5b4",
+  "img/w900/05.webp": "d51dd2bfc378",
+  "img/w900/06.webp": "e08e5aa70f58",
+  "img/w900/07.webp": "ec7316b8709e",
+  "img/w900/08.webp": "f74ae32c8ff9",
+  "img/w900/09.webp": "cef89882d4fc",
+  "img/w900/10.webp": "6b5487a3baf3",
+  "img/w900/11.webp": "4590c2209389",
+  "img/w900/12.webp": "fa58addea340",
+  "img/w900/13.webp": "2a3135420554",
+  "img/w900/14.webp": "67a6ddc89dfd",
+  "img/w900/15.webp": "c04e56b1ae4c",
+  "img/w900/16.webp": "7903d40dddc7",
+  "img/w900/alt-04.webp": "c2af0f8e85bf",
+  "img/w900/alt-05.webp": "0c4c4d7b0d9d",
+  "img/w900/alt-07.webp": "2eff3c7b1c56",
+  "img/w900/alt-08.webp": "cfd1acf1a420",
+  "img/w900/alt-10.webp": "64e4b658bac5",
+  "img/w900/alt-12.webp": "c5b79da9d87d",
+  "img/w900/postre.webp": "e40bde0f93c2",
+  "./": "0223453f0f49"
+};
 
 
-/* Al instalar guardamos solo lo imprescindible: es rápido. */
+const MANIFIESTO = "__resumenes";
+
+async function leerManifiesto(c) {
+  try {
+    const r = await c.match(MANIFIESTO);
+    return r ? await r.json() : {};
+  } catch (e) { return {}; }
+}
+
+async function escribirManifiesto(c, m) {
+  await c.put(MANIFIESTO, new Response(JSON.stringify(m),
+    { headers: { "content-type": "application/json" } }));
+}
+
+/* Se baja solo lo que ha cambiado desde la última vez. */
+async function sincronizar(lista) {
+  const c = await caches.open(CACHE);
+  const m = await leerManifiesto(c);
+  let cambios = 0;
+  for (const url of lista) {
+    if (m[url] === RESUMEN[url] && await c.match(url)) continue;
+    try {
+      const r = await fetch(url, { cache: "no-cache" });
+      if (!r.ok) continue;
+      await c.put(url, r.clone());
+      m[url] = RESUMEN[url];
+      cambios++;
+    } catch (e) { /* ya se bajará en otra visita */ }
+  }
+  await escribirManifiesto(c, m);
+  return cambios;
+}
+
+/* Lo que ya no está en la web se va de la caché. */
+async function limpiar() {
+  const c = await caches.open(CACHE);
+  const m = await leerManifiesto(c);
+  const lista = ESQUELETO.concat(FOTOS);
+  const validas = new Set(lista.map(u => new URL(u, self.location).href));
+  validas.add(new URL(MANIFIESTO, self.location).href);
+  for (const req of await c.keys()) {
+    if (!validas.has(req.url)) await c.delete(req);
+  }
+  const limpio = {};
+  for (const u of lista) if (u in m) limpio[u] = m[u];
+  await escribirManifiesto(c, limpio);
+}
+
 self.addEventListener("install", e => {
-  e.waitUntil(
-    caches.open(VERSION)
-      .then(c => c.addAll(ESQUELETO))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil(sincronizar(ESQUELETO).then(() => self.skipWaiting()));
 });
 
-/* Al activarse, tiramos lo viejo y vamos guardando las fotos en segundo plano. */
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
-    const nombres = await caches.keys();
-    await Promise.all(nombres.filter(n => n !== VERSION).map(n => caches.delete(n)));
+    /* Las cachés de las versiones viejas, que llevaban el nombre del
+       resumen, ya no sirven: fuera. La de ahora se llama siempre igual. */
+    for (const n of await caches.keys()) {
+      if (n !== CACHE) await caches.delete(n);
+    }
+    await limpiar();
     await self.clients.claim();
-    guardarFotos();
+    sincronizar(FOTOS);
   })());
 });
 
-async function guardarFotos() {
-  const c = await caches.open(VERSION);
-  for (const url of FOTOS) {
-    try {
-      if (await c.match(url)) continue;
-      const r = await fetch(url, { cache: "no-cache" });
-      if (r.ok) await c.put(url, r.clone());
-    } catch (e) { /* ya se guardará en otra visita */ }
-  }
-}
-
 self.addEventListener("message", e => {
-  if (e.data === "guardar-fotos") guardarFotos();
+  if (e.data === "guardar-fotos") sincronizar(FOTOS);
 });
+
+/* Si piden un tamaño de foto que no tenemos guardado, vale otro de la
+   misma foto: sin conexión es mejor verla un poco más grande o más
+   pequeña que no verla. */
+async function fotoDeRepuesto(c, url) {
+  const n = url.pathname.split("/").pop();
+  if (!n.endsWith(".webp")) return null;
+  for (const p of ["img/w900/", "img/", "img/w480/"]) {
+    const r = await c.match(p + n);
+    if (r) return r;
+  }
+  return null;
+}
 
 self.addEventListener("fetch", e => {
   const req = e.request;
@@ -96,11 +182,11 @@ self.addEventListener("fetch", e => {
     e.respondWith((async () => {
       try {
         const r = await fetch(req);
-        const c = await caches.open(VERSION);
+        const c = await caches.open(CACHE);
         c.put(esPagina ? "index.html" : req, r.clone());
         return r;
       } catch (err) {
-        const c = await caches.open(VERSION);
+        const c = await caches.open(CACHE);
         if (esEstilos) return (await c.match("app.css")) || Response.error();
         return (await c.match("index.html")) || (await c.match("./")) || Response.error();
       }
@@ -110,12 +196,18 @@ self.addEventListener("fetch", e => {
 
   /* Todo lo demás: primero lo guardado, y de paso lo refrescamos por detrás. */
   e.respondWith((async () => {
-    const c = await caches.open(VERSION);
+    const c = await caches.open(CACHE);
     const guardado = await c.match(req);
-    const red = fetch(req).then(r => {
+    if (guardado) {
+      fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); }).catch(() => {});
+      return guardado;
+    }
+    try {
+      const r = await fetch(req);
       if (r.ok) c.put(req, r.clone());
       return r;
-    }).catch(() => null);
-    return guardado || (await red) || Response.error();
+    } catch (err) {
+      return (await fotoDeRepuesto(c, url)) || Response.error();
+    }
   })());
 });

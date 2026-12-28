@@ -89,7 +89,36 @@ npx tailwindcss@3 -c tools/tailwind.config.js -i tools/in.css -o /tmp/out.css --
 
 …y se pega el resultado en su sitio dentro de `app.css`.
 
+## Las fotos, en tres tamaños
+
+`tools/build-tamanos.py` genera `img/w480/` y `img/w900/` a partir de las de
+1200. En la página van con `srcset`, así que el navegador se baja la que le
+cabe: un móvil normal coge la de 900 y un escritorio sin pantalla retina la
+de 480, en vez de la de 1200 para todos. Las tres primeras fichas van con
+`loading="eager"` y `fetchpriority="high"` porque se ven sin bajar; las demás
+siguen aplazadas. Y todas declaran `width`/`height`, que es lo que reserva el
+hueco y evita que el texto baile mientras cargan.
+
+Al cambiar una foto hay que volver a pasar el script, y después
+`tools/build-sw.py`.
+
+## Aparecer al hacer scroll
+
+Los bloques con `data-reveal` entran subiendo 18 px al asomar por abajo, con
+70 ms de diferencia entre los de una misma fila. Lo lleva un
+`IntersectionObserver` que suelta cada bloque en cuanto lo ha enseñado: no se
+vuelven a esconder al subir. Si el sistema pide menos movimiento, o no hay
+JavaScript, sale todo puesto desde el principio, y al imprimir también.
+
 ## El service worker y las publicaciones
+
+La caché se llama siempre `nv26` y dentro guarda, en `__resumenes`, qué
+resumen tiene cada archivo. Al publicar, el service worker compara y se baja
+**solo lo que ha cambiado**: comprobado cambiando una foto, fueron dos
+peticiones, `sw.js` y esa foto. Antes la caché llevaba el nombre del resumen
+de todo, así que cualquier cambio la tiraba entera y había que volver a
+bajarse los 2,6 MB. De cada foto se guarda un solo tamaño, el de 900; si el
+navegador pide otro y no hay conexión, se le sirve el que haya.
 
 `index.html` **y `app.css` se piden siempre a la red**, con la copia guardada
 solo como respaldo cuando no hay conexión. Tienen que ir juntos: cuando la

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
+  <script>document.documentElement.classList.remove("no-js");</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#14251f">
@@ -35,6 +36,13 @@
   <meta name="twitter:description" content="16 aperitivos, un postre de mandarinas y las doce uvas a medianoche.">
   <meta name="twitter:image" content="https://jgompil.github.io/NocheVieja2026/og.jpg">
 
+  <!-- El navegador no descubre las tipografías hasta que acaba de leer
+       app.css. Estas dos son las del primer vistazo (el título y el texto),
+       así que se piden ya. Las cursivas pueden llegar más tarde. -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+        href="fonts/playfair-display.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+        href="fonts/dm-sans.woff2">
   <link rel="stylesheet" href="app.css">
 </head>
 <body class="antialiased selection:bg-gold-light/40 selection:text-forest">
@@ -280,9 +288,9 @@
 
     <!-- MENÚ · los dos menús comparten sección y se conmutan con las pestañas -->
     <section id="menu" class="pt-14 sm:pt-18 pb-14 sm:pb-16">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-6">
+      <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-6">
         <div>
-          <div id="menu-kicker" class="flex items-center gap-2 text-gold text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1">
+          <div id="menu-kicker" class="flex items-center gap-2 text-gold-ink text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1">
             <svg data-icono="normal" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M3.5 17l17-10"/><path d="M12 5.6 9.9 3.5M12 5.6l2.1-2.1M12 18.4l-2.1 2.1M12 18.4l2.1 2.1"/></svg>
             <svg data-icono="alt" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-7 4-11 9-12-1 7-4 10-9 12Z"/><path d="M12 21C9 16 6 14 3 13c1 5 4 7 9 8Z"/><path d="M12 21v-3"/></svg>
             <span id="menu-kicker-texto">Carta de aperitivos</span>
@@ -294,7 +302,7 @@
         </p>
       </div>
 
-      <div class="menu-tabs no-print mb-7" role="tablist" aria-label="Elegir menú">
+      <div data-reveal style="--reveal-delay: 70ms" class="menu-tabs no-print mb-7" role="tablist" aria-label="Elegir menú">
         <button type="button" role="tab" id="tab-normal" aria-selected="true" aria-controls="menu-grid"
                 onclick="verMenu('normal')">Normal</button>
         <button type="button" role="tab" id="tab-alt" aria-selected="false" aria-controls="alt-grid"
@@ -314,9 +322,9 @@
 
     <!-- EL POSTRE -->
     <section id="postre" class="pb-16 sm:pb-20">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-7">
+      <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-7">
         <div>
-          <div class="flex items-center gap-2 text-gold text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1">
+          <div class="flex items-center gap-2 text-gold-ink text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 6V3.8M12 6c-1.6-.4-2.6-1.3-3-2.7 1.6-.2 2.7.4 3 2.7Z"/></svg>
             <span>Y para terminar</span>
           </div>
@@ -340,7 +348,7 @@
     <div class="stars" aria-hidden="true"></div>
     <div class="deco-drift is-top" data-fill="#f6f3eb" aria-hidden="true"></div>
 
-    <div class="relative z-10 w-full max-w-4xl mx-auto text-center">
+    <div data-reveal class="relative z-10 w-full max-w-4xl mx-auto text-center">
       <div class="kicker text-gold-light text-[0.7rem] uppercase tracking-[0.24em] font-bold mb-3">
         00:00 · Las campanadas
       </div>
@@ -390,7 +398,7 @@
 
     <!-- NOTA EDITORIAL -->
     <section id="detalle" class="pb-16 sm:pb-20">
-      <aside class="note-section relative overflow-hidden bg-[#eae5d9] rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start border border-line/80">
+      <aside data-reveal class="note-section relative overflow-hidden bg-[#eae5d9] rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start border border-line/80">
         <div class="ribbon-corner" aria-hidden="true"><span>31 · 12</span></div>
         <div class="text-gold shrink-0" aria-hidden="true">
           <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 1.5v21M3 6.8l18 10.4M3 17.2L21 6.8"/><path d="M12 5.6 9.7 3.3M12 5.6l2.3-2.3M12 18.4l-2.3 2.3M12 18.4l2.3 2.3"/><path d="M6.9 8.8 3.8 9 6.9 8.8 5.6 5.9M17.1 15.2l3.1-.2-3.1.2 1.3 2.9"/><path d="M6.9 15.2 3.8 15l3.1.2-1.3 2.9M17.1 8.8l3.1.2-3.1-.2 1.3-2.9"/></svg>
@@ -459,6 +467,7 @@
         type="button"
         onclick="closeModal()"
         aria-label="Cerrar"
+        data-cerrar
         class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-forest/80 hover:bg-forest text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -468,7 +477,7 @@
         <div id="modal-media" class="relative aspect-[16/10] w-full bg-forest overflow-hidden"></div>
 
         <div class="p-6 sm:p-8">
-          <div class="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold font-bold mb-1">
+          <div class="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold-ink font-bold mb-1">
             <span id="modal-number" class="font-serif text-base">01</span>
             <span>·</span>
             <span id="modal-category"></span>
@@ -779,7 +788,22 @@
     /* Todo lo que se puede abrir en la ficha grande. */
     const TODO = DISHES.concat(MENU_ALT, [POSTRE]);
 
-    function renderMediaBlock(dish) {
+    /* `sizes` le dice al navegador cuánto hueco va a ocupar la foto antes de
+       saber nada de la página, para que elija el tamaño justo y no se baje
+       una de 1200 px para un hueco de 390. `idx` es la posición en la
+       rejilla: las tres primeras se ven sin bajar, así que esas van con
+       prioridad y sin aplazar. */
+    const SIZES_FICHA = "(min-width: 1024px) 31vw, (min-width: 768px) 46vw, 92vw";
+    const SIZES_MODAL = "(min-width: 768px) 42rem, 100vw";
+
+    function srcset(src) {
+      const n = src.split("/").pop();
+      return `img/w480/${n} 480w, img/w900/${n} 900w, ${src} 1200w`;
+    }
+
+    function renderMediaBlock(dish, opc) {
+      const o = opc || {};
+      const pronto = o.idx !== undefined && o.idx < 3;
       return `
         <div class="relative w-full h-full bg-forest overflow-hidden">
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-5"
@@ -792,8 +816,12 @@
           </div>
           ${dish.image ? `<img
             src="${dish.image}"
+            srcset="${srcset(dish.image)}"
+            sizes="${o.sizes || SIZES_FICHA}"
+            width="1200" height="750"
             alt="${dish.subtitle}"
-            loading="lazy"
+            loading="${pronto ? "eager" : "lazy"}"
+            ${pronto ? 'fetchpriority="high"' : 'decoding="async"'}
             onerror="this.remove();"
             class="dish-img relative z-10 w-full h-full object-cover"
           >` : ""}
@@ -807,18 +835,20 @@
       grid.innerHTML = DISHES.map((dish, idx) => `
         <article
           onclick="openModal('${dish.id}')"
-          class="dish-card animate-fade-up group bg-paper border border-line hover:border-gold/70 rounded-2xl overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-          style="animation-delay: ${Math.min(idx * 35, 300)}ms"
+          onkeydown="teclaFicha(event, '${dish.id}')"
+          role="button" tabindex="0"
+          data-reveal style="--reveal-delay: ${(idx % 3) * 70}ms"
+          class="dish-card group bg-paper border border-line hover:border-gold/70 rounded-2xl overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
         >
           <div class="dish-image-wrap relative aspect-[16/10] w-full overflow-hidden bg-forest">
-            ${renderMediaBlock(dish)}
+            ${renderMediaBlock(dish, { idx })}
             <div class="absolute top-3 left-3 z-20 bg-forest/85 backdrop-blur-sm text-gold-light font-serif text-sm px-2.5 py-1 rounded-lg border border-gold-light/20">
               ${dish.id}
             </div>
           </div>
 
           <div class="p-5 sm:p-6 flex-1 flex flex-col">
-            <div class="text-[0.65rem] uppercase tracking-[0.16em] text-gold font-bold mb-1.5">
+            <div class="text-[0.65rem] uppercase tracking-[0.16em] text-gold-ink font-bold mb-1.5">
               ${dish.category}
             </div>
             <h3 class="font-serif text-[1.2rem] leading-snug text-ink group-hover:text-pine transition-colors mb-1">
@@ -829,7 +859,7 @@
             </div>
 
             <div class="mt-auto pt-4 border-t border-line/80 flex items-center justify-end text-xs">
-              <span class="view-recipe-hint inline-flex items-center gap-1 text-gold font-semibold group-hover:translate-x-0.5 transition-transform">
+              <span class="view-recipe-hint inline-flex items-center gap-1 text-gold-ink font-semibold group-hover:translate-x-0.5 transition-transform">
                 Ver el plato
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
               </span>
@@ -844,14 +874,16 @@
       slot.innerHTML = `
         <article
           onclick="openModal('${POSTRE.id}')"
+          onkeydown="teclaFicha(event, '${POSTRE.id}')"
+          role="button" tabindex="0" data-reveal
           class="postre-card group grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] rounded-2xl overflow-hidden cursor-pointer border border-gold/35 hover:border-gold transition-all duration-300 hover:shadow-xl"
         >
           <div class="dish-image-wrap relative aspect-[16/10] md:aspect-auto md:min-h-[270px] w-full overflow-hidden bg-forest">
-            ${renderMediaBlock(POSTRE)}
+            ${renderMediaBlock(POSTRE, { sizes: "(min-width: 768px) 46vw, 92vw" })}
           </div>
 
           <div class="p-6 sm:p-9 flex flex-col justify-center">
-            <div class="text-[0.65rem] uppercase tracking-[0.16em] text-gold font-bold mb-2">
+            <div class="text-[0.65rem] uppercase tracking-[0.16em] text-gold-ink font-bold mb-2">
               ${POSTRE.category}
             </div>
             <h3 class="font-serif text-[1.55rem] sm:text-[1.9rem] leading-snug text-ink group-hover:text-pine transition-colors mb-1.5">
@@ -862,7 +894,7 @@
             </div>
 
             <div class="pt-4 border-t border-line/80 flex items-center justify-end text-xs">
-              <span class="view-recipe-hint inline-flex items-center gap-1 text-gold font-semibold group-hover:translate-x-0.5 transition-transform">
+              <span class="view-recipe-hint inline-flex items-center gap-1 text-gold-ink font-semibold group-hover:translate-x-0.5 transition-transform">
                 Ver el plato
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
               </span>
@@ -879,11 +911,13 @@
       grid.innerHTML = MENU_ALT.map((dish, idx) => `
         <article
           onclick="openModal('${dish.id}')"
-          class="dish-card alt-card animate-fade-up group border border-line hover:border-pine/60 rounded-2xl overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-          style="animation-delay: ${Math.min(idx * 35, 300)}ms"
+          onkeydown="teclaFicha(event, '${dish.id}')"
+          role="button" tabindex="0"
+          data-reveal style="--reveal-delay: ${(idx % 3) * 70}ms"
+          class="dish-card alt-card group border border-line hover:border-pine/60 rounded-2xl overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
         >
           <div class="dish-image-wrap relative aspect-[16/10] w-full overflow-hidden bg-forest">
-            ${renderMediaBlock(dish)}
+            ${renderMediaBlock(dish, { idx })}
             <div class="absolute top-3 left-3 z-20 bg-forest/85 backdrop-blur-sm text-gold-light font-serif text-sm px-2.5 py-1 rounded-lg border border-gold-light/20">
               ${dish.badge}
             </div>
@@ -913,15 +947,22 @@
 
     /* Las pestañas del menú. Los dos menús están siempre en la página, para
        que al imprimir salgan los dos; aquí solo se enseña uno. */
-    function verMenu(cual) {
+    function verMenu(cual, guardar) {
       const alt = cual === "alt";
+      /* Dejamos la pestaña en la dirección, para poder mandar a alguien
+         directamente a su menú. `guardar === false` es para cuando somos
+         nosotros los que venimos de leer la dirección. */
+      if (guardar !== false) {
+        const h = alt ? "#menu=vegetariano" : "#menu";
+        if (location.hash !== h) history.replaceState(null, "", h);
+      }
       document.getElementById("menu-grid").classList.toggle("hidden", alt);
       document.getElementById("menu-grid").classList.toggle("grid", !alt);
       document.getElementById("alt-grid").classList.toggle("hidden", !alt);
       document.getElementById("alt-grid").classList.toggle("grid", alt);
       document.getElementById("tab-normal").setAttribute("aria-selected", String(!alt));
       document.getElementById("tab-alt").setAttribute("aria-selected", String(alt));
-      document.getElementById("menu-kicker").classList.toggle("text-gold", !alt);
+      document.getElementById("menu-kicker").classList.toggle("text-gold-ink", !alt);
       document.getElementById("menu-kicker").classList.toggle("text-pine", alt);
       document.querySelector('[data-icono="normal"]').classList.toggle("hidden", alt);
       document.querySelector('[data-icono="alt"]').classList.toggle("hidden", !alt);
@@ -933,11 +974,22 @@
         alt ? "13 elaboraciones" : "16 elaboraciones";
     }
 
+    /* Las fichas son <article>, no <button>, así que el navegador no les da
+       el comportamiento de un botón: hay que dárselo. Intro y espacio
+       abren el plato, y el espacio además no debe hacer bajar la página. */
+    function teclaFicha(e, id) {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        openModal(id);
+      }
+    }
+
     function openModal(id) {
       const dish = TODO.find(d => d.id === id);
       if (!dish) return;
 
-      document.getElementById("modal-media").innerHTML = renderMediaBlock(dish);
+      document.getElementById("modal-media").innerHTML =
+        renderMediaBlock(dish, { sizes: SIZES_MODAL, idx: 0 });
       document.getElementById("modal-number").textContent = dish.badge || dish.id;
       document.getElementById("modal-category").textContent = dish.category;
       document.getElementById("modal-title").textContent = dish.title;
@@ -946,12 +998,47 @@
       const modal = document.getElementById("recipe-modal");
       modal.classList.add("is-open");
       document.body.style.overflow = "hidden";
+
+      /* Quien navega con el teclado se quedaba detrás, en la página: el
+         tabulador seguía recorriendo las fichas de debajo mientras la
+         ventana tapaba la pantalla. Guardamos de dónde veníamos, metemos el
+         foco dentro y lo devolvemos al cerrar. */
+      focoPrevio = document.activeElement;
+      const cerrar = modal.querySelector("[data-cerrar]") || modal;
+      if (!cerrar.hasAttribute("tabindex") && cerrar === modal) cerrar.tabIndex = -1;
+      /* Recién añadida la clase, el navegador todavía tiene la ventana por
+         invisible y focus() no hace nada: ni ahí ni dentro de un
+         requestAnimationFrame, que corre antes de recalcular el estilo.
+         Leer offsetWidth obliga a recalcularlo ya, y entonces sí entra. */
+      void modal.offsetWidth;
+      cerrar.focus();
     }
+
+    let focoPrevio = null;
 
     function closeModal() {
       document.getElementById("recipe-modal").classList.remove("is-open");
       document.body.style.overflow = "";
+      if (focoPrevio && focoPrevio.focus) focoPrevio.focus();
+      focoPrevio = null;
     }
+
+    /* El tabulador se queda dentro de la ventana mientras está abierta. */
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const modal = document.getElementById("recipe-modal");
+      if (!modal.classList.contains("is-open")) return;
+      const dentro = [...modal.querySelectorAll(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter(el => el.offsetParent !== null);
+      if (!dentro.length) return;
+      const primero = dentro[0], ultimo = dentro[dentro.length - 1];
+      if (e.shiftKey && document.activeElement === primero) {
+        e.preventDefault(); ultimo.focus();
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault(); primero.focus();
+      }
+    });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -1598,6 +1685,27 @@
     }
 
     /* ---------- Arranque ---------- */
+    /* Aparecer al llegar. Cada bloque entra cuando asoma por abajo y se
+       queda: no se vuelve a esconder al subir, que marea. Si el sistema
+       pide menos movimiento, o el navegador no trae IntersectionObserver,
+       se enseña todo de golpe. */
+    function activarAparicion() {
+      const bloques = document.querySelectorAll("[data-reveal]");
+      const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (quieto || !("IntersectionObserver" in window)) {
+        bloques.forEach(b => b.classList.add("se-ve"));
+        return;
+      }
+      const obs = new IntersectionObserver((entradas) => {
+        for (const e of entradas) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add("se-ve");
+          obs.unobserve(e.target);
+        }
+      }, { rootMargin: "0px 0px -7% 0px", threshold: 0.06 });
+      bloques.forEach(b => obs.observe(b));
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       /* La lista de la compra ya no existe: borramos lo que dejó marcado
          quien la usara, para no dejarle basura en el navegador. */
@@ -1606,6 +1714,19 @@
       renderDishes();
       renderAlt();
       renderPostre();
+
+      /* ...#menu=vegetariano abre directamente el menú de quien no come
+         carne ni pescado. También si alguien pega ese enlace con la página
+         ya abierta, que entonces el navegador no la recarga. */
+      const pestanaDelEnlace = () => {
+        const q = location.hash.replace("#menu=", "");
+        verMenu(q === "vegetariano" ? "alt" : "normal", false);
+      };
+      if (location.hash.startsWith("#menu")) pestanaDelEnlace();
+      window.addEventListener("hashchange", pestanaDelEnlace);
+
+      /* Después de pintar las fichas, que también entran al llegar. */
+      activarAparicion();
       renderUvas();
       renderGarlands();
       renderPineGarlands();

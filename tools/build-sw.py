@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Regenera sw.js con la lista de archivos y una versión sacada de su contenido.
+"""Regenera sw.js con la lista de archivos y el resumen de cada uno.
 
 Hay que ejecutarlo cada vez que cambie algo de la web, antes de publicar:
 
     python3 tools/build-sw.py
 
-Así los navegadores que ya tengan la web guardada se enteran de que hay
-una versión nueva y la recogen.
+Antes la caché se llamaba como el resumen de TODO el contenido, así que
+cambiar una sola foto le cambiaba el nombre, se tiraba entera y había que
+volver a bajarse los 2,6 MB. Ahora la caché tiene un nombre fijo y dentro
+guarda qué resumen tiene cada archivo: al publicar solo se vuelve a bajar
+lo que de verdad ha cambiado.
 """
 import hashlib, pathlib, json
 
@@ -17,56 +20,113 @@ ESQUELETO = ["./", "index.html", "app.css", "manifest.webmanifest",
              "icon-192.png", "icon-512.png", "icon-maskable.png", "apple-touch-icon.png"]
 ESQUELETO += sorted(f"fonts/{p.name}" for p in (RAIZ / "fonts").glob("*.woff2"))
 
-# Las fotos se guardan después, sin bloquear la instalación.
-FOTOS = sorted(f"img/{p.name}" for p in (RAIZ / "img").iterdir() if p.suffix in {".webp", ".jpg", ".png"})
+# De cada foto guardamos un solo tamaño, el mediano: sin conexión vale, y
+# bajarse los tres sería casi 5 MB. Si falta el que pide el navegador, el
+# service worker sirve el que tenga.
+FOTOS = sorted(f"img/w900/{p.name}" for p in (RAIZ / "img" / "w900").glob("*.webp"))
 
-h = hashlib.sha256()
-for rel in ESQUELETO[1:] + FOTOS:
+TODO = ESQUELETO[1:] + FOTOS
+
+def resumen(rel):
     f = RAIZ / rel
-    if f.exists():
-        h.update(f.read_bytes())
-VERSION = "nv26-" + h.hexdigest()[:10]
+    return hashlib.sha256(f.read_bytes()).hexdigest()[:12] if f.exists() else ""
+
+HASHES = {rel: resumen(rel) for rel in TODO}
+HASHES["./"] = HASHES.get("index.html", "")
+
+VERSION = "nv26-" + hashlib.sha256(
+    json.dumps(HASHES, sort_keys=True).encode()).hexdigest()[:10]
 
 sw = f'''/* Service worker de la web de Nochevieja.
    Generado por tools/build-sw.py — no editar a mano. */
 const VERSION   = "{VERSION}";
+const CACHE     = "nv26";
 const ESQUELETO = {json.dumps(ESQUELETO, ensure_ascii=False, indent=2)};
 const FOTOS     = {json.dumps(FOTOS, ensure_ascii=False, indent=2)};
+const RESUMEN   = {json.dumps(HASHES, ensure_ascii=False, indent=2)};
 
 ''' + r'''
-/* Al instalar guardamos solo lo imprescindible: es rápido. */
+const MANIFIESTO = "__resumenes";
+
+async function leerManifiesto(c) {
+  try {
+    const r = await c.match(MANIFIESTO);
+    return r ? await r.json() : {};
+  } catch (e) { return {}; }
+}
+
+async function escribirManifiesto(c, m) {
+  await c.put(MANIFIESTO, new Response(JSON.stringify(m),
+    { headers: { "content-type": "application/json" } }));
+}
+
+/* Se baja solo lo que ha cambiado desde la última vez. */
+async function sincronizar(lista) {
+  const c = await caches.open(CACHE);
+  const m = await leerManifiesto(c);
+  let cambios = 0;
+  for (const url of lista) {
+    if (m[url] === RESUMEN[url] && await c.match(url)) continue;
+    try {
+      const r = await fetch(url, { cache: "no-cache" });
+      if (!r.ok) continue;
+      await c.put(url, r.clone());
+      m[url] = RESUMEN[url];
+      cambios++;
+    } catch (e) { /* ya se bajará en otra visita */ }
+  }
+  await escribirManifiesto(c, m);
+  return cambios;
+}
+
+/* Lo que ya no está en la web se va de la caché. */
+async function limpiar() {
+  const c = await caches.open(CACHE);
+  const m = await leerManifiesto(c);
+  const lista = ESQUELETO.concat(FOTOS);
+  const validas = new Set(lista.map(u => new URL(u, self.location).href));
+  validas.add(new URL(MANIFIESTO, self.location).href);
+  for (const req of await c.keys()) {
+    if (!validas.has(req.url)) await c.delete(req);
+  }
+  const limpio = {};
+  for (const u of lista) if (u in m) limpio[u] = m[u];
+  await escribirManifiesto(c, limpio);
+}
+
 self.addEventListener("install", e => {
-  e.waitUntil(
-    caches.open(VERSION)
-      .then(c => c.addAll(ESQUELETO))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil(sincronizar(ESQUELETO).then(() => self.skipWaiting()));
 });
 
-/* Al activarse, tiramos lo viejo y vamos guardando las fotos en segundo plano. */
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
-    const nombres = await caches.keys();
-    await Promise.all(nombres.filter(n => n !== VERSION).map(n => caches.delete(n)));
+    /* Las cachés de las versiones viejas, que llevaban el nombre del
+       resumen, ya no sirven: fuera. La de ahora se llama siempre igual. */
+    for (const n of await caches.keys()) {
+      if (n !== CACHE) await caches.delete(n);
+    }
+    await limpiar();
     await self.clients.claim();
-    guardarFotos();
+    sincronizar(FOTOS);
   })());
 });
 
-async function guardarFotos() {
-  const c = await caches.open(VERSION);
-  for (const url of FOTOS) {
-    try {
-      if (await c.match(url)) continue;
-      const r = await fetch(url, { cache: "no-cache" });
-      if (r.ok) await c.put(url, r.clone());
-    } catch (e) { /* ya se guardará en otra visita */ }
-  }
-}
-
 self.addEventListener("message", e => {
-  if (e.data === "guardar-fotos") guardarFotos();
+  if (e.data === "guardar-fotos") sincronizar(FOTOS);
 });
+
+/* Si piden un tamaño de foto que no tenemos guardado, vale otro de la
+   misma foto: sin conexión es mejor verla un poco más grande o más
+   pequeña que no verla. */
+async function fotoDeRepuesto(c, url) {
+  const n = url.pathname.split("/").pop();
+  if (!n.endsWith(".webp")) return null;
+  for (const p of ["img/w900/", "img/", "img/w480/"]) {
+    const r = await c.match(p + n);
+    if (r) return r;
+  }
+  return null;
+}
 
 self.addEventListener("fetch", e => {
   const req = e.request;
@@ -88,11 +148,11 @@ self.addEventListener("fetch", e => {
     e.respondWith((async () => {
       try {
         const r = await fetch(req);
-        const c = await caches.open(VERSION);
+        const c = await caches.open(CACHE);
         c.put(esPagina ? "index.html" : req, r.clone());
         return r;
       } catch (err) {
-        const c = await caches.open(VERSION);
+        const c = await caches.open(CACHE);
         if (esEstilos) return (await c.match("app.css")) || Response.error();
         return (await c.match("index.html")) || (await c.match("./")) || Response.error();
       }
@@ -102,16 +162,23 @@ self.addEventListener("fetch", e => {
 
   /* Todo lo demás: primero lo guardado, y de paso lo refrescamos por detrás. */
   e.respondWith((async () => {
-    const c = await caches.open(VERSION);
+    const c = await caches.open(CACHE);
     const guardado = await c.match(req);
-    const red = fetch(req).then(r => {
+    if (guardado) {
+      fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); }).catch(() => {});
+      return guardado;
+    }
+    try {
+      const r = await fetch(req);
       if (r.ok) c.put(req, r.clone());
       return r;
-    }).catch(() => null);
-    return guardado || (await red) || Response.error();
+    } catch (err) {
+      return (await fotoDeRepuesto(c, url)) || Response.error();
+    }
   })());
 });
 '''
 
 (RAIZ / "sw.js").write_text(sw, encoding="utf-8")
-print(f"sw.js escrito · versión {VERSION} · {len(ESQUELETO)} del esqueleto + {len(FOTOS)} fotos")
+print("sw.js escrito · versión %s · %d del esqueleto + %d fotos (un tamaño)"
+      % (VERSION, len(ESQUELETO), len(FOTOS)))
