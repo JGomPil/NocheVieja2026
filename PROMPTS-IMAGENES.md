@@ -22,13 +22,12 @@ tomatoes, red onion, black olives and fresh dill, dressed with extra virgin
 olive oil and lemon. Rustic dark wooden table, warm moody side lighting, soft
 shadows, shallow depth of field, microgreens garnish. 4:3, photorealistic.
 
-## 10 · Milhojas de patata con mayonesa de aguacate y salmón ahumado
+## 10 · Bolas de salmón ahumado rellenas de tortilla de patata
 
-Professional food photography, close-up 3/4 angle: a crisp golden potato rösti
-cake topped with pale green avocado mayonnaise and a rolled slice of smoked
-salmon, finished with fresh dill and cracked black pepper. Dark ceramic plate,
-rustic dark wooden table, warm moody side lighting, shallow depth of field.
-4:3, photorealistic.
+Professional food photography, close-up 3/4 angle: three small spheres wrapped
+in smoked salmon, each filled with a wedge of Spanish potato omelette, topped
+with a dot of cream cheese and chives. Dark ceramic plate, rustic dark wooden
+table, warm moody side lighting, shallow depth of field. 4:3, photorealistic.
 
 ## 11 · Vasito de pulpo con puré de patata
 

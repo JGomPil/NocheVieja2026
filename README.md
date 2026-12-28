@@ -80,13 +80,13 @@ la pantalla encendida.
 ## Créditos fotográficos
 
 Las fotos de los platos 01 a 08 están generadas por IA. Las de los platos 09 y 11
-las aportó Javier. El resto proceden de Wikimedia Commons, recortadas a 16:10 y
-reescaladas para esta página; cada una conserva la licencia de su autor, que
-exige atribución.
+las aportó Javier. El resto proceden de Wikimedia Commons y de rawpixel,
+recortadas a 16:10 y reescaladas para esta página; cada una conserva la licencia
+de su autor, y las que no son CC0 exigen atribución.
 
 | # | Plato | Autor | Licencia |
 |---|-------|-------|----------|
-| 10 | Torta de patata con mayonesa de aguacate y salmón ahumado | [HaJunkiyada](https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Open_sandwich_with_smoked_salmon,_avocado,_and_coleslaw.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 10 | Bolas de salmón ahumado rellenas de tortilla de patata | [rawpixel](https://www.rawpixel.com/) (vía [Openverse](https://openverse.org/)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | 12 | Almejas en salsa verde | [Gordito1869](https://commons.wikimedia.org/wiki/File:Spanien2013_Almejas_a_la_Marinera_1.JPG) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | 13 | Brandada de bacalao | [Marianne Casamance](https://commons.wikimedia.org/wiki/File:Brandade_de_morue_au_pommes_de_terre_1.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | 14 | Gambas al horno | [Banej](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
