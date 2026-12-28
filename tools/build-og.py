@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Redibuja og.jpg, la tarjeta que se ve al compartir el enlace.
 
+Se dibuja todo al doble de tamaño y se reduce al final: así los bordes de
+las letras salen limpios en vez de dentados, que es lo que hacía que la
+tarjeta se viera borrosa. La foto va en un panel a la derecha y siempre
+reducida, nunca ampliada, que es la otra mitad de la nitidez.
+
 Usa las tipografías de la web (fonts/*.woff2), que descomprime al vuelo con
-fontTools, así que la tarjeta sale con la misma letra que la página.
-Hay que ejecutarlo desde la raíz del repositorio.
+fontTools. Hay que ejecutarlo desde la raíz del repositorio.
 """
 import io, os, random, sys
 sys.path.insert(0, os.path.expanduser(
@@ -12,109 +16,127 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 
-W, H = 1200, 630
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(RAIZ)
+
+S = 3                      # se dibuja a 3x y se reduce: de ahí la nitidez
+W, H = 1200 * S, 630 * S
 
 FECHA   = "31 · 12 · 2026"
 KICKER  = "UNA NOCHE ESPECIAL"
 LINEA1  = "Una velada"
 LINEA2  = "para compartir"
-PIE     = "16 aperitivos  ·  un postre  ·  las doce uvas  ·  en casa, juntos"
-TIRA    = ["img/01.webp", "img/04.webp", "img/postre.webp",
-           "img/08.webp", "img/16.webp"]
+PIE     = "16 aperitivos  ·  un postre  ·  las doce uvas"
+FOTO    = "img/01.webp"    # la del panel de la derecha
+PANEL   = 0.455            # qué parte del ancho ocupa la foto
+
+CREMA   = (246, 243, 235)
+ORO     = (201, 164, 106)
+ORO_CLR = (227, 200, 157)
 
 def fuente(nombre, tam):
-    """Carga una de las woff2 de la web como fuente de PIL."""
     f = TTFont('fonts/%s.woff2' % nombre)
     f.flavor = None
-    buf = io.BytesIO()
-    f.save(buf)
-    buf.seek(0)
+    buf = io.BytesIO(); f.save(buf); buf.seek(0)
     return ImageFont.truetype(buf, tam)
+
+def ancho(d, txt, fnt, esp=0):
+    if not esp:
+        return d.textlength(txt, font=fnt)
+    return sum(d.textlength(c, font=fnt) for c in txt) + esp * (len(txt) - 1)
+
+def escribir(d, xy, txt, fnt, fill, esp=0):
+    """Escribe con separación entre letras, que PIL no trae."""
+    if not esp:
+        d.text(xy, txt, font=fnt, fill=fill); return
+    x, y = xy
+    for c in txt:
+        d.text((x, y), c, font=fnt, fill=fill)
+        x += d.textlength(c, font=fnt) + esp
 
 # ---------- Fondo ----------
 yy, xx = np.mgrid[0:H, 0:W].astype(float)
 base = np.zeros((H, W, 3))
-t = np.clip(0.55 * xx / W + 0.45 * yy / H, 0, 1)
-for c, (c0, c1) in enumerate(zip((21, 39, 31), (13, 24, 19))):
+t = np.clip(0.52 * xx / W + 0.48 * yy / H, 0, 1)
+for c, (c0, c1) in enumerate(zip((24, 44, 34), (11, 21, 16))):
     base[:, :, c] = c0 + (c1 - c0) * t
-# Luz tibia arriba a la derecha, como en la web.
-d = np.hypot((xx - W * 0.80) / (W * 0.85), (yy - H * 0.05) / (H * 0.95))
-base += (np.clip(1 - d, 0, 1) ** 1.9)[:, :, None] * np.array([46, 44, 16])
-d2 = np.hypot((xx - W * 0.18) / (W * 0.70), (yy - H * 0.95) / (H * 0.80))
-base += (np.clip(1 - d2, 0, 1) ** 2.4)[:, :, None] * np.array([18, 26, 20])
+# Luz tibia detrás del título, para que el texto no flote en un plano muerto.
+d1 = np.hypot((xx - W * 0.16) / (W * 0.58), (yy - H * 0.30) / (H * 0.80))
+base += (np.clip(1 - d1, 0, 1) ** 2.0)[:, :, None] * np.array([26, 30, 18])
 img = Image.fromarray(np.clip(base, 0, 255).astype('uint8'), 'RGB').convert('RGBA')
 
-# Polvo de estrellas.
-estrellas = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-de = ImageDraw.Draw(estrellas)
+# Polvo de estrellas, solo en la mitad del texto.
+cap = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+de = ImageDraw.Draw(cap)
 rnd = random.Random(20261231)
-for _ in range(120):
-    x, y = rnd.uniform(0, W), rnd.uniform(0, H * 0.78)
-    r = rnd.uniform(1.2, 3.4)
-    a = int(rnd.uniform(28, 120))
-    de.ellipse([x - r, y - r, x + r, y + r], fill=(226, 232, 222, a))
-img.alpha_composite(estrellas)
+for _ in range(150):
+    x, y = rnd.uniform(0, W * PANEL * 1.25), rnd.uniform(0, H)
+    r = rnd.uniform(0.9, 2.6) * S
+    de.ellipse([x - r, y - r, x + r, y + r],
+               fill=(226, 232, 222, int(rnd.uniform(22, 96))))
+img.alpha_composite(cap)
 
-# ---------- La tira de fotos ----------
-TIRA_Y, TIRA_H = H - 158, 158
-ancho = W // len(TIRA)
-for i, ruta in enumerate(TIRA):
-    foto = Image.open(ruta).convert('RGB')
-    # Recorte centrado a la proporción de la celda.
-    objetivo = ancho / TIRA_H
-    if foto.width / foto.height > objetivo:
-        nw = int(foto.height * objetivo)
-        foto = foto.crop(((foto.width - nw) // 2, 0, (foto.width + nw) // 2, foto.height))
-    else:
-        nh = int(foto.width / objetivo)
-        foto = foto.crop((0, (foto.height - nh) // 2, foto.width, (foto.height + nh) // 2))
-    x0 = i * ancho
-    w = ancho if i < len(TIRA) - 1 else W - x0
-    img.paste(foto.resize((w, TIRA_H), Image.LANCZOS).convert('RGBA'), (x0, TIRA_Y))
+# ---------- El panel de la foto ----------
+px0 = int(W * (1 - PANEL))
+pw, ph = W - px0, H
+foto = Image.open(FOTO).convert('RGB')
+# Recorte que cubre el panel, tomando el centro.
+esc = max(pw / foto.width, ph / foto.height)
+nf = foto.resize((max(pw, int(foto.width * esc)), max(ph, int(foto.height * esc))),
+                 Image.LANCZOS)
+ox, oy = (nf.width - pw) // 2, (nf.height - ph) // 2
+nf = nf.crop((ox, oy, ox + pw, oy + ph))
 
-# Las fotos se funden hacia arriba con el fondo.
-velo = Image.new('L', (W, H), 0)
-dv = ImageDraw.Draw(velo)
-for k in range(TIRA_H):
-    y = TIRA_Y + k
-    p = k / TIRA_H
-    dv.line([(0, y), (W, y)], fill=int(255 * max(0.0, 1 - p * 2.3) + 110 * min(1, p * 2.3)))
-oscuro = Image.new('RGBA', (W, H), (16, 29, 23, 255))
-img = Image.composite(oscuro, img, velo.filter(ImageFilter.GaussianBlur(1.5)))
+# El borde izquierdo se funde con el fondo, para que no haya un corte seco.
+mascara = Image.new('L', (pw, ph), 255)
+dm = ImageDraw.Draw(mascara)
+fundido = int(pw * 0.26)
+for i in range(fundido):
+    dm.line([(i, 0), (i, ph)], fill=int(255 * (i / fundido) ** 1.5))
+img.paste(nf, (px0, 0), mascara)
 
-# ---------- Textos ----------
+# Un poco de sombra en la base de la foto, que asiente la composición.
+sombra = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+ds = ImageDraw.Draw(sombra)
+for i in range(int(H * 0.30)):
+    y = H - 1 - i
+    ds.line([(px0, y), (W, y)], fill=(9, 17, 13, int(118 * (1 - i / (H * 0.30)) ** 1.6)))
+img.alpha_composite(sombra)
+
+# ---------- El texto ----------
 d = ImageDraw.Draw(img)
+izq = int(W * 0.068)
+col = px0 + int(fundido * 0.30) - izq - int(W * 0.045)  # ancho util del texto
 
-def centrado(texto, fnt, y, color, espaciado=0):
-    """Dibuja centrado; con `espaciado` separa las letras a mano,
-       porque PIL no sabe de letter-spacing."""
-    if espaciado:
-        anchos = [d.textlength(ch, font=fnt) for ch in texto]
-        total = sum(anchos) + espaciado * (len(texto) - 1)
-        x = (W - total) / 2
-        for ch, a in zip(texto, anchos):
-            d.text((x, y), ch, font=fnt, fill=color)
-            x += a + espaciado
-        return total
-    a = d.textlength(texto, font=fnt)
-    d.text(((W - a) / 2, y), texto, font=fnt, fill=color)
-    return a
+f_kick = fuente('dm-sans', 17 * S)
+esp_k  = 4.4 * S
+k = FECHA + "   /   " + KICKER
+y = int(H * 0.205)
+escribir(d, (izq, y), k, f_kick, ORO, esp_k)
+y += int(30 * S)
+d.rectangle([izq, y, izq + 78 * S, y + 2 * S], fill=ORO)
+y += int(34 * S)
 
-f_kick  = fuente('dm-sans', 19)
-f_tit   = fuente('playfair-display', 92)
-f_tit_i = fuente('playfair-display-italic', 92)
-f_pie   = fuente('dm-sans', 21)
+# El título se encoge hasta caber en su columna: así nunca se sale.
+tam = 86 * S
+while tam > 40 * S:
+    f1 = fuente('playfair-display', tam)
+    f2 = fuente('playfair-display-italic', tam)
+    if max(ancho(d, LINEA1, f1), ancho(d, LINEA2, f2)) <= col:
+        break
+    tam -= 2 * S
+d.text((izq, y), LINEA1, font=f1, fill=CREMA)
+y += int(tam * 1.07)
+d.text((izq, y), LINEA2, font=f2, fill=ORO_CLR)
+y += int(tam * 1.46)
 
-cabecera = FECHA + "      /      " + KICKER
-centrado(cabecera, f_kick, 78, (176, 164, 136, 255), espaciado=3.1)
-d.line([(W / 2 - 160, 128), (W / 2 + 160, 128)], fill=(181, 139, 81, 255), width=2)
+f_pie = fuente('dm-sans', 19 * S)
+d.text((izq, y), PIE, font=f_pie, fill=(214, 221, 210))
 
-centrado(LINEA1,  f_tit,   160, (255, 255, 255, 255))
-centrado(LINEA2,  f_tit_i, 262, (233, 214, 177, 255))
-centrado(PIE,     f_pie,   392, (201, 205, 194, 255))
-
-img.convert('RGB').save('og.jpg', 'JPEG', quality=86,
-                        optimize=True, progressive=False)
-print('og.jpg escrito ·', os.path.getsize('og.jpg'), 'bytes')
+# ---------- Reducir y afilar ----------
+final = img.convert('RGB').resize((1200, 630), Image.LANCZOS)
+final = final.filter(ImageFilter.UnsharpMask(radius=0.9, percent=52, threshold=2))
+final.save('og.jpg', 'JPEG', quality=93, optimize=True, progressive=False,
+           subsampling=0)
+print('og.jpg escrito · %d bytes · dibujado a %dx y reducido'
+      % (os.path.getsize('og.jpg'), S))
