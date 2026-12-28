@@ -14,14 +14,6 @@ im.resize((1200,750), Image.LANCZOS).save('img/06.webp','WEBP',quality=84,method
 
 Después, `python3 tools/build-sw.py` y publicar.
 
-## Menú alternativo · 10 · Vasito de boletus con emulsión de patata
-
-Guardar como `img/alt-10.webp`.
-
-> A small glass verrine layered with a silky potato emulsion and sautéed boletus
-> mushrooms on top, dusted with paprika and a drizzle of olive oil, on a dark
-> slate, warm low-key restaurant lighting, shallow depth of field, 16:10.
-
 ## Menú alternativo · 12 · Seitán de castañas
 
 Guardar como `img/alt-12.webp`.
