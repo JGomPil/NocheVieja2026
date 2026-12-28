@@ -21,8 +21,8 @@ KICKER  = "UNA NOCHE ESPECIAL"
 LINEA1  = "Una velada"
 LINEA2  = "para compartir"
 PIE     = "16 aperitivos  ·  un postre  ·  las doce uvas  ·  en casa, juntos"
-TIRA    = ["img/01.webp", "img/11.webp", "img/postre.webp",
-           "img/13.webp", "img/09.webp"]
+TIRA    = ["img/01.webp", "img/04.webp", "img/postre.webp",
+           "img/08.webp", "img/16.webp"]
 
 def fuente(nombre, tam):
     """Carga una de las woff2 de la web como fuente de PIL."""
