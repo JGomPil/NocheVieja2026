@@ -124,7 +124,4 @@ its own shell, topped with small cubes of Iberian ham and golden breadcrumbs,
 on a bed of coarse salt over a dark plate, warm low-key lighting, shallow depth
 of field, 16:10.
 
-**16 · Huevos crujientes en salsa** — Crispy breaded soft eggs, golden and
-crunchy outside with the yolk just running, sitting in a glossy warm sauce,
-dark ceramic plate, warm low-key restaurant lighting, shallow depth of field,
-16:10.
+(El 16 ya tiene foto: la generó Javier con Gemini.)

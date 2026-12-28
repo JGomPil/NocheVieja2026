@@ -110,7 +110,7 @@ la pantalla encendida.
 
 ## Créditos fotográficos
 
-Las fotos de los platos 01 a 08 están generadas por IA. Las de los platos 09 y 11
+Las fotos de los platos 01 a 08 y la del 16 están generadas por IA. Las de los platos 09 y 11
 las aportó Javier. El resto proceden de Wikimedia Commons y de rawpixel,
 recortadas a 16:10 y reescaladas para esta página; cada una conserva la licencia
 de su autor, y las que no son CC0 exigen atribución.
