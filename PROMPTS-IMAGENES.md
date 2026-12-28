@@ -77,12 +77,8 @@ table, warm moody side lighting, shallow depth of field. 4:3, photorealistic.
 
 ## Menú alternativo · platos sin foto propia
 
-Tres platos del menú alternativo se muestran con la portada de la casa porque no
+Dos platos del menú alternativo se muestran con la portada de la casa porque no
 se parecen a ningún aperitivo del menú. Si se quieren fotos:
-
-**Huevos rellenos de aguacate** — Deviled eggs filled with a smooth avocado
-mousse piped in a rosette, topped with chives and flaky salt, on a dark ceramic
-plate, warm low-key restaurant lighting, shallow depth of field, 16:10.
 
 **Champiñón relleno de mapo tofu vegano** — Roasted portobello mushroom caps
 filled with silky mapo tofu, glossy red chilli oil, spring onion and Sichuan

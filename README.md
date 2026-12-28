@@ -24,6 +24,7 @@ Desde el móvil se puede añadir a la pantalla de inicio y se abre como una app.
 | `fonts/` | Playfair Display y DM Sans en local. La web no llama a Google Fonts. |
 | `img/01.webp … 15.webp` | Una foto por plato, numeradas igual que la carta. |
 | `img/postre.webp` | La foto del postre. |
+| `img/alt-04.webp` | Fotos propias del menú alternativo, cuando no vale la del plato original. |
 | `sw.js` | Service worker: guarda la web para que funcione sin conexión. |
 | `manifest.webmanifest`, `icon-*.png` | Para añadirla a la pantalla de inicio. |
 | `og.jpg` | La tarjeta que se ve al compartir el enlace por WhatsApp. |
@@ -110,7 +111,8 @@ la pantalla encendida.
 
 ## Créditos fotográficos
 
-Las fotos de los platos 01 a 08 y la del 16 están generadas por IA. Las de los platos 09 y 11
+Las fotos de los platos 01 a 08, la del 16 y la de los huevos rellenos del
+menú alternativo están generadas por IA. Las de los platos 09 y 11
 las aportó Javier. El resto proceden de Wikimedia Commons y de rawpixel,
 recortadas a 16:10 y reescaladas para esta página; cada una conserva la licencia
 de su autor, y las que no son CC0 exigen atribución.
