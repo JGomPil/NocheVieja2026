@@ -1,6 +1,6 @@
 /* Service worker de la web de Nochevieja.
    Generado por tools/build-sw.py — no editar a mano. */
-const VERSION   = "nv26-53e373ba36";
+const VERSION   = "nv26-3eb5b52e6c";
 const ESQUELETO = [
   "./",
   "index.html",

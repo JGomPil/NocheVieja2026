@@ -91,3 +91,21 @@ pepper, dark slate plate, moody warm light, shallow depth of field, 16:10.
 **Rosca de verduras** — A ring-shaped baked vegetable terrine, golden on top,
 sliced to show layers of courgette, aubergine, red pepper and carrot, on a dark
 plate with herbs, warm low-key light, shallow depth of field, 16:10.
+
+## 13 · Calamares al ajillo
+
+Close-up of Spanish calamares al ajillo: tender squid rings glistening with
+olive oil, slivers of golden fried garlic and chopped parsley, in a shallow
+ceramic dish, warm low-key restaurant lighting, shallow depth of field, 16:10.
+
+## Menú alternativo · Mapo tofu vegano
+
+Silky cubes of tofu in a glossy red Sichuan chilli sauce, scattered spring
+onion and Sichuan pepper, served in a small dark bowl, warm low-key lighting,
+shallow depth of field, 16:10.
+
+## Menú alternativo · Seitán de castañas
+
+Sliced chestnut seitan, deep brown and glossy, fanned on a dark ceramic plate
+with a drizzle of its own juices and fresh parsley, warm low-key restaurant
+lighting, shallow depth of field, 16:10.

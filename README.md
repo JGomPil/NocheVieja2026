@@ -1,9 +1,13 @@
 # Nochevieja 2026 · Una velada para compartir
 
 Carta web de la cena de Nochevieja: 15 aperitivos con nombres de estrella
-Michelin, sus ingredientes, un menú alternativo sin carne ni pescado, el postre,
-cuenta atrás para el brindis, modo campanadas para las doce uvas y versión
-imprimible.
+Michelin, un menú alternativo sin carne ni pescado, el postre, cuenta atrás
+para el brindis, modo campanadas para las doce uvas y versión imprimible.
+
+**Los ingredientes no se publican.** La web la ven los invitados y la gracia es
+que no sepan qué lleva cada plato: al pulsar una tarjeta se abre la foto en
+grande con el nombre, y nada más. Las listas están en `INGREDIENTES.md`, que
+está en `.gitignore` y no sale de este ordenador.
 
 **Ver la web:** https://jgompil.github.io/NocheVieja2026/
 
@@ -23,6 +27,8 @@ Desde el móvil se puede añadir a la pantalla de inicio y se abre como una app.
 | `sw.js` | Service worker: guarda la web para que funcione sin conexión. |
 | `manifest.webmanifest`, `icon-*.png` | Para añadirla a la pantalla de inicio. |
 | `og.jpg` | La tarjeta que se ve al compartir el enlace por WhatsApp. |
+| `INGREDIENTES.md` | Los ingredientes de cada plato. **No se publica** (`.gitignore`). |
+| `tools/build-og.py` | Redibuja `og.jpg` con las tipografías de la web. |
 | `tools/build-sw.py` | Regenera `sw.js`. **Hay que ejecutarlo antes de publicar.** |
 
 ## Antes de publicar un cambio
@@ -49,7 +55,7 @@ el nombre del plato, así que nunca se ve rota. Después, `build-sw.py`.
 ## Editar el menú
 
 Los 15 platos están en el array `DISHES`, dentro del `<script>` al final de
-`index.html`: título, subtítulo, categoría e ingredientes. El postre va aparte,
+`index.html`: título, subtítulo y categoría. El postre va aparte,
 en la constante `POSTRE` justo debajo, porque tiene su propia sección y no se
 cuenta entre los quince.
 
@@ -79,8 +85,8 @@ npx tailwindcss@3 -c tools/tailwind.config.js -i tools/in.css -o /tmp/out.css --
 
 ## La vista previa de WhatsApp
 
-La imagen que sale al pegar el enlace es `og.jpg` (1200x630). Dos cosas que
-tienen que cumplirse o no se ve nada:
+La imagen que sale al pegar el enlace es `og.jpg` (1200x630), y se redibuja con
+`python3 tools/build-og.py`. Dos cosas que tienen que cumplirse o no se ve nada:
 
 - **`og:image` tiene que ser una URL absoluta**, no `og.jpg` a secas. Si algún
   día cambia el dominio hay que tocarla en `index.html`, junto con `og:url` y
@@ -113,7 +119,7 @@ de su autor, y las que no son CC0 exigen atribución.
 |---|-------|-------|----------|
 | 10 | Bolas de salmón ahumado rellenas de tortilla de patata | [rawpixel](https://www.rawpixel.com/) (vía [Openverse](https://openverse.org/)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | 12 | Almejas en salsa verde | [Gordito1869](https://commons.wikimedia.org/wiki/File:Spanien2013_Almejas_a_la_Marinera_1.JPG) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| 13 | Brandada de bacalao | [Marianne Casamance](https://commons.wikimedia.org/wiki/File:Brandade_de_morue_au_pommes_de_terre_1.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 13 | Calamares al ajillo | [S. Hoya](https://commons.wikimedia.org/wiki/File:Calamares_al_ajillo.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | 14 | Gambas al horno | [Banej](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | 15 | Canapé de solomillo al whisky | [Stefano Maltauro](https://commons.wikimedia.org/wiki/File:Tagliata_di_controfiletto.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Postre | Mandarinas rellenas de mousse | [Jpbrigand](https://commons.wikimedia.org/wiki/File:Orange_givr%C3%A9e.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |

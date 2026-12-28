@@ -287,7 +287,7 @@
           <h2 class="font-serif text-3xl sm:text-4xl text-ink">El menú</h2>
         </div>
         <p class="text-muted text-sm">
-          15 elaboraciones<span class="no-print"> · Pulsa un plato para ver sus ingredientes</span>
+          15 elaboraciones<span class="no-print"> · Pulsa un plato para verlo en grande</span>
         </p>
       </div>
 
@@ -307,7 +307,7 @@
           <h2 class="font-serif text-3xl sm:text-4xl text-ink">El menú alternativo</h2>
         </div>
         <p class="text-muted text-sm">
-          11 elaboraciones<span class="no-print"> · Pulsa un plato para ver sus ingredientes</span>
+          12 elaboraciones<span class="no-print"> · Pulsa un plato para verlo en grande</span>
         </p>
       </div>
 
@@ -333,7 +333,7 @@
           <h2 class="font-serif text-3xl sm:text-4xl text-ink">El postre</h2>
         </div>
         <p class="text-muted text-sm">
-          Antes de las uvas<span class="no-print"> · Pulsa para ver sus ingredientes</span>
+          Antes de las uvas<span class="no-print"> · Pulsa para verlo en grande</span>
         </p>
       </div>
 
@@ -454,7 +454,7 @@
     </div>
   </footer>
 
-  <!-- MODAL DE INGREDIENTES -->
+  <!-- MODAL DEL PLATO -->
   <div
     id="recipe-modal"
     class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 opacity-0 invisible"
@@ -477,24 +477,14 @@
       <div class="overflow-y-auto custom-scroll flex-1">
         <div id="modal-media" class="relative aspect-[16/10] w-full bg-forest overflow-hidden"></div>
 
-        <div class="p-6 sm:p-8 space-y-5">
-          <div>
-            <div class="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold font-bold mb-1">
-              <span id="modal-number" class="font-serif text-base">01</span>
-              <span>·</span>
-              <span id="modal-category"></span>
-            </div>
-            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl leading-snug text-ink"></h3>
-            <p id="modal-subtitle" class="text-sm text-muted italic mt-1"></p>
+        <div class="p-6 sm:p-8">
+          <div class="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold font-bold mb-1">
+            <span id="modal-number" class="font-serif text-base">01</span>
+            <span>·</span>
+            <span id="modal-category"></span>
           </div>
-
-          <div class="pt-2 border-t border-line">
-            <h4 class="font-serif text-lg text-ink mb-3 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-gold"></span>
-              Ingredientes
-            </h4>
-            <ul id="modal-ingredients" class="flex flex-wrap gap-2"></ul>
-          </div>
+          <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl leading-snug text-ink"></h3>
+          <p id="modal-subtitle" class="text-sm text-muted italic mt-1"></p>
         </div>
       </div>
     </div>
@@ -577,8 +567,7 @@
         title: "Canto al Pato en Tres Actos y Alba de Codorniz",
         subtitle: "Blini de pato, foie y huevo de codorniz",
         category: "Carne y foie",
-        diets: ["Apto diabéticos"],
-        ingredients: ["Blini", "Pato desmigado", "Foie", "Huevo de codorniz", "Mantequilla", "Pimienta negra"]
+        diets: ["Apto diabéticos"]
       },
       {
         id: "02",
@@ -586,8 +575,7 @@
         title: "Crujiente Viaje a Cantón en Marisco Tostado",
         subtitle: "Sándwich de gamba china",
         category: "Marisco",
-        diets: [],
-        ingredients: ["Pan de molde", "Gambas", "Huevo", "Jengibre", "Ajo", "Salsa de soja", "Semillas de sésamo"]
+        diets: []
       },
       {
         id: "03",
@@ -595,8 +583,7 @@
         title: "Sinfonía de Otoño en Hojaldre y Nube Azul",
         subtitle: "Hojaldre de pera, cebolla caramelizada y queso azul",
         category: "Vegetariano / Hojaldre",
-        diets: ["Vegetariano"],
-        ingredients: ["Masa de hojaldre", "Pera", "Cebolla", "Queso azul", "Mantequilla", "Tomillo", "Nueces"]
+        diets: ["Vegetariano"]
       },
       {
         id: "04",
@@ -604,8 +591,7 @@
         title: "Esferas del Atlántico en Calma Dorada",
         subtitle: "Albóndigas de langostinos",
         category: "Marisco",
-        diets: [],
-        ingredients: ["Langostinos", "Huevo", "Pan rallado", "Ajo", "Perejil", "Aceite de oliva", "Limón"]
+        diets: []
       },
       {
         id: "05",
@@ -613,8 +599,7 @@
         title: "Gruta de Tierra y Tentáculo Braseado",
         subtitle: "Champiñón relleno de pulpo",
         category: "Marisco",
-        diets: ["Sin gluten", "Apto diabéticos"],
-        ingredients: ["Champiñones portobello", "Pulpo cocido", "Aceite de oliva virgen extra", "Pimentón de la Vera", "Ajo", "Perejil", "Sal en escamas"]
+        diets: ["Sin gluten", "Apto diabéticos"]
       },
       {
         id: "06",
@@ -622,8 +607,7 @@
         title: "El Susurro del Bosque bajo Yema de Oro",
         subtitle: "Huevo crujiente con crema de boletus y foie",
         category: "Carne y foie",
-        diets: [],
-        ingredients: ["Huevo", "Boletus", "Nata líquida", "Foie", "Cebolla", "Panko", "Aceite de oliva", "Sal"]
+        diets: []
       },
       {
         id: "07",
@@ -631,8 +615,7 @@
         title: "Concha de Afrodita bajo Rubí de Huerta",
         subtitle: "Vieira con cobertura de tomate y gamba",
         category: "Marisco",
-        diets: ["Apto diabéticos"],
-        ingredients: ["Vieiras en su concha", "Gambas", "Tomate natural", "Ajo", "Aceite de oliva", "Perejil", "Pan rallado"]
+        diets: ["Apto diabéticos"]
       },
       {
         id: "08",
@@ -640,8 +623,7 @@
         title: "Nube de Mantequilla y Crustáceo en Abrazo de Ajo",
         subtitle: "Brioche de langostino con alioli",
         category: "Marisco",
-        diets: [],
-        ingredients: ["Pan brioche", "Langostinos", "Alioli", "Ajo", "Aceite de oliva", "Cebollino", "Ralladura de limón"]
+        diets: []
       },
       {
         id: "09",
@@ -649,8 +631,7 @@
         title: "Brisa del Egeo en Cuerpo de Crustáceo",
         subtitle: "Canapé de cangrejo a la ensalada mediterránea",
         category: "Marisco",
-        diets: [],
-        ingredients: ["Carne de cangrejo", "Pan de molde", "Mayonesa", "Pimiento rojo", "Pepino", "Tomate cherry", "Cebolla morada", "Aceitunas negras", "Aceite de oliva virgen extra", "Limón", "Eneldo", "Perejil"]
+        diets: []
       },
       {
         id: "10",
@@ -658,8 +639,7 @@
         title: "Perlas del Norte con Corazón de Tortilla",
         subtitle: "Bolas de salmón ahumado rellenas de tortilla de patata",
         category: "Pescado",
-        diets: ["Sin gluten"],
-        ingredients: ["Salmón ahumado", "Huevo", "Patata", "Cebolla", "Queso crema", "Aceite de oliva virgen extra", "Cebollino", "Sal en escamas"]
+        diets: ["Sin gluten"]
       },
       {
         id: "11",
@@ -667,8 +647,7 @@
         title: "Velo de Mar y Terciopelo de Tubérculo",
         subtitle: "Vasito de pulpo con puré de patata",
         category: "Marisco",
-        diets: ["Sin gluten"],
-        ingredients: ["Pulpo cocido", "Patata", "Mantequilla", "Leche", "Aceite de oliva virgen extra", "Pimentón dulce", "Pimentón picante", "Sal en escamas"]
+        diets: ["Sin gluten"]
       },
       {
         id: "12",
@@ -676,17 +655,15 @@
         title: "Susurro de Ría en Esmeralda de Perejil",
         subtitle: "Almejas en salsa verde",
         category: "Marisco",
-        diets: ["Sin gluten", "Apto diabéticos"],
-        ingredients: ["Almejas", "Ajo", "Perejil fresco", "Vino blanco seco", "Aceite de oliva virgen extra", "Guindilla", "Sal"]
+        diets: ["Sin gluten", "Apto diabéticos"]
       },
       {
         id: "13",
         image: "img/13.webp",
-        title: "Nieve Salada del Cantábrico en Crema de Seda",
-        subtitle: "Brandada de bacalao",
-        category: "Pescado",
-        diets: ["Sin gluten", "Apto diabéticos"],
-        ingredients: ["Bacalao desalado", "Aceite de oliva virgen extra", "Leche", "Ajo", "Patata", "Pimienta blanca"]
+        title: "Rizos de Mar en Danza de Ajo Dorado",
+        subtitle: "Calamares al ajillo",
+        category: "Marisco",
+        diets: ["Sin gluten", "Sin lactosa", "Apto diabéticos"]
       },
       {
         id: "14",
@@ -694,8 +671,7 @@
         title: "Danza Nocturna de Gambas al Vapor de Limón",
         subtitle: "Gambas al horno",
         category: "Marisco",
-        diets: ["Sin gluten", "Apto diabéticos"],
-        ingredients: ["Gambas enteras", "Ajo", "Limón", "Perejil fresco", "Aceite de oliva virgen extra", "Sal gruesa", "Guindilla"]
+        diets: ["Sin gluten", "Apto diabéticos"]
       },
       {
         id: "15",
@@ -703,8 +679,7 @@
         title: "Caricia de Solomillo en Niebla de Malta",
         subtitle: "Canapé de solomillo al whisky",
         category: "Carne y foie",
-        diets: [],
-        ingredients: ["Solomillo de cerdo", "Pan tostado", "Ajo", "Whisky", "Caldo de carne", "Zumo de limón", "Mantequilla", "Aceite de oliva", "Perejil", "Pimienta negra"]
+        diets: []
       }
     ];
 
@@ -715,8 +690,7 @@
       title: "Faroles de Invierno con Alma de Nube",
       subtitle: "Mandarinas rellenas de mousse",
       category: "Postre",
-      diets: ["Sin gluten", "Vegetariano"],
-      ingredients: ["Mandarinas", "Nata para montar", "Azúcar", "Gelatina neutra", "Queso crema", "Hojas de menta"]
+      diets: ["Sin gluten", "Vegetariano"]
     };
 
     /* Menú alternativo: los mismos platos, cambiados para quien no come
@@ -728,86 +702,82 @@
         title: "Canto al Pato Vegano en Tres Actos",
         subtitle: "Blini de pato vegano, foie y huevo de codorniz",
         enLugarDe: "Blini de pato, foie y huevo de codorniz",
-        category: "Carne vegana",
-        ingredients: ["Blini", "Pato vegano", "Foie", "Huevo de codorniz", "Mantequilla", "Pimienta negra"]
+        category: "Carne vegana"
       },
       {
         id: "A02", badge: "02", image: "img/02.webp",
         title: "Crujiente Viaje a Cantón sin Pasar por el Mar",
         subtitle: "Sándwich de calamares veganos",
         enLugarDe: "Sándwich de gamba china",
-        category: "Vegetariano",
-        ingredients: ["Pan de molde", "Calamares veganos", "Huevo", "Jengibre", "Ajo", "Salsa de soja", "Semillas de sésamo"]
+        category: "Vegetariano"
       },
       {
         id: "A03", badge: "03", image: "img/03.webp", igual: true,
         title: "Sinfonía de Otoño en Hojaldre y Nube Azul",
         subtitle: "Hojaldre de pera, cebolla caramelizada y queso azul",
-        category: "Vegetariano / Hojaldre",
-        ingredients: ["Masa de hojaldre", "Pera", "Cebolla", "Queso azul", "Mantequilla", "Tomillo", "Nueces"]
+        category: "Vegetariano / Hojaldre"
       },
       {
         id: "A04", badge: "04", image: "",
         title: "Nidos de Aguacate en Cuna de Clara",
         subtitle: "Huevos rellenos de aguacate",
         enLugarDe: "Albóndigas de langostinos",
-        category: "Vegetariano",
-        ingredients: ["Huevo", "Aguacate", "Limón", "Aceite de oliva virgen extra", "Cebollino", "Sal en escamas", "Pimienta negra"]
+        category: "Vegetariano"
       },
       {
-        id: "A05", badge: "05", image: "img/05.webp",
-        title: "Gruta de Tierra con Fuego de Sichuan",
-        subtitle: "Champiñón relleno de mapo tofu vegano",
+        id: "A05", badge: "05", image: "",
+        title: "Fuego de Sichuan en Seda de Soja",
+        subtitle: "Mapo tofu vegano",
         enLugarDe: "Champiñón relleno de pulpo",
-        category: "Vegano",
-        ingredients: ["Champiñones portobello", "Tofu firme", "Pasta de judía picante", "Ajo", "Jengibre", "Cebolleta", "Salsa de soja", "Pimienta de Sichuan", "Aceite de oliva virgen extra"]
+        category: "Vegano"
       },
       {
         id: "A06", badge: "06", image: "img/06.webp", igual: true,
         title: "El Susurro del Bosque bajo Yema de Oro",
         subtitle: "Huevo crujiente con crema de boletus y foie",
-        category: "Huevo y setas",
-        ingredients: ["Huevo", "Boletus", "Nata líquida", "Foie", "Cebolla", "Panko", "Aceite de oliva", "Sal"]
+        category: "Huevo y setas"
       },
       {
         id: "AR", badge: "R", image: "",
         title: "Corona de Huerta en Horno Lento",
         subtitle: "Rosca de verduras",
         enLugarDe: "Vieira, gambas al horno y almejas en salsa verde",
-        category: "Verduras",
-        ingredients: ["Calabacín", "Berenjena", "Pimiento rojo", "Cebolla", "Zanahoria", "Huevo", "Queso rallado", "Aceite de oliva virgen extra", "Hierbas provenzales", "Sal"]
+        category: "Verduras"
       },
       {
         id: "A08", badge: "08", image: "img/08.webp",
         title: "Nube de Mantequilla en Abrazo de Ajo",
         subtitle: "Brioche de calamares veganos con alioli",
         enLugarDe: "Brioche de langostino con alioli",
-        category: "Vegetariano",
-        ingredients: ["Pan brioche", "Calamares veganos", "Alioli", "Ajo", "Aceite de oliva", "Cebollino", "Ralladura de limón"]
+        category: "Vegetariano"
       },
       {
         id: "A10", badge: "10", image: "img/10.webp",
         title: "Perlas de Huerta con Corazón de Tortilla",
         subtitle: "Bolas de jamón vegano rellenas de tortilla de patata",
         enLugarDe: "Bolas de salmón ahumado rellenas de tortilla de patata",
-        category: "Vegetariano",
-        ingredients: ["Jamón vegano", "Huevo", "Patata", "Cebolla", "Queso crema", "Aceite de oliva virgen extra", "Cebollino", "Sal en escamas"]
+        category: "Vegetariano"
       },
       {
         id: "A11", badge: "11", image: "img/11.webp",
         title: "Velo de Bosque y Terciopelo de Tubérculo",
         subtitle: "Vasito de boletus con puré de patata",
         enLugarDe: "Vasito de pulpo con puré de patata",
-        category: "Setas",
-        ingredients: ["Boletus", "Patata", "Mantequilla", "Leche", "Aceite de oliva virgen extra", "Pimentón dulce", "Pimentón picante", "Sal en escamas"]
+        category: "Setas"
+      },
+      {
+        id: "A13", badge: "13", image: "img/13.webp",
+        title: "Rizos de Huerta en Danza de Ajo Dorado",
+        subtitle: "Calamares veganos al ajillo",
+        enLugarDe: "Calamares al ajillo",
+        category: "Vegano"
       },
       {
         id: "A15", badge: "15", image: "img/15.webp",
-        title: "Caricia de Castaña en Niebla de Malta",
-        subtitle: "Canapé de seitán de castañas al whisky",
+        title: "Raíz de Castaña en Dorado Lento",
+        subtitle: "Seitán de castañas",
         enLugarDe: "Canapé de solomillo al whisky",
-        category: "Seitán",
-        ingredients: ["Seitán de castañas", "Pan tostado", "Ajo", "Whisky", "Caldo de verduras", "Zumo de limón", "Mantequilla", "Aceite de oliva", "Perejil", "Pimienta negra"]
+        category: "Seitán"
       }
     ];
 
@@ -863,17 +833,12 @@
               ${dish.subtitle}
             </div>
 
-            <div class="mt-auto pt-4 border-t border-line/80 flex items-center justify-between text-xs text-[#5d6b62]">
-              <span>${dish.ingredients.length} ingredientes</span>
+            <div class="mt-auto pt-4 border-t border-line/80 flex items-center justify-end text-xs">
               <span class="view-recipe-hint inline-flex items-center gap-1 text-gold font-semibold group-hover:translate-x-0.5 transition-transform">
-                Ver ingredientes
+                Ver el plato
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
               </span>
             </div>
-
-            <ul class="ingredientes-papel">
-              ${dish.ingredients.map(i => `<li>${i}</li>`).join("")}
-            </ul>
           </div>
         </article>
       `).join("");
@@ -901,17 +866,12 @@
               ${POSTRE.subtitle}
             </div>
 
-            <div class="pt-4 border-t border-line/80 flex items-center justify-between text-xs text-[#5d6b62]">
-              <span>${POSTRE.ingredients.length} ingredientes</span>
+            <div class="pt-4 border-t border-line/80 flex items-center justify-end text-xs">
               <span class="view-recipe-hint inline-flex items-center gap-1 text-gold font-semibold group-hover:translate-x-0.5 transition-transform">
-                Ver ingredientes
+                Ver el plato
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
               </span>
             </div>
-
-            <ul class="ingredientes-papel">
-              ${POSTRE.ingredients.map(i => `<li>${i}</li>`).join("")}
-            </ul>
           </div>
         </article>
       `;
@@ -951,17 +911,12 @@
                 : `<span class="font-semibold text-pine">En lugar de:</span> ${dish.enLugarDe}`}
             </div>
 
-            <div class="mt-auto pt-4 border-t border-line/80 flex items-center justify-between text-xs text-[#5d6b62]">
-              <span>${dish.ingredients.length} ingredientes</span>
+            <div class="mt-auto pt-4 border-t border-line/80 flex items-center justify-end text-xs">
               <span class="view-recipe-hint inline-flex items-center gap-1 text-pine font-semibold group-hover:translate-x-0.5 transition-transform">
-                Ver ingredientes
+                Ver el plato
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
               </span>
             </div>
-
-            <ul class="ingredientes-papel">
-              ${dish.ingredients.map(i => `<li>${i}</li>`).join("")}
-            </ul>
           </div>
         </article>
       `).join("");
@@ -976,13 +931,6 @@
       document.getElementById("modal-category").textContent = dish.category;
       document.getElementById("modal-title").textContent = dish.title;
       document.getElementById("modal-subtitle").textContent = dish.subtitle;
-
-      document.getElementById("modal-ingredients").innerHTML = dish.ingredients.map(item => `
-        <li class="inline-flex items-center gap-2 bg-cream border border-line text-ink text-sm px-3.5 py-2 rounded-full">
-          <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
-          <span>${item}</span>
-        </li>
-      `).join("");
 
       const modal = document.getElementById("recipe-modal");
       modal.classList.add("is-open");

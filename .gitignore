@@ -1,3 +1,6 @@
 # Imágenes originales sin comprimir (copia de seguridad local)
 originales/
 .DS_Store
+
+# Los ingredientes no se publican: los invitados ven la web.
+INGREDIENTES.md
