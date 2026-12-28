@@ -609,7 +609,7 @@
       .hero-bg::before { display: none !important; }
       .hero-bg h1, .hero-bg p, .hero-bg .eyebrow, .hero-bg .hero-meta span { color: #172820 !important; }
       #menu-grid, #alt-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-      .menu-tabs, #alt-intro { display: none !important; }
+      .menu-tabs { display: none !important; }
       .solo-papel {
         display: block !important;
         font-family: "Playfair Display", Georgia, serif;

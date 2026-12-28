@@ -291,27 +291,23 @@
           <h2 id="menu-titulo" class="font-serif text-3xl sm:text-4xl text-ink">El menú</h2>
         </div>
         <p class="text-muted text-sm">
-          <span id="menu-cuenta">16 elaboraciones</span><span class="no-print"> · Pulsa un plato para verlo en grande</span>
+          <span id="menu-cuenta">16 elaboraciones</span>
         </p>
       </div>
 
       <div class="menu-tabs no-print mb-7" role="tablist" aria-label="Elegir menú">
         <button type="button" role="tab" id="tab-normal" aria-selected="true" aria-controls="menu-grid"
-                onclick="verMenu('normal')">Con todo <span class="n">16</span></button>
+                onclick="verMenu('normal')">Normal <span class="n">16</span></button>
         <button type="button" role="tab" id="tab-alt" aria-selected="false" aria-controls="alt-grid"
-                onclick="verMenu('alt')">Sin carne ni pescado <span class="n">13</span></button>
+                onclick="verMenu('alt')">Vegetariano <span class="n">13</span></button>
       </div>
-
-      <p id="alt-intro" class="hidden text-muted text-sm leading-relaxed max-w-2xl mb-7">
-        La misma cena, de principio a fin, para quien no come carne ni pescado.
-      </p>
 
       <h3 class="solo-papel">El menú</h3>
       <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="tabpanel" aria-labelledby="tab-normal">
         <!-- Tarjetas generadas por JS -->
       </div>
 
-      <h3 class="solo-papel papel-corte">El menú alternativo · sin carne ni pescado</h3>
+      <h3 class="solo-papel papel-corte">El menú vegetariano</h3>
       <div id="alt-grid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="tabpanel" aria-labelledby="tab-alt">
         <!-- Tarjetas generadas por JS -->
       </div>
@@ -328,7 +324,7 @@
           <h2 class="font-serif text-3xl sm:text-4xl text-ink">El postre</h2>
         </div>
         <p class="text-muted text-sm">
-          Antes de las uvas<span class="no-print"> · Pulsa para verlo en grande</span>
+          Antes de las uvas
         </p>
       </div>
 
@@ -696,13 +692,10 @@
       diets: ["Sin gluten", "Vegetariano"]
     };
 
-    /* Menú alternativo: los mismos platos, cambiados para quien no come
-       carne ni pescado. `base` es el plato del que sale y `badge` el número
-       que se pinta en la esquina, para poder emparejarlos de un vistazo. */
-    /* Menú alternativo: la misma cena para quien no come carne ni pescado.
-       Va numerado del 01 al 13, por su propio orden, no por el plato del que
-       sale: es un menú que se lee solo. Un plato sin `image` enseña la
-       portada de la casa. */
+    /* El menú vegetariano: la misma cena, plato por plato. Va numerado del
+       01 al 13 por su propio orden, no por el plato del que sale, porque es
+       un menú que se lee solo. `badge` es el número que se pinta en la
+       esquina. Un plato sin `image` enseña la portada de la casa. */
     const MENU_ALT = [
       {
         id: "A01", badge: "01", image: "img/01.webp",
@@ -927,7 +920,6 @@
       document.getElementById("menu-grid").classList.toggle("grid", !alt);
       document.getElementById("alt-grid").classList.toggle("hidden", !alt);
       document.getElementById("alt-grid").classList.toggle("grid", alt);
-      document.getElementById("alt-intro").classList.toggle("hidden", !alt);
       document.getElementById("tab-normal").setAttribute("aria-selected", String(!alt));
       document.getElementById("tab-alt").setAttribute("aria-selected", String(alt));
       document.getElementById("menu-kicker").classList.toggle("text-gold", !alt);
@@ -935,7 +927,7 @@
       document.querySelector('[data-icono="normal"]').classList.toggle("hidden", alt);
       document.querySelector('[data-icono="alt"]').classList.toggle("hidden", !alt);
       document.getElementById("menu-kicker-texto").textContent =
-        alt ? "Sin carne ni pescado" : "Carta de aperitivos";
+        alt ? "Carta vegetariana" : "Carta de aperitivos";
       document.getElementById("menu-titulo").textContent =
         alt ? "El menú alternativo" : "El menú";
       document.getElementById("menu-cuenta").textContent =
