@@ -1,6 +1,6 @@
 # Nochevieja 2026 · Una velada para compartir
 
-Carta web de la cena de Nochevieja: 15 aperitivos con nombres de estrella
+Carta web de la cena de Nochevieja: 16 aperitivos con nombres de estrella
 Michelin, un menú alternativo sin carne ni pescado, el postre, cuenta atrás
 para el brindis, modo campanadas para las doce uvas y versión imprimible.
 
@@ -54,7 +54,7 @@ el nombre del plato, así que nunca se ve rota. Después, `build-sw.py`.
 
 ## Editar el menú
 
-Los 15 platos están en el array `DISHES`, dentro del `<script>` al final de
+Los 16 platos están en el array `DISHES`, dentro del `<script>` al final de
 `index.html`: título, subtítulo y categoría. El postre va aparte,
 en la constante `POSTRE` justo debajo, porque tiene su propia sección y no se
 cuenta entre los quince.
@@ -119,8 +119,8 @@ de su autor, y las que no son CC0 exigen atribución.
 |---|-------|-------|----------|
 | 10 | Bolas de salmón ahumado rellenas de tortilla de patata | [rawpixel](https://www.rawpixel.com/) (vía [Openverse](https://openverse.org/)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | 12 | Almejas en salsa verde | [Gordito1869](https://commons.wikimedia.org/wiki/File:Spanien2013_Almejas_a_la_Marinera_1.JPG) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| 13 | Calamares al ajillo | [S. Hoya](https://commons.wikimedia.org/wiki/File:Calamares_al_ajillo.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
-| 14 | Gambas al horno | [Banej](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 13 | Calamares al ajillo | [S. Hoya](https://commons.wikimedia.org/wiki/File:Calamares_al_ajillo(1).jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| 14 | Gambones al horno | [Banej](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | 15 | Canapé de solomillo al whisky | [Stefano Maltauro](https://commons.wikimedia.org/wiki/File:Tagliata_di_controfiletto.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Postre | Mandarinas rellenas de mousse | [Jpbrigand](https://commons.wikimedia.org/wiki/File:Orange_givr%C3%A9e.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 

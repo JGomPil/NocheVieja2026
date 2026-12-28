@@ -20,7 +20,7 @@ FECHA   = "31 · 12 · 2026"
 KICKER  = "UNA NOCHE ESPECIAL"
 LINEA1  = "Una velada"
 LINEA2  = "para compartir"
-PIE     = "15 aperitivos  ·  un postre  ·  las doce uvas  ·  en casa, juntos"
+PIE     = "16 aperitivos  ·  un postre  ·  las doce uvas  ·  en casa, juntos"
 TIRA    = ["img/01.webp", "img/11.webp", "img/postre.webp",
            "img/13.webp", "img/09.webp"]
 

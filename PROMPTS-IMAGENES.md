@@ -109,3 +109,22 @@ shallow depth of field, 16:10.
 Sliced chestnut seitan, deep brown and glossy, fanned on a dark ceramic plate
 with a drizzle of its own juices and fresh parsley, warm low-key restaurant
 lighting, shallow depth of field, 16:10.
+
+## Platos que cambiaron de descripción el 28-12-2026
+
+Estas tres fotos ya no retratan su plato. Si se quieren rehacer:
+
+**06 · Champiñón relleno de huevo con crema de boletus** — A large roasted
+mushroom cap filled with a soft egg, sitting in a velvety boletus cream, micro
+herbs and a drizzle of olive oil, dark ceramic bowl, warm low-key restaurant
+lighting, shallow depth of field, 16:10.
+
+**07 · Vieira gallega con taquitos de jamón** — A Galician scallop grilled in
+its own shell, topped with small cubes of Iberian ham and golden breadcrumbs,
+on a bed of coarse salt over a dark plate, warm low-key lighting, shallow depth
+of field, 16:10.
+
+**16 · Huevos crujientes en salsa** — Crispy breaded soft eggs, golden and
+crunchy outside with the yolk just running, sitting in a glossy warm sauce,
+dark ceramic plate, warm low-key restaurant lighting, shallow depth of field,
+16:10.
