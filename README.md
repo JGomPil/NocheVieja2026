@@ -24,7 +24,7 @@ Desde el móvil se puede añadir a la pantalla de inicio y se abre como una app.
 | `fonts/` | Playfair Display y DM Sans en local. La web no llama a Google Fonts. |
 | `img/01.webp … 15.webp` | Una foto por plato, numeradas igual que la carta. |
 | `img/postre.webp` | La foto del postre. |
-| `img/alt-04.webp` | Fotos propias del menú alternativo, cuando no vale la del plato original. |
+| `img/alt-NN.webp` | Fotos propias del menú alternativo, con su número de ese menú. |
 | `sw.js` | Service worker: guarda la web para que funcione sin conexión. |
 | `manifest.webmanifest`, `icon-*.png` | Para añadirla a la pantalla de inicio. |
 | `og.jpg` | La tarjeta que se ve al compartir el enlace por WhatsApp. |
@@ -61,11 +61,10 @@ en la constante `POSTRE` justo debajo, porque tiene su propia sección y no se
 cuenta entre los quince.
 
 El menú alternativo está en el array `MENU_ALT`, debajo del postre, y tiene su
-propia sección. Cada plato lleva dos campos de más: `badge`, el número que se
-pinta en la esquina (el del aperitivo del que sale, para poder emparejarlos), y
-`enLugarDe`, la línea que explica qué sustituye. Un plato con `igual: true` no
-lleva `enLugarDe` y muestra «Igual que en el menú». Las fotos se reaprovechan
-del plato original cuando se ve lo mismo; cuando no, basta con dejar
+propia sección. Va numerado del 01 al 13 por su propio orden, no por el plato
+del que sale: se lee como un menú aparte. Ese número es el campo `badge`. Las
+fotos se reaprovechan del plato original cuando se ve lo mismo; cuando no, hay
+una propia en `img/alt-NN.webp`, y si tampoco la hay basta con dejar
 `image: ""` y sale la portada de la casa.
 
 ## Tocar los estilos
@@ -111,15 +110,15 @@ la pantalla encendida.
 
 ## Créditos fotográficos
 
-Las fotos de los platos 01 a 08, la del 16 y la de los huevos rellenos del
-menú alternativo están generadas por IA. Las de los platos 09 y 11
+Las fotos de los platos 01 a 08 y la del 16 están generadas por IA, y también
+las tres propias del menú alternativo (`img/alt-*.webp`). Las de los platos 09 y 11
 las aportó Javier. El resto proceden de Wikimedia Commons y de rawpixel,
 recortadas a 16:10 y reescaladas para esta página; cada una conserva la licencia
 de su autor, y las que no son CC0 exigen atribución.
 
 | # | Plato | Autor | Licencia |
 |---|-------|-------|----------|
-| 10 | Bolas de salmón ahumado rellenas de tortilla de patata | [rawpixel](https://www.rawpixel.com/) (vía [Openverse](https://openverse.org/)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| 10 | Bombones de salmón ahumado rellenos de cremoso de tortilla de patata | [rawpixel](https://www.rawpixel.com/) (vía [Openverse](https://openverse.org/)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | 12 | Almejas en salsa verde | [Gordito1869](https://commons.wikimedia.org/wiki/File:Spanien2013_Almejas_a_la_Marinera_1.JPG) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | 13 | Calamares al ajillo | [S. Hoya](https://commons.wikimedia.org/wiki/File:Calamares_al_ajillo(1).jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | 14 | Gambones al horno | [Banej](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |

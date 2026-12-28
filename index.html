@@ -312,9 +312,7 @@
       </div>
 
       <p class="text-muted text-sm leading-relaxed max-w-2xl mb-7">
-        La misma cena, plato por plato, para quien no come carne ni pescado.
-        El número de la esquina es el del aperitivo del que sale, para poder
-        sacarlos a la vez. El canapé de cangrejo no tiene versión alternativa.
+        La misma cena, de principio a fin, para quien no come carne ni pescado.
       </p>
 
       <div id="alt-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -603,7 +601,7 @@
       },
       {
         id: "06",
-        image: "img/06.webp",
+        image: "",
         title: "Susurro del Bosque bajo Yema de Oro",
         subtitle: "Champiñón relleno de huevo con crema de boletus",
         category: "Huevo y setas",
@@ -637,7 +635,7 @@
         id: "10",
         image: "img/10.webp",
         title: "Perlas del Norte con Corazón de Tortilla",
-        subtitle: "Bolas de salmón ahumado rellenas de tortilla de patata",
+        subtitle: "Bombones de salmón ahumado rellenos de cremoso de tortilla de patata",
         category: "Pescado",
         diets: ["Sin gluten"]
       },
@@ -704,92 +702,85 @@
     /* Menú alternativo: los mismos platos, cambiados para quien no come
        carne ni pescado. `base` es el plato del que sale y `badge` el número
        que se pinta en la esquina, para poder emparejarlos de un vistazo. */
+    /* Menú alternativo: la misma cena para quien no come carne ni pescado.
+       Va numerado del 01 al 13, por su propio orden, no por el plato del que
+       sale: es un menú que se lee solo. Un plato sin `image` enseña la
+       portada de la casa. */
     const MENU_ALT = [
       {
         id: "A01", badge: "01", image: "img/01.webp",
         title: "Canto al Pato Vegano en Tres Actos",
-        subtitle: "Blini de pato vegano, foie y huevo de codorniz",
-        enLugarDe: "Blini de pato, foie y huevo de codorniz",
+        subtitle: "Blini de pato y foie vegano con huevo de codorniz",
         category: "Carne vegana"
       },
       {
         id: "A02", badge: "02", image: "img/02.webp",
         title: "Crujiente Viaje a Cantón sin Pasar por el Mar",
         subtitle: "Sándwich de calamares veganos",
-        enLugarDe: "Sándwich de langostino",
         category: "Vegetariano"
       },
       {
         id: "A03", badge: "03", image: "img/03.webp",
         title: "Sinfonía de Otoño en Hojaldre y Nube Azul",
-        subtitle: "Hojaldre de pera, cebolla caramelizada y queso azul",
-        enLugarDe: "Hojaldre de pera, cebolla caramelizada, queso azul y sobrasada",
+        subtitle: "Hojaldre de pera y queso azul",
         category: "Vegetariano / Hojaldre"
       },
       {
         id: "A04", badge: "04", image: "img/alt-04.webp",
         title: "Nidos de Aguacate en Cuna de Clara",
         subtitle: "Huevos rellenos de aguacate",
-        enLugarDe: "Albóndigas de langostinos",
         category: "Vegetariano"
       },
       {
-        id: "A05", badge: "05", image: "",
+        id: "A05", badge: "05", image: "img/alt-05.webp",
         title: "Fuego de Sichuan en Seda de Soja",
-        subtitle: "Mapo tofu vegano",
-        enLugarDe: "Champiñón relleno de pulpo",
-        category: "Vegano"
+        subtitle: "Mapo tofu",
+        category: "Tofu"
       },
       {
-        id: "A06", badge: "06", image: "img/06.webp", igual: true,
+        id: "A06", badge: "06", image: "",
         title: "Susurro del Bosque bajo Yema de Oro",
         subtitle: "Champiñón relleno de huevo con crema de boletus",
         category: "Huevo y setas"
       },
       {
-        id: "AR", badge: "R", image: "",
-        title: "Corona de Huerta en Horno Lento",
-        subtitle: "Rosca de verduras",
-        enLugarDe: "Vieira gallega, gambones al horno y almejas en salsa verde",
+        id: "A07", badge: "07", image: "img/alt-07.webp",
+        title: "Corona de Huerta con Nube de Burrata",
+        subtitle: "Rosca de verduras con burrata",
         category: "Verduras"
       },
       {
-        id: "A08", badge: "08", image: "img/08.webp",
+        id: "A08", badge: "08", image: "",
         title: "Nube de Mantequilla en Abrazo de Ajo",
         subtitle: "Brioche de calamares y bacon veganos con alioli",
-        enLugarDe: "Brioche de langostino y bacon con alioli de marisco",
         category: "Vegetariano"
       },
       {
-        id: "A10", badge: "10", image: "img/10.webp",
+        id: "A09", badge: "09", image: "img/10.webp",
         title: "Perlas de Huerta con Corazón de Tortilla",
-        subtitle: "Bolas de jamón vegano rellenas de tortilla de patata",
-        enLugarDe: "Bolas de salmón ahumado rellenas de tortilla de patata",
+        subtitle: "Bombones de jamón vegano rellenos de cremoso de tortilla de patata",
         category: "Vegetariano"
       },
       {
-        id: "A11", badge: "11", image: "img/11.webp",
+        id: "A10", badge: "10", image: "",
         title: "Velo de Bosque y Terciopelo de Tubérculo",
         subtitle: "Vasito de boletus con emulsión de patata",
-        enLugarDe: "Vasito de pulpo con emulsión de patata",
         category: "Setas"
       },
       {
-        id: "A13", badge: "13", image: "img/13.webp",
+        id: "A11", badge: "11", image: "img/13.webp",
         title: "Rizos de Huerta en Danza de Ajo Dorado",
         subtitle: "Calamares veganos al ajillo",
-        enLugarDe: "Calamares al ajillo",
         category: "Vegano"
       },
       {
-        id: "A15", badge: "15", image: "img/15.webp",
+        id: "A12", badge: "12", image: "",
         title: "Raíz de Castaña en Dorado Lento",
         subtitle: "Seitán de castañas",
-        enLugarDe: "Canapé de solomillo al whisky",
         category: "Seitán"
       },
       {
-        id: "A16", badge: "16", image: "img/16.webp", igual: true,
+        id: "A13", badge: "13", image: "img/16.webp",
         title: "Yemas Veladas en Manto de Salsa",
         subtitle: "Huevos crujientes en salsa",
         category: "Huevo"
@@ -916,14 +907,8 @@
             <h3 class="font-serif text-[1.2rem] leading-snug text-ink group-hover:text-pine transition-colors mb-1">
               ${dish.title}
             </h3>
-            <div class="text-[0.82rem] text-muted italic font-medium mb-3">
+            <div class="text-[0.82rem] text-muted italic font-medium mb-4">
               ${dish.subtitle}
-            </div>
-
-            <div class="cambio text-[0.7rem] leading-relaxed text-[#5d6b62] mb-4">
-              ${dish.igual
-                ? `<span class="font-semibold text-pine">Igual que en el menú</span>`
-                : `<span class="font-semibold text-pine">En lugar de:</span> ${dish.enLugarDe}`}
             </div>
 
             <div class="mt-auto pt-4 border-t border-line/80 flex items-center justify-end text-xs">
