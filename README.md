@@ -65,7 +65,7 @@ cuenta entre los quince.
 
 El menú alternativo está en el array `MENU_ALT`, debajo del postre. Comparte
 sección con el menú principal: las dos rejillas están siempre en la página y
-las pestañas (`verMenu()`) enseñan una u otra, para que la carta no mida veinte
+las pestañas Normal / Vegetariano (`verMenu()`) enseñan una u otra, para que la carta no mida veinte
 pantallas en el móvil. Al imprimir salen las dos, cada una con su encabezado
 (`.solo-papel`) y el menú alternativo en hoja aparte. Va numerado del 01 al 13 por su propio orden, no por el plato
 del que sale: se lee como un menú aparte. Ese número es el campo `badge`. Las
@@ -88,6 +88,15 @@ npx tailwindcss@3 -c tools/tailwind.config.js -i tools/in.css -o /tmp/out.css --
 ```
 
 …y se pega el resultado en su sitio dentro de `app.css`.
+
+## El service worker y las publicaciones
+
+`index.html` **y `app.css` se piden siempre a la red**, con la copia guardada
+solo como respaldo cuando no hay conexión. Tienen que ir juntos: cuando la
+hoja de estilos se servía de la copia guardada y la página de la red, la
+primera visita después de publicar enseñaba la página nueva con los estilos
+viejos, y se arreglaba sola al refrescar. Las fuentes y las fotos sí van
+primero de la copia guardada, que para eso no cambian casi nunca.
 
 ## La vista previa de WhatsApp
 

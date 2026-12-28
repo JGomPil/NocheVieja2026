@@ -1,6 +1,6 @@
 /* Service worker de la web de Nochevieja.
    Generado por tools/build-sw.py — no editar a mano. */
-const VERSION   = "nv26-b031e4c835";
+const VERSION   = "nv26-f711425907";
 const ESQUELETO = [
   "./",
   "index.html",
@@ -83,17 +83,25 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  /* La página: primero la red, para que las novedades lleguen enseguida;
-     si no hay red, la copia guardada. */
-  if (req.mode === "navigate") {
+  const esPagina  = req.mode === "navigate";
+  const esEstilos = url.pathname.endsWith("/app.css");
+
+  /* La página y su hoja de estilos van juntas: primero la red, y la copia
+     guardada solo si no hay. Tienen que seguir la misma regla. Cuando la
+     página venía de la red y la hoja de la copia vieja, se veía la página
+     nueva con los estilos de la publicación anterior: sin pestañas, con los
+     encabezados de imprimir a la vista y la rejilla descolocada. Duraba
+     hasta el siguiente refresco, que es justo lo que lo disimulaba. */
+  if (esPagina || esEstilos) {
     e.respondWith((async () => {
       try {
         const r = await fetch(req);
         const c = await caches.open(VERSION);
-        c.put("index.html", r.clone());
+        c.put(esPagina ? "index.html" : req, r.clone());
         return r;
       } catch (err) {
         const c = await caches.open(VERSION);
+        if (esEstilos) return (await c.match("app.css")) || Response.error();
         return (await c.match("index.html")) || (await c.match("./")) || Response.error();
       }
     })());
