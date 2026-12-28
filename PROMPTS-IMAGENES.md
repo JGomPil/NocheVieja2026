@@ -1,23 +1,33 @@
-# Prompts para las fotos que faltan
+# Las fotos de los platos
 
-Estos son los platos que ahora mismo se ven con la portada verde de la casa,
-porque no hay ninguna foto que los retrate. Generándolas con Gemini en el mismo
-estilo que las demás (plato oscuro, luz cálida y baja, poca profundidad de
-campo) y guardándolas en `img/`, la tarjeta las coge sola.
+**Ahora mismo no falta ninguna.** Los 16 aperitivos, el postre y los 13 platos
+del menú alternativo tienen foto; algunos del alternativo reaprovechan la del
+plato del menú porque se ve lo mismo.
 
-Las fotos van en WebP a 1200x750 (16:10). Para convertir lo que salga:
+## Añadir o cambiar una
 
 ```bash
-python3 -c "from PIL import Image; im=Image.open('foto.jpg').convert('RGB'); \
-im.resize((1200,750), Image.LANCZOS).save('img/06.webp','WEBP',quality=84,method=6)"
+tools/meter-foto.py ~/Downloads/loquesea.jpeg 07.webp
+python3 tools/build-sw.py
 ```
 
-Después, `python3 tools/build-sw.py` y publicar.
+El script recorta a 16:10, escala a 1200x750 y guarda en WebP dentro de `img/`.
+Las del menú se llaman por su número (`01.webp` … `16.webp`), el postre es
+`postre.webp` y las propias del alternativo van como `alt-NN.webp`, con su
+número de ese menú.
 
-## Menú alternativo · 12 · Seitán de castañas
+Si se borra un archivo, la tarjeta no se rompe: enseña la portada verde de la
+casa con el nombre del plato en cursiva. Lo mismo si en `index.html` se deja
+`image: ""`.
 
-Guardar como `img/alt-12.webp`.
+## Para generarlas
 
-> Sliced chestnut seitan, deep brown and glossy, fanned on a dark ceramic plate
-> with a drizzle of its own juices, roasted chestnuts and fresh parsley, warm
-> low-key restaurant lighting, shallow depth of field, 16:10.
+Las de los platos y las del menú alternativo las ha ido generando Javier con
+Gemini. Lo que da el estilo de la carta es pedir siempre lo mismo al final del
+prompt:
+
+> …on a dark ceramic plate, warm low-key restaurant lighting, shallow depth of
+> field, 16:10.
+
+Las que no son suyas vienen de Wikimedia Commons y están acreditadas en el
+README, con su licencia.
