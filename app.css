@@ -284,6 +284,50 @@
         linear-gradient(135deg, #fffdf8 0%, #f8f1e3 100%);
     }
 
+    /* ---------- Las pestañas del menú ---------- */
+    /* En el móvil ocupan el ancho entero; en pantalla grande son una
+       pastilla que se ajusta al texto. */
+    .menu-tabs {
+      display: flex;
+      width: 100%;
+      gap: .25rem;
+      padding: .3rem;
+      border-radius: 999px;
+      background: #efeadf;
+      border: 1px solid #e7e1d5;
+    }
+    .menu-tabs button {
+      flex: 1;
+      border-radius: 999px;
+      padding: .6rem .7rem;
+      font-size: .78rem;
+      font-weight: 600;
+      color: #69766e;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background .22s ease, color .22s ease, box-shadow .22s ease;
+    }
+    .menu-tabs button:hover { color: #243b30; }
+    .menu-tabs button[aria-selected="true"] {
+      background: #243b30;
+      color: #f6f3eb;
+      box-shadow: 0 2px 10px rgba(23, 40, 32, .20);
+    }
+    .menu-tabs .n {
+      display: inline-block;
+      margin-left: .35rem;
+      font-size: .68rem;
+      opacity: .62;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (min-width: 640px) {
+      .menu-tabs { display: inline-flex; width: auto; }
+      .menu-tabs button { flex: none; padding: .6rem 1.25rem; font-size: .85rem; }
+    }
+
+    /* Encabezados que solo existen en el papel, donde salen los dos menús. */
+    .solo-papel { display: none; }
+
     /* ---------- El menú alternativo ---------- */
     /* Mismas fichas que el menú, pero en verde huerta para distinguirlas
        de un vistazo de las del menú principal. */
@@ -565,7 +609,14 @@
       .hero-bg::before { display: none !important; }
       .hero-bg h1, .hero-bg p, .hero-bg .eyebrow, .hero-bg .hero-meta span { color: #172820 !important; }
       #menu-grid, #alt-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-      #alternativo { break-before: page; }
+      .menu-tabs, #alt-intro { display: none !important; }
+      .solo-papel {
+        display: block !important;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 15pt; color: #172820;
+        margin: 0 0 8px 0;
+      }
+      .papel-corte { break-before: page; }
       .dish-card {
         break-inside: avoid;
         border: 1px solid #d9d1c3 !important;

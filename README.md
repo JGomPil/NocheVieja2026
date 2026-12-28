@@ -63,8 +63,11 @@ Los 16 platos están en el array `DISHES`, dentro del `<script>` al final de
 en la constante `POSTRE` justo debajo, porque tiene su propia sección y no se
 cuenta entre los quince.
 
-El menú alternativo está en el array `MENU_ALT`, debajo del postre, y tiene su
-propia sección. Va numerado del 01 al 13 por su propio orden, no por el plato
+El menú alternativo está en el array `MENU_ALT`, debajo del postre. Comparte
+sección con el menú principal: las dos rejillas están siempre en la página y
+las pestañas (`verMenu()`) enseñan una u otra, para que la carta no mida veinte
+pantallas en el móvil. Al imprimir salen las dos, cada una con su encabezado
+(`.solo-papel`) y el menú alternativo en hoja aparte. Va numerado del 01 al 13 por su propio orden, no por el plato
 del que sale: se lee como un menú aparte. Ese número es el campo `badge`. Las
 fotos se reaprovechan del plato original cuando se ve lo mismo; cuando no, hay
 una propia en `img/alt-NN.webp`, y si tampoco la hay basta con dejar
