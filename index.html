@@ -245,6 +245,7 @@
       </a>
       <div class="nav-scroll flex items-center gap-3 sm:gap-6 text-xs sm:text-sm overflow-x-auto">
         <a href="#menu" class="text-[#e9e5da] hover:text-gold-light transition-colors whitespace-nowrap">El menú</a>
+        <a href="#alternativo" class="text-[#e9e5da] hover:text-gold-light transition-colors whitespace-nowrap">Alternativo</a>
         <a href="#uvas" class="text-[#e9e5da] hover:text-gold-light transition-colors whitespace-nowrap">Las uvas</a>
         <button
           type="button"
@@ -282,6 +283,32 @@
       </div>
 
       <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Tarjetas generadas por JS -->
+      </div>
+    </section>
+
+    <!-- MENÚ ALTERNATIVO -->
+    <section id="alternativo" class="pb-14 sm:pb-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5 mb-7">
+        <div>
+          <div class="flex items-center gap-2 text-pine text-[0.68rem] uppercase tracking-[0.2em] font-bold mb-1">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-7 4-11 9-12-1 7-4 10-9 12Z"/><path d="M12 21C9 16 6 14 3 13c1 5 4 7 9 8Z"/><path d="M12 21v-3"/></svg>
+            <span>Sin carne ni pescado</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink">El menú alternativo</h2>
+        </div>
+        <p class="text-muted text-sm">
+          11 elaboraciones<span class="no-print"> · Pulsa un plato para ver sus ingredientes</span>
+        </p>
+      </div>
+
+      <p class="text-muted text-sm leading-relaxed max-w-2xl mb-7">
+        La misma cena, plato por plato, para quien no come carne ni pescado.
+        El número de la esquina es el del aperitivo del que sale, para poder
+        sacarlos a la vez. El canapé de cangrejo no tiene versión alternativa.
+      </p>
+
+      <div id="alt-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Tarjetas generadas por JS -->
       </div>
     </section>
@@ -675,7 +702,7 @@
     /* El postre va aparte de los quince aperitivos: cierra la cena. */
     const POSTRE = {
       id: "P",
-      image: "",
+      image: "img/postre.webp",
       title: "Faroles de Invierno con Alma de Nube",
       subtitle: "Mandarinas rellenas de mousse",
       category: "Postre",
@@ -683,8 +710,100 @@
       ingredients: ["Mandarinas", "Nata para montar", "Azúcar", "Gelatina neutra", "Queso crema", "Hojas de menta"]
     };
 
+    /* Menú alternativo: los mismos platos, cambiados para quien no come
+       carne ni pescado. `base` es el plato del que sale y `badge` el número
+       que se pinta en la esquina, para poder emparejarlos de un vistazo. */
+    const MENU_ALT = [
+      {
+        id: "A01", badge: "01", image: "img/01.webp",
+        title: "Canto al Pato Vegano en Tres Actos",
+        subtitle: "Blini de pato vegano, foie y huevo de codorniz",
+        enLugarDe: "Blini de pato, foie y huevo de codorniz",
+        category: "Carne vegana",
+        ingredients: ["Blini", "Pato vegano", "Foie", "Huevo de codorniz", "Mantequilla", "Pimienta negra"]
+      },
+      {
+        id: "A02", badge: "02", image: "img/02.webp",
+        title: "Crujiente Viaje a Cantón sin Pasar por el Mar",
+        subtitle: "Sándwich de calamares veganos",
+        enLugarDe: "Sándwich de gamba china",
+        category: "Vegetariano",
+        ingredients: ["Pan de molde", "Calamares veganos", "Huevo", "Jengibre", "Ajo", "Salsa de soja", "Semillas de sésamo"]
+      },
+      {
+        id: "A03", badge: "03", image: "img/03.webp", igual: true,
+        title: "Sinfonía de Otoño en Hojaldre y Nube Azul",
+        subtitle: "Hojaldre de pera, cebolla caramelizada y queso azul",
+        category: "Vegetariano / Hojaldre",
+        ingredients: ["Masa de hojaldre", "Pera", "Cebolla", "Queso azul", "Mantequilla", "Tomillo", "Nueces"]
+      },
+      {
+        id: "A04", badge: "04", image: "",
+        title: "Nidos de Aguacate en Cuna de Clara",
+        subtitle: "Huevos rellenos de aguacate",
+        enLugarDe: "Albóndigas de langostinos",
+        category: "Vegetariano",
+        ingredients: ["Huevo", "Aguacate", "Limón", "Aceite de oliva virgen extra", "Cebollino", "Sal en escamas", "Pimienta negra"]
+      },
+      {
+        id: "A05", badge: "05", image: "img/05.webp",
+        title: "Gruta de Tierra con Fuego de Sichuan",
+        subtitle: "Champiñón relleno de mapo tofu vegano",
+        enLugarDe: "Champiñón relleno de pulpo",
+        category: "Vegano",
+        ingredients: ["Champiñones portobello", "Tofu firme", "Pasta de judía picante", "Ajo", "Jengibre", "Cebolleta", "Salsa de soja", "Pimienta de Sichuan", "Aceite de oliva virgen extra"]
+      },
+      {
+        id: "A06", badge: "06", image: "img/06.webp", igual: true,
+        title: "El Susurro del Bosque bajo Yema de Oro",
+        subtitle: "Huevo crujiente con crema de boletus y foie",
+        category: "Huevo y setas",
+        ingredients: ["Huevo", "Boletus", "Nata líquida", "Foie", "Cebolla", "Panko", "Aceite de oliva", "Sal"]
+      },
+      {
+        id: "AR", badge: "R", image: "",
+        title: "Corona de Huerta en Horno Lento",
+        subtitle: "Rosca de verduras",
+        enLugarDe: "Vieira, gambas al horno y almejas en salsa verde",
+        category: "Verduras",
+        ingredients: ["Calabacín", "Berenjena", "Pimiento rojo", "Cebolla", "Zanahoria", "Huevo", "Queso rallado", "Aceite de oliva virgen extra", "Hierbas provenzales", "Sal"]
+      },
+      {
+        id: "A08", badge: "08", image: "img/08.webp",
+        title: "Nube de Mantequilla en Abrazo de Ajo",
+        subtitle: "Brioche de calamares veganos con alioli",
+        enLugarDe: "Brioche de langostino con alioli",
+        category: "Vegetariano",
+        ingredients: ["Pan brioche", "Calamares veganos", "Alioli", "Ajo", "Aceite de oliva", "Cebollino", "Ralladura de limón"]
+      },
+      {
+        id: "A10", badge: "10", image: "img/10.webp",
+        title: "Perlas de Huerta con Corazón de Tortilla",
+        subtitle: "Bolas de jamón vegano rellenas de tortilla de patata",
+        enLugarDe: "Bolas de salmón ahumado rellenas de tortilla de patata",
+        category: "Vegetariano",
+        ingredients: ["Jamón vegano", "Huevo", "Patata", "Cebolla", "Queso crema", "Aceite de oliva virgen extra", "Cebollino", "Sal en escamas"]
+      },
+      {
+        id: "A11", badge: "11", image: "img/11.webp",
+        title: "Velo de Bosque y Terciopelo de Tubérculo",
+        subtitle: "Vasito de boletus con puré de patata",
+        enLugarDe: "Vasito de pulpo con puré de patata",
+        category: "Setas",
+        ingredients: ["Boletus", "Patata", "Mantequilla", "Leche", "Aceite de oliva virgen extra", "Pimentón dulce", "Pimentón picante", "Sal en escamas"]
+      },
+      {
+        id: "A15", badge: "15", image: "img/15.webp",
+        title: "Caricia de Castaña en Niebla de Malta",
+        subtitle: "Canapé de seitán de castañas al whisky",
+        enLugarDe: "Canapé de solomillo al whisky",
+        category: "Seitán",
+        ingredients: ["Seitán de castañas", "Pan tostado", "Ajo", "Whisky", "Caldo de verduras", "Zumo de limón", "Mantequilla", "Aceite de oliva", "Perejil", "Pimienta negra"]
+      }
+    ];
+
     /* Todo lo que se puede abrir en la ficha grande. */
-    const TODO = DISHES.concat([POSTRE]);
+    const TODO = DISHES.concat(MENU_ALT, [POSTRE]);
 
     function renderMediaBlock(dish) {
       return `
@@ -789,12 +908,62 @@
       `;
     }
 
+    function renderAlt() {
+      const grid = document.getElementById("alt-grid");
+      if (!grid) return;
+
+      grid.innerHTML = MENU_ALT.map((dish, idx) => `
+        <article
+          onclick="openModal('${dish.id}')"
+          class="dish-card alt-card animate-fade-up group border border-line hover:border-pine/60 rounded-2xl overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+          style="animation-delay: ${Math.min(idx * 35, 300)}ms"
+        >
+          <div class="dish-image-wrap relative aspect-[16/10] w-full overflow-hidden bg-forest">
+            ${renderMediaBlock(dish)}
+            <div class="absolute top-3 left-3 z-20 bg-forest/85 backdrop-blur-sm text-gold-light font-serif text-sm px-2.5 py-1 rounded-lg border border-gold-light/20">
+              ${dish.badge}
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 flex-1 flex flex-col">
+            <div class="text-[0.65rem] uppercase tracking-[0.16em] text-pine font-bold mb-1.5">
+              ${dish.category}
+            </div>
+            <h3 class="font-serif text-[1.2rem] leading-snug text-ink group-hover:text-pine transition-colors mb-1">
+              ${dish.title}
+            </h3>
+            <div class="text-[0.82rem] text-muted italic font-medium mb-3">
+              ${dish.subtitle}
+            </div>
+
+            <div class="cambio text-[0.7rem] leading-relaxed text-[#5d6b62] mb-4">
+              ${dish.igual
+                ? `<span class="font-semibold text-pine">Igual que en el menú</span>`
+                : `<span class="font-semibold text-pine">En lugar de:</span> ${dish.enLugarDe}`}
+            </div>
+
+            <div class="mt-auto pt-4 border-t border-line/80 flex items-center justify-between text-xs text-[#5d6b62]">
+              <span>${dish.ingredients.length} ingredientes</span>
+              <span class="view-recipe-hint inline-flex items-center gap-1 text-pine font-semibold group-hover:translate-x-0.5 transition-transform">
+                Ver ingredientes
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+
+            <ul class="ingredientes-papel">
+              ${dish.ingredients.map(i => `<li>${i}</li>`).join("")}
+            </ul>
+          </div>
+        </article>
+      `).join("");
+    }
+
     function openModal(id) {
       const dish = TODO.find(d => d.id === id);
       if (!dish) return;
 
       document.getElementById("modal-media").innerHTML = renderMediaBlock(dish);
-      document.getElementById("modal-number").textContent = dish.id;
+      document.getElementById("modal-number").textContent = dish.badge || dish.id;
       document.getElementById("modal-category").textContent = dish.category;
       document.getElementById("modal-title").textContent = dish.title;
       document.getElementById("modal-subtitle").textContent = dish.subtitle;
@@ -1462,7 +1631,12 @@
 
     /* ---------- Arranque ---------- */
     document.addEventListener("DOMContentLoaded", () => {
+      /* La lista de la compra ya no existe: borramos lo que dejó marcado
+         quien la usara, para no dejarle basura en el navegador. */
+      try { localStorage.removeItem("nv26-compra"); } catch (e) {}
+
       renderDishes();
+      renderAlt();
       renderPostre();
       renderUvas();
       renderGarlands();

@@ -74,3 +74,20 @@ Professional food photography, close-up 3/4 angle: several hollowed mandarin
 shells filled with pale orange citrus mousse, piped smooth and topped with a
 small mint leaf and a curl of zest. Dark ceramic plate, rustic dark wooden
 table, warm moody side lighting, shallow depth of field. 4:3, photorealistic.
+
+## Menú alternativo · platos sin foto propia
+
+Tres platos del menú alternativo se muestran con la portada de la casa porque no
+se parecen a ningún aperitivo del menú. Si se quieren fotos:
+
+**Huevos rellenos de aguacate** — Deviled eggs filled with a smooth avocado
+mousse piped in a rosette, topped with chives and flaky salt, on a dark ceramic
+plate, warm low-key restaurant lighting, shallow depth of field, 16:10.
+
+**Champiñón relleno de mapo tofu vegano** — Roasted portobello mushroom caps
+filled with silky mapo tofu, glossy red chilli oil, spring onion and Sichuan
+pepper, dark slate plate, moody warm light, shallow depth of field, 16:10.
+
+**Rosca de verduras** — A ring-shaped baked vegetable terrine, golden on top,
+sliced to show layers of courgette, aubergine, red pepper and carrot, on a dark
+plate with herbs, warm low-key light, shallow depth of field, 16:10.

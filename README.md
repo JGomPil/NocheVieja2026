@@ -1,8 +1,9 @@
 # Nochevieja 2026 · Una velada para compartir
 
 Carta web de la cena de Nochevieja: 15 aperitivos con nombres de estrella
-Michelin, sus ingredientes, el postre, cuenta atrás
-para el brindis, modo campanadas para las doce uvas y versión imprimible.
+Michelin, sus ingredientes, un menú alternativo sin carne ni pescado, el postre,
+cuenta atrás para el brindis, modo campanadas para las doce uvas y versión
+imprimible.
 
 **Ver la web:** https://jgompil.github.io/NocheVieja2026/
 
@@ -18,6 +19,7 @@ Desde el móvil se puede añadir a la pantalla de inicio y se abre como una app.
 | `app.css` | Todos los estilos: tipografías propias, Tailwind compilado y CSS a mano. |
 | `fonts/` | Playfair Display y DM Sans en local. La web no llama a Google Fonts. |
 | `img/01.webp … 15.webp` | Una foto por plato, numeradas igual que la carta. |
+| `img/postre.webp` | La foto del postre. |
 | `sw.js` | Service worker: guarda la web para que funcione sin conexión. |
 | `manifest.webmanifest`, `icon-*.png` | Para añadirla a la pantalla de inicio. |
 | `og.jpg` | La tarjeta que se ve al compartir el enlace por WhatsApp. |
@@ -50,6 +52,14 @@ Los 15 platos están en el array `DISHES`, dentro del `<script>` al final de
 `index.html`: título, subtítulo, categoría e ingredientes. El postre va aparte,
 en la constante `POSTRE` justo debajo, porque tiene su propia sección y no se
 cuenta entre los quince.
+
+El menú alternativo está en el array `MENU_ALT`, debajo del postre, y tiene su
+propia sección. Cada plato lleva dos campos de más: `badge`, el número que se
+pinta en la esquina (el del aperitivo del que sale, para poder emparejarlos), y
+`enLugarDe`, la línea que explica qué sustituye. Un plato con `igual: true` no
+lleva `enLugarDe` y muestra «Igual que en el menú». Las fotos se reaprovechan
+del plato original cuando se ve lo mismo; cuando no, basta con dejar
+`image: ""` y sale la portada de la casa.
 
 ## Tocar los estilos
 
@@ -92,3 +102,9 @@ de su autor, y las que no son CC0 exigen atribución.
 | 13 | Brandada de bacalao | [Marianne Casamance](https://commons.wikimedia.org/wiki/File:Brandade_de_morue_au_pommes_de_terre_1.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | 14 | Gambas al horno | [Banej](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | 15 | Canapé de solomillo al whisky | [Stefano Maltauro](https://commons.wikimedia.org/wiki/File:Tagliata_di_controfiletto.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Postre | Mandarinas rellenas de mousse | [Jpbrigand](https://commons.wikimedia.org/wiki/File:Orange_givr%C3%A9e.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+La del postre es una *orange givrée* fotografiada sobre fondo blanco: está
+recortada y montada sobre un fondo oscuro, con su sombra y la luz rehechas, para
+que pegue con las fotos de plato. El montaje lo hace
+`tools/montar-postre.py` a partir del original.

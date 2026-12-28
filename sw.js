@@ -1,6 +1,6 @@
 /* Service worker de la web de Nochevieja.
    Generado por tools/build-sw.py — no editar a mano. */
-const VERSION   = "nv26-6e3421bd2c";
+const VERSION   = "nv26-0b097f919b";
 const ESQUELETO = [
   "./",
   "index.html",
@@ -30,7 +30,8 @@ const FOTOS     = [
   "img/12.webp",
   "img/13.webp",
   "img/14.webp",
-  "img/15.webp"
+  "img/15.webp",
+  "img/postre.webp"
 ];
 
 
