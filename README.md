@@ -1,6 +1,6 @@
 # Nochevieja 2026 · Una velada para compartir
 
-Carta web de la cena de Nochevieja: 16 aperitivos con nombres de estrella
+Carta web de la cena de Nochevieja: 17 aperitivos con nombres de estrella
 Michelin, un menú alternativo sin carne ni pescado, el postre, cuenta atrás
 para el brindis, modo campanadas para las doce uvas y versión imprimible.
 
@@ -22,7 +22,7 @@ Desde el móvil se puede añadir a la pantalla de inicio y se abre como una app.
 | `index.html` | La web entera: marcado, datos de los platos y toda la lógica. |
 | `app.css` | Todos los estilos: tipografías propias, Tailwind compilado y CSS a mano. |
 | `fonts/` | Playfair Display y DM Sans en local. La web no llama a Google Fonts. |
-| `img/01.webp … 15.webp` | Una foto por plato, numeradas igual que la carta. |
+| `img/01.webp … 17.webp` | Una foto por plato, numeradas igual que la carta. |
 | `img/postre.webp` | La foto del postre. |
 | `img/alt-NN.webp` | Fotos propias del menú alternativo, con su número de ese menú. |
 | `sw.js` | Service worker: guarda la web para que funcione sin conexión. |
@@ -58,7 +58,7 @@ el nombre del plato, así que nunca se ve rota. Después, `build-sw.py`.
 
 ## Editar el menú
 
-Los 16 platos están en el array `DISHES`, dentro del `<script>` al final de
+Los 17 platos están en el array `DISHES`, dentro del `<script>` al final de
 `index.html`: título, subtítulo y categoría. El postre va aparte,
 en la constante `POSTRE` justo debajo, porque tiene su propia sección y no se
 cuenta entre los quince.
@@ -173,18 +173,19 @@ la pantalla encendida.
 
 ## Créditos fotográficos
 
-Las fotos de los platos 01 a 08, la del 15 y la del 16 están generadas por IA,
-y también las tres propias del menú alternativo (`img/alt-*.webp`). Las de los platos 09 y 11
+Las fotos de los platos 01 a 08, la del 16 y la del 17 están generadas por IA,
+y también las tres propias del menú alternativo (`img/alt-*.webp`). Las de los platos 10 y 12
 las aportó Javier. El resto proceden de Wikimedia Commons y de rawpixel,
 recortadas a 16:10 y reescaladas para esta página; cada una conserva la licencia
 de su autor, y las que no son CC0 exigen atribución.
 
 | # | Plato | Autor | Licencia |
 |---|-------|-------|----------|
-| 10 | Bombones de salmón ahumado rellenos de cremoso de tortilla de patata | [rawpixel](https://www.rawpixel.com/) (vía [Openverse](https://openverse.org/)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| 12 | Almejas en salsa verde | [Gordito1869](https://commons.wikimedia.org/wiki/File:Spanien2013_Almejas_a_la_Marinera_1.JPG) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| 13 | Calamares al ajillo | [S. Hoya](https://commons.wikimedia.org/wiki/File:Calamares_al_ajillo(1).jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
-| 14 | Gambones al horno | [Banej](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 09 | Cóctel de mojito con helado de limón | [Varshesh Joshi](https://commons.wikimedia.org/wiki/File:Cocktail_Mojito.jpg) (vía [Unsplash](https://unsplash.com/@varshesh)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| 11 | Bombones de salmón ahumado rellenos de cremoso de tortilla de patata | [rawpixel](https://www.rawpixel.com/) (vía [Openverse](https://openverse.org/)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| 13 | Almejas en salsa verde | [Gordito1869](https://commons.wikimedia.org/wiki/File:Spanien2013_Almejas_a_la_Marinera_1.JPG) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| 14 | Calamares al ajillo | [S. Hoya](https://commons.wikimedia.org/wiki/File:Calamares_al_ajillo(1).jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| 15 | Gambones al horno | [Banej](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Postre | Mandarinas rellenas de mousse | [Jpbrigand](https://commons.wikimedia.org/wiki/File:Orange_givr%C3%A9e.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 La del postre es una *orange givrée* fotografiada sobre fondo blanco: está

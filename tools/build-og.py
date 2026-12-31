@@ -26,7 +26,7 @@ FECHA   = "31 · 12 · 2026"
 KICKER  = "UNA NOCHE ESPECIAL"
 LINEA1  = "Una velada"
 LINEA2  = "para compartir"
-PIE     = "16 aperitivos  ·  un postre  ·  las doce uvas"
+PIE     = "17 aperitivos  ·  un postre  ·  las doce uvas"
 FOTO    = "img/01.webp"    # la del panel de la derecha
 PANEL   = 0.455            # qué parte del ancho ocupa la foto
 

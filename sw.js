@@ -1,6 +1,6 @@
 /* Service worker de la web de Nochevieja.
    Generado por tools/build-sw.py — no editar a mano. */
-const VERSION   = "nv26-c8487c0a2a";
+const VERSION   = "nv26-58b6976f93";
 const CACHE     = "nv26";
 const ESQUELETO = [
   "./",
@@ -33,16 +33,17 @@ const FOTOS     = [
   "img/w900/14.webp",
   "img/w900/15.webp",
   "img/w900/16.webp",
+  "img/w900/17.webp",
   "img/w900/alt-04.webp",
   "img/w900/alt-05.webp",
   "img/w900/alt-07.webp",
   "img/w900/alt-08.webp",
-  "img/w900/alt-10.webp",
-  "img/w900/alt-12.webp",
+  "img/w900/alt-11.webp",
+  "img/w900/alt-13.webp",
   "img/w900/postre.webp"
 ];
 const RESUMEN   = {
-  "index.html": "91e292a2a5c6",
+  "index.html": "6c5b0ab4bdb5",
   "app.css": "377de8652c8d",
   "manifest.webmanifest": "63379c9c0a0d",
   "icon-192.png": "f79211ea1bef",
@@ -61,22 +62,23 @@ const RESUMEN   = {
   "img/w900/06.webp": "e08e5aa70f58",
   "img/w900/07.webp": "ec7316b8709e",
   "img/w900/08.webp": "f74ae32c8ff9",
-  "img/w900/09.webp": "cef89882d4fc",
-  "img/w900/10.webp": "6b5487a3baf3",
-  "img/w900/11.webp": "4590c2209389",
-  "img/w900/12.webp": "fa58addea340",
-  "img/w900/13.webp": "2a3135420554",
-  "img/w900/14.webp": "67a6ddc89dfd",
-  "img/w900/15.webp": "c04e56b1ae4c",
-  "img/w900/16.webp": "7903d40dddc7",
+  "img/w900/09.webp": "3b986a40dc7f",
+  "img/w900/10.webp": "cef89882d4fc",
+  "img/w900/11.webp": "6b5487a3baf3",
+  "img/w900/12.webp": "4590c2209389",
+  "img/w900/13.webp": "fa58addea340",
+  "img/w900/14.webp": "2a3135420554",
+  "img/w900/15.webp": "67a6ddc89dfd",
+  "img/w900/16.webp": "c04e56b1ae4c",
+  "img/w900/17.webp": "7903d40dddc7",
   "img/w900/alt-04.webp": "c2af0f8e85bf",
   "img/w900/alt-05.webp": "0c4c4d7b0d9d",
   "img/w900/alt-07.webp": "2eff3c7b1c56",
   "img/w900/alt-08.webp": "cfd1acf1a420",
-  "img/w900/alt-10.webp": "64e4b658bac5",
-  "img/w900/alt-12.webp": "c5b79da9d87d",
+  "img/w900/alt-11.webp": "64e4b658bac5",
+  "img/w900/alt-13.webp": "c5b79da9d87d",
   "img/w900/postre.webp": "e40bde0f93c2",
-  "./": "91e292a2a5c6"
+  "./": "6c5b0ab4bdb5"
 };
 
 
