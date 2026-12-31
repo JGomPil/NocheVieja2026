@@ -585,6 +585,23 @@
             });
           });
         }).catch(() => {});
+
+        /* Las fotos se sirven de la copia guardada, así que si se renumeran
+           los platos la página se queda pintada con la foto del número
+           anterior hasta la visita siguiente. Cuando el service worker
+           termina de bajarse las nuevas nos avisa y recargamos una sola
+           vez, y solo recién abierta la página: si lleva un rato delante
+           no le damos el tirón a nadie. */
+        navigator.serviceWorker.addEventListener("message", ev => {
+          if (ev.data !== "fotos-nuevas") return;
+          if (sessionStorage.getItem("fotos-refrescadas")) return;
+          sessionStorage.setItem("fotos-refrescadas", "1");
+          const recienAbierta = performance.now() < 20000;
+          const enUnaFicha = location.hash.startsWith("#plato=");
+          const camp = document.getElementById("campanadas");
+          const enLasCampanadas = !!camp && !camp.classList.contains("hidden");
+          if (recienAbierta && !enUnaFicha && !enLasCampanadas) location.reload();
+        });
       });
     }
 

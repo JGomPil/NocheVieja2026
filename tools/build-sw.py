@@ -60,23 +60,26 @@ async function escribirManifiesto(c, m) {
     { headers: { "content-type": "application/json" } }));
 }
 
-/* Se baja solo lo que ha cambiado desde la última vez. */
+/* Se baja solo lo que ha cambiado desde la última vez. Devuelve cuántos
+   archivos tenían ya una copia guardada distinta: los que se bajan por
+   primera vez no cuentan, porque ahí no hay nada viejo que corregir. */
 async function sincronizar(lista) {
   const c = await caches.open(CACHE);
   const m = await leerManifiesto(c);
-  let cambios = 0;
+  let reemplazos = 0;
   for (const url of lista) {
     if (m[url] === RESUMEN[url] && await c.match(url)) continue;
+    const teniaOtra = (url in m) && m[url] !== RESUMEN[url];
     try {
       const r = await fetch(url, { cache: "no-cache" });
       if (!r.ok) continue;
       await c.put(url, r.clone());
       m[url] = RESUMEN[url];
-      cambios++;
+      if (teniaOtra) reemplazos++;
     } catch (e) { /* ya se bajará en otra visita */ }
   }
   await escribirManifiesto(c, m);
-  return cambios;
+  return reemplazos;
 }
 
 /* Lo que ya no está en la web se va de la caché. */
@@ -107,13 +110,23 @@ self.addEventListener("activate", e => {
     }
     await limpiar();
     await self.clients.claim();
-    sincronizar(FOTOS);
+    await avisarSiCambianFotos();
   })());
 });
 
 self.addEventListener("message", e => {
-  if (e.data === "guardar-fotos") sincronizar(FOTOS);
+  if (e.data === "guardar-fotos") avisarSiCambianFotos();
 });
+
+/* Las fotos se sirven primero de la copia guardada, así que al renumerar
+   los platos la página se pintaba con la foto del número anterior y solo
+   se arreglaba en la visita siguiente. Si al sincronizar vemos que alguna
+   ha cambiado, se lo decimos a la página para que se refresque sola. */
+async function avisarSiCambianFotos() {
+  const cambios = await sincronizar(FOTOS);
+  if (!cambios) return;
+  for (const cl of await self.clients.matchAll()) cl.postMessage("fotos-nuevas");
+}
 
 /* Si piden un tamaño de foto que no tenemos guardado, vale otro de la
    misma foto: sin conexión es mejor verla un poco más grande o más
@@ -147,7 +160,12 @@ self.addEventListener("fetch", e => {
   if (esPagina || esEstilos) {
     e.respondWith((async () => {
       try {
-        const r = await fetch(req);
+        /* Con `no-cache` se pregunta siempre al servidor. Sin esto la
+           caché normal del navegador podía devolver un index.html de hace
+           un rato, y entonces se veía la carta vieja aunque la nueva ya
+           estuviera publicada. Pedimos por URL y no con `req` porque una
+           petición de navegación no se puede reenviar con opciones. */
+        const r = await fetch(req.url, { cache: "no-cache" });
         const c = await caches.open(CACHE);
         c.put(esPagina ? "index.html" : req, r.clone());
         return r;
