@@ -173,8 +173,8 @@ la pantalla encendida.
 
 ## Créditos fotográficos
 
-Las fotos de los platos 01 a 08, la del 16 y la del 17 están generadas por IA,
-y también las tres propias del menú alternativo (`img/alt-*.webp`). Las de los platos 10 y 12
+Las fotos de los platos 01 a 08, la del 11 y la del 17 están generadas por IA,
+y también las tres propias del menú alternativo (`img/alt-*.webp`). Las de los platos 10 y 13
 las aportó Javier. El resto proceden de Wikimedia Commons y de rawpixel,
 recortadas a 16:10 y reescaladas para esta página; cada una conserva la licencia
 de su autor, y las que no son CC0 exigen atribución.
@@ -182,10 +182,10 @@ de su autor, y las que no son CC0 exigen atribución.
 | # | Plato | Autor | Licencia |
 |---|-------|-------|----------|
 | 09 | Cóctel de mojito con helado de limón | [Varshesh Joshi](https://commons.wikimedia.org/wiki/File:Cocktail_Mojito.jpg) (vía [Unsplash](https://unsplash.com/@varshesh)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| 11 | Bombones de salmón ahumado rellenos de cremoso de tortilla de patata | [rawpixel](https://www.rawpixel.com/) (vía [Openverse](https://openverse.org/)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| 13 | Almejas en salsa verde | [Gordito1869](https://commons.wikimedia.org/wiki/File:Spanien2013_Almejas_a_la_Marinera_1.JPG) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| 14 | Calamares al ajillo | [S. Hoya](https://commons.wikimedia.org/wiki/File:Calamares_al_ajillo(1).jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
-| 15 | Gambones al horno | [Banej](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 12 | Bombones de salmón ahumado rellenos de cremoso de tortilla de patata | [rawpixel](https://www.rawpixel.com/) (vía [Openverse](https://openverse.org/)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| 14 | Almejas en salsa verde | [Gordito1869](https://commons.wikimedia.org/wiki/File:Spanien2013_Almejas_a_la_Marinera_1.JPG) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| 15 | Calamares al ajillo | [S. Hoya](https://commons.wikimedia.org/wiki/File:Calamares_al_ajillo(1).jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| 16 | Gambones al horno | [Banej](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Postre | Mandarinas rellenas de mousse | [Jpbrigand](https://commons.wikimedia.org/wiki/File:Orange_givr%C3%A9e.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 La del postre es una *orange givrée* fotografiada sobre fondo blanco: está
